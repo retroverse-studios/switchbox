@@ -19,7 +19,7 @@ The paintings on some of the cartridge labels are from the games' own boxes. Eac
 ## What I did
 
 - Had the idea: one front door that looks like a television with a radio on top, and a switch between them.
-- Asked for the 1970s living room, the console with live switches, the shelf of cartridges, the use of your own ROM, the radio's screen, the TV guide, the newspaper and the magazine, the manuals on the table, the working joystick, the channel dial, the curtains, the rolling bar, the noisy picture, the three kinds of television and the full screen. Asked for a test card drawn with the background, sprites, missiles and ball, and for bright, swirling patterns on the radio's full screen.
+- Asked for the 1970s living room, the console with live switches, the shelf of cartridges, the use of your own ROM and the blank cartridge for it, the original film as a channel, the radio's screen, the TV guide, the newspaper and the magazine, the manuals on the table, the working joystick, the channel dial, the curtains, the rolling bar, the noisy picture, the three kinds of television and the full screen. Asked for a test card drawn with the background, sprites, missiles and ball, and for bright, swirling patterns on the radio's full screen.
 - Tried it as it was made, and said what to change.
 - Decided that the radio, the television and the games stay projects of their own.
 

@@ -73,3 +73,9 @@ The idea came up while working on [The All-Day Picture House](https://github.com
 **Decided.** The beat moves shapes and shifts colours. It never flashes the whole screen, because that can bring on a seizure in some people. A computer set to show less motion gets slower patterns.
 
 **Next.** Try it in Safari and on a real phone. Later, perhaps, a week's guide with set times, and the radio's made-up advertisements and news on the television.
+
+## 2026-12-23, evening: a blank cartridge, and the original film
+
+**Asked.** Michael wanted a plain "load your own" cartridge on the shelf, so that people find it without looking below. He also asked for the original film as another channel.
+
+**Came back.** The first cartridge on the shelf is blank, with a handwritten sticker, and opens the file chooser. Channel 10 plays the film itself, as ordinary video from the picture house, at the same moment as the 2600 channels. Where there is no video, as with the coming attractions, it shows the MovieCart screen.

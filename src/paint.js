@@ -47,6 +47,10 @@ export function cover(name, line, magazine) {
 }
 const BANDS = ['#c8452b', '#e38b2c', '#f0c04a', '#3f8f86'];
 export function label(cart, sheet) {
+  if (cart.blank) {   // a plain sticker, written on by hand
+    const [c, p] = canvas(360, 384); p.fillStyle = '#f7f1e1'; p.fillRect(0, 0, 360, 384); p.strokeStyle = '#b9ac8f'; p.lineWidth = 3; p.setLineDash([14, 10]); p.strokeRect(16, 16, 328, 352); p.setLineDash([]);
+    p.fillStyle = '#23409a'; p.textAlign = 'center'; p.font = '700 66px "Marker Felt", "Comic Sans MS", "Segoe Print", cursive'; p.fillText('LOAD', 180, 102, 300); p.fillText('YOUR OWN', 180, 176, 300); p.strokeStyle = '#c8452b'; p.lineWidth = 20; p.lineCap = 'round'; p.beginPath(); p.moveTo(180, 222); p.lineTo(180, 332); p.moveTo(125, 277); p.lineTo(235, 277); p.stroke(); return c;
+  }
   const [c, p] = canvas(360, 384); p.fillStyle = '#14100d'; p.fillRect(0, 0, 360, 384);
   p.fillStyle = '#f3e6c8'; let size = 38; const words = cart.name.toUpperCase(); do { p.font = `800 ${--size}px "Avenir Next Condensed", "Arial Narrow", Arial, sans-serif`; } while (size > 17 && p.measureText(words).width > 332); p.textBaseline = 'middle'; p.fillText(words, 14, 42, 332);
   BANDS.forEach((b, i) => { p.fillStyle = b; p.fillRect(0, 78 + i * 7, 360, 5); });
