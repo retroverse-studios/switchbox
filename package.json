@@ -6,6 +6,7 @@
   "scripts": {
     "build": "node tools/build.mjs",
     "testcard": "node tools/testcard.mjs",
+    "test": "node --test test/",
     "games": "node tools/games.mjs",
     "start": "python3 -m http.server 8620 -d site"
   },

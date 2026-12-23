@@ -843,6 +843,42 @@
   ]
  },
  {
+  "id": "astron",
+  "name": "ASTRON",
+  "line": "An astrology toy. Enter a birth date and see where the Sun, the Moon and eight planets were that day.",
+  "page": "https://astron-2600.retroverse.studio/",
+  "manual": "https://astron-2600.retroverse.studio/manual.html",
+  "rom": "https://astron-2600.retroverse.studio/astron.bin",
+  "type": "bankswitch_3E",
+  "genre": [
+   "arcade"
+  ],
+  "players": "1 2",
+  "tags": "astrology zodiac star signs star sign horoscope birth chart natal wheel sun moon planets mercury venus mars jupiter saturn uranus neptune pluto stargazer telescope birthday birth date match friend compatibility synastry party toy 64K 3E one or two players 1 player 2 players early release early build ",
+  "keys": [
+   [
+    "↑ ↓",
+    "Change the date, or the voice on a page"
+   ],
+   [
+    "← →",
+    "Move between day, month and year, or go round the planets"
+   ],
+   [
+    "Space",
+    "Go on, open a page, or go back to the wheel"
+   ],
+   [
+    "Hold Space",
+    "For a second, on the wheel or a page: a friend, or another date"
+   ],
+   [
+    "F2, Reset",
+    "Back to the date"
+   ]
+  ]
+ },
+ {
   "id": "keepers-arcade",
   "name": "Keepers: Arcade",
   "line": "A video arcade, 1981 to 1983. Buy machines, empty the coin boxes, fix what breaks, and pay the rent for three years while the crowds come and then go.",
@@ -1211,6 +1247,539 @@
    [
     "F2, Reset",
     "The same game again"
+   ]
+  ]
+ },
+ {
+  "id": "two-voices-christmas",
+  "name": "Two Voices: Christmas",
+  "short": "Christmas",
+  "set": "two-voices",
+  "line": "Sing along, play along or listen: Jingle Bells, We Wish You a Merry Christmas, Deck the Halls and more.",
+  "page": "https://two-voices.retroverse.studio/#christmas",
+  "manual": "https://two-voices.retroverse.studio/manual.html",
+  "rom": "https://two-voices.retroverse.studio/two-voices-christmas.bin",
+  "genre": [
+   "music"
+  ],
+  "players": "1",
+  "tags": "Two Voices song songs singalong sing karaoke music tune words lyrics 32K one player 1 player Christmas Jingle Bells, We Wish You a Merry Christmas, Deck the Halls, Good King Wenceslas, Silent Night, Hark! The Herald Angels Sing, Deck the Den",
+  "keys": [
+   [
+    "← →",
+    "Choose SING, PLAY or LISTEN. On a start screen, change the line"
+   ],
+   [
+    "↑ ↓",
+    "Choose a line"
+   ],
+   [
+    "Space",
+    "Go on, or start the song. In PLAY, catch the note"
+   ],
+   [
+    "Hold Space",
+    "Two seconds: go back"
+   ],
+   [
+    "F1, Select",
+    "The next song"
+   ],
+   [
+    "F2, Reset",
+    "Back to the title"
+   ]
+  ]
+ },
+ {
+  "id": "two-voices-sea-shanties",
+  "name": "Two Voices: Sea Shanties",
+  "short": "Sea Shanties",
+  "set": "two-voices",
+  "line": "Sing along, play along or listen: Drunken Sailor, Spanish Ladies, Blow the Man Down and more.",
+  "page": "https://two-voices.retroverse.studio/#sea-shanties",
+  "manual": "https://two-voices.retroverse.studio/manual.html",
+  "rom": "https://two-voices.retroverse.studio/two-voices-sea-shanties.bin",
+  "genre": [
+   "music"
+  ],
+  "players": "1",
+  "tags": "Two Voices song songs singalong sing karaoke music tune words lyrics 32K one player 1 player Sea Shanties Drunken Sailor, Spanish Ladies, Blow the Man Down, Leave Her Johnny, Shenandoah",
+  "keys": [
+   [
+    "← →",
+    "Choose SING, PLAY or LISTEN. On a start screen, change the line"
+   ],
+   [
+    "↑ ↓",
+    "Choose a line"
+   ],
+   [
+    "Space",
+    "Go on, or start the song. In PLAY, catch the note"
+   ],
+   [
+    "Hold Space",
+    "Two seconds: go back"
+   ],
+   [
+    "F1, Select",
+    "The next song"
+   ],
+   [
+    "F2, Reset",
+    "Back to the title"
+   ]
+  ]
+ },
+ {
+  "id": "two-voices-birthday-party",
+  "name": "Two Voices: Party Songs",
+  "short": "Party Songs",
+  "set": "two-voices",
+  "line": "Sing along, play along or listen: Happy Birthday to You, For He's a Jolly Good Fellow, Auld Lang Syne and more.",
+  "page": "https://two-voices.retroverse.studio/#party-songs",
+  "manual": "https://two-voices.retroverse.studio/manual.html",
+  "rom": "https://two-voices.retroverse.studio/two-voices-birthday-party.bin",
+  "genre": [
+   "music"
+  ],
+  "players": "1",
+  "tags": "Two Voices song songs singalong sing karaoke music tune words lyrics 32K one player 1 player Party Songs Birthday and Party Happy Birthday to You, For He's a Jolly Good Fellow, Auld Lang Syne, Pop Goes the Weasel, Here We Go Round the Mulberry Bush, When the Saints Go Marching In",
+  "keys": [
+   [
+    "← →",
+    "Choose SING, PLAY or LISTEN. On a start screen, change the line"
+   ],
+   [
+    "↑ ↓",
+    "Choose a line"
+   ],
+   [
+    "Space",
+    "Go on, or start the song. In PLAY, catch the note"
+   ],
+   [
+    "Hold Space",
+    "Two seconds: go back"
+   ],
+   [
+    "F1, Select",
+    "The next song"
+   ],
+   [
+    "F2, Reset",
+    "Back to the title"
+   ]
+  ]
+ },
+ {
+  "id": "two-voices-nursery-rhymes",
+  "name": "Two Voices: Nursery Rhymes",
+  "short": "Nursery Rhymes",
+  "set": "two-voices",
+  "line": "Sing along, play along or listen: Twinkle Twinkle Little Star, Mary Had a Little Lamb, Row Row Row Your Boat and more.",
+  "page": "https://two-voices.retroverse.studio/#nursery",
+  "manual": "https://two-voices.retroverse.studio/manual.html",
+  "rom": "https://two-voices.retroverse.studio/two-voices-nursery-rhymes.bin",
+  "genre": [
+   "music"
+  ],
+  "players": "1",
+  "tags": "Two Voices song songs singalong sing karaoke music tune words lyrics 32K one player 1 player Nursery Nursery Rhymes Twinkle Twinkle Little Star, Mary Had a Little Lamb, Row Row Row Your Boat, Hickory Dickory Dock, Frère Jacques, Old MacDonald Had a Farm, London Bridge Is Falling Down, Humpty Dumpty, Baa Baa Black Sheep",
+  "keys": [
+   [
+    "← →",
+    "Choose SING, PLAY or LISTEN. On a start screen, change the line"
+   ],
+   [
+    "↑ ↓",
+    "Choose a line"
+   ],
+   [
+    "Space",
+    "Go on, or start the song. In PLAY, catch the note"
+   ],
+   [
+    "Hold Space",
+    "Two seconds: go back"
+   ],
+   [
+    "F1, Select",
+    "The next song"
+   ],
+   [
+    "F2, Reset",
+    "Back to the title"
+   ]
+  ]
+ },
+ {
+  "id": "two-voices-marching",
+  "name": "Two Voices: Marching",
+  "short": "Marching",
+  "set": "two-voices",
+  "line": "Sing along, play along or listen: When Johnny Comes Marching Home, The Grand Old Duke of York, The British Grenadiers and more.",
+  "page": "https://two-voices.retroverse.studio/#marching",
+  "manual": "https://two-voices.retroverse.studio/manual.html",
+  "rom": "https://two-voices.retroverse.studio/two-voices-marching.bin",
+  "genre": [
+   "music"
+  ],
+  "players": "1",
+  "tags": "Two Voices song songs singalong sing karaoke music tune words lyrics 32K one player 1 player Marching When Johnny Comes Marching Home, The Grand Old Duke of York, The British Grenadiers, Yankee Doodle, It's a Long Way to Tipperary, Over There; to play along with, no words: Pack Up Your Troubles, The Stars and Stripes Forever, Colonel Bogey",
+  "keys": [
+   [
+    "← →",
+    "Choose SING, PLAY or LISTEN. On a start screen, change the line"
+   ],
+   [
+    "↑ ↓",
+    "Choose a line"
+   ],
+   [
+    "Space",
+    "Go on, or start the song. In PLAY, catch the note"
+   ],
+   [
+    "Hold Space",
+    "Two seconds: go back"
+   ],
+   [
+    "F1, Select",
+    "The next song"
+   ],
+   [
+    "F2, Reset",
+    "Back to the title"
+   ]
+  ]
+ },
+ {
+  "id": "two-voices-music-hall",
+  "name": "Two Voices: Music Hall",
+  "short": "Music Hall",
+  "set": "two-voices",
+  "line": "Sing along, play along or listen: Daisy Bell, Oh! I Do Like to Be Beside the Seaside, In the Good Old Summer Time and more.",
+  "page": "https://two-voices.retroverse.studio/#music-hall",
+  "manual": "https://two-voices.retroverse.studio/manual.html",
+  "rom": "https://two-voices.retroverse.studio/two-voices-music-hall.bin",
+  "genre": [
+   "music"
+  ],
+  "players": "1",
+  "tags": "Two Voices song songs singalong sing karaoke music tune words lyrics 32K one player 1 player Music Hall Daisy Bell, Oh! I Do Like to Be Beside the Seaside, In the Good Old Summer Time, Waiting at the Church",
+  "keys": [
+   [
+    "← →",
+    "Choose SING, PLAY or LISTEN. On a start screen, change the line"
+   ],
+   [
+    "↑ ↓",
+    "Choose a line"
+   ],
+   [
+    "Space",
+    "Go on, or start the song. In PLAY, catch the note"
+   ],
+   [
+    "Hold Space",
+    "Two seconds: go back"
+   ],
+   [
+    "F1, Select",
+    "The next song"
+   ],
+   [
+    "F2, Reset",
+    "Back to the title"
+   ]
+  ]
+ },
+ {
+  "id": "two-voices-around-the-world",
+  "name": "Two Voices: Around the World",
+  "short": "Around the World",
+  "set": "two-voices",
+  "line": "Sing along, play along or listen: Sur le Pont d'Avignon, Funiculì Funiculà, Sakura Sakura and more.",
+  "page": "https://two-voices.retroverse.studio/#around-the-world",
+  "manual": "https://two-voices.retroverse.studio/manual.html",
+  "rom": "https://two-voices.retroverse.studio/two-voices-around-the-world.bin",
+  "genre": [
+   "music"
+  ],
+  "players": "1",
+  "tags": "Two Voices song songs singalong sing karaoke music tune words lyrics 32K one player 1 player World Songs Around the World Sur le Pont d'Avignon, Funiculì Funiculà, Sakura Sakura, Alouette, Molly Malone, Muss i denn, Santa Lucia, La Cucaracha, Loch Lomond, each sung in its own language",
+  "keys": [
+   [
+    "← →",
+    "Choose SING, PLAY or LISTEN. On a start screen, change the line"
+   ],
+   [
+    "↑ ↓",
+    "Choose a line"
+   ],
+   [
+    "Space",
+    "Go on, or start the song. In PLAY, catch the note"
+   ],
+   [
+    "Hold Space",
+    "Two seconds: go back"
+   ],
+   [
+    "F1, Select",
+    "The next song"
+   ],
+   [
+    "F2, Reset",
+    "Back to the title"
+   ]
+  ]
+ },
+ {
+  "id": "two-voices-campfire",
+  "name": "Two Voices: Campfire",
+  "short": "Campfire",
+  "set": "two-voices",
+  "line": "Sing along, play along or listen: Clementine, Home on the Range, Low Bridge (the Erie Canal) and more.",
+  "page": "https://two-voices.retroverse.studio/#campfire",
+  "manual": "https://two-voices.retroverse.studio/manual.html",
+  "rom": "https://two-voices.retroverse.studio/two-voices-campfire.bin",
+  "genre": [
+   "music"
+  ],
+  "players": "1",
+  "tags": "Two Voices song songs singalong sing karaoke music tune words lyrics 32K one player 1 player Campfire Campfire and Folk Clementine, Home on the Range, Low Bridge (the Erie Canal), On Top of Old Smoky, Red River Valley, Down in the Valley, This Old Man, She'll Be Coming Round the Mountain",
+  "keys": [
+   [
+    "← →",
+    "Choose SING, PLAY or LISTEN. On a start screen, change the line"
+   ],
+   [
+    "↑ ↓",
+    "Choose a line"
+   ],
+   [
+    "Space",
+    "Go on, or start the song. In PLAY, catch the note"
+   ],
+   [
+    "Hold Space",
+    "Two seconds: go back"
+   ],
+   [
+    "F1, Select",
+    "The next song"
+   ],
+   [
+    "F2, Reset",
+    "Back to the title"
+   ]
+  ]
+ },
+ {
+  "id": "two-voices-hymns",
+  "name": "Two Voices: Hymns",
+  "short": "Hymns",
+  "set": "two-voices",
+  "line": "Sing along, play along or listen: Amazing Grace, All Things Bright and Beautiful, Michael Row the Boat Ashore and more.",
+  "page": "https://two-voices.retroverse.studio/#hymns",
+  "manual": "https://two-voices.retroverse.studio/manual.html",
+  "rom": "https://two-voices.retroverse.studio/two-voices-hymns.bin",
+  "genre": [
+   "music"
+  ],
+  "players": "1",
+  "tags": "Two Voices song songs singalong sing karaoke music tune words lyrics 32K one player 1 player Hymns Hymns and Spirituals Amazing Grace, All Things Bright and Beautiful, Michael Row the Boat Ashore, Swing Low Sweet Chariot, Abide with Me, Go Tell It on the Mountain, Down by the Riverside, The Battle Hymn of the Republic",
+  "keys": [
+   [
+    "← →",
+    "Choose SING, PLAY or LISTEN. On a start screen, change the line"
+   ],
+   [
+    "↑ ↓",
+    "Choose a line"
+   ],
+   [
+    "Space",
+    "Go on, or start the song. In PLAY, catch the note"
+   ],
+   [
+    "Hold Space",
+    "Two seconds: go back"
+   ],
+   [
+    "F1, Select",
+    "The next song"
+   ],
+   [
+    "F2, Reset",
+    "Back to the title"
+   ]
+  ]
+ },
+ {
+  "id": "two-voices-originals",
+  "name": "Two Voices: Originals",
+  "short": "Originals",
+  "set": "two-voices",
+  "line": "Sing along, play along or listen: The Odd Sock, Rain on the Roof (a round), Pass It On and more.",
+  "page": "https://two-voices.retroverse.studio/#originals",
+  "manual": "https://two-voices.retroverse.studio/manual.html",
+  "rom": "https://two-voices.retroverse.studio/two-voices-originals.bin",
+  "genre": [
+   "music"
+  ],
+  "players": "1",
+  "tags": "Two Voices song songs singalong sing karaoke music tune words lyrics 32K one player 1 player Originals The Odd Sock, Rain on the Roof (a round), Pass It On, Toast It Slow, Sleepy House, The Tidy-Up March",
+  "keys": [
+   [
+    "← →",
+    "Choose SING, PLAY or LISTEN. On a start screen, change the line"
+   ],
+   [
+    "↑ ↓",
+    "Choose a line"
+   ],
+   [
+    "Space",
+    "Go on, or start the song. In PLAY, catch the note"
+   ],
+   [
+    "Hold Space",
+    "Two seconds: go back"
+   ],
+   [
+    "F1, Select",
+    "The next song"
+   ],
+   [
+    "F2, Reset",
+    "Back to the title"
+   ]
+  ]
+ },
+ {
+  "id": "two-voices-lullabies",
+  "name": "Two Voices: Lullabies",
+  "short": "Lullabies",
+  "set": "two-voices",
+  "line": "Sing along, play along or listen: Brahms' Lullaby, Rock-a-bye Baby, All Through the Night and more.",
+  "page": "https://two-voices.retroverse.studio/#lullabies",
+  "manual": "https://two-voices.retroverse.studio/manual.html",
+  "rom": "https://two-voices.retroverse.studio/two-voices-lullabies.bin",
+  "genre": [
+   "music"
+  ],
+  "players": "1",
+  "tags": "Two Voices song songs singalong sing karaoke music tune words lyrics 32K one player 1 player Lullabies Brahms' Lullaby, Rock-a-bye Baby, All Through the Night, Sweet and Low, Golden Slumbers, Sleep Baby Sleep, Bye Baby Bunting, Fais dodo (in French), Lavender's Blue",
+  "keys": [
+   [
+    "← →",
+    "Choose SING, PLAY or LISTEN. On a start screen, change the line"
+   ],
+   [
+    "↑ ↓",
+    "Choose a line"
+   ],
+   [
+    "Space",
+    "Go on, or start the song. In PLAY, catch the note"
+   ],
+   [
+    "Hold Space",
+    "Two seconds: go back"
+   ],
+   [
+    "F1, Select",
+    "The next song"
+   ],
+   [
+    "F2, Reset",
+    "Back to the title"
+   ]
+  ]
+ },
+ {
+  "id": "two-voices-bush-songs",
+  "name": "Two Voices: Bush Songs",
+  "short": "Bush Songs",
+  "set": "two-voices",
+  "line": "Sing along, play along or listen: Waltzing Matilda, Click Go the Shears, Botany Bay and more.",
+  "page": "https://two-voices.retroverse.studio/#bush-songs",
+  "manual": "https://two-voices.retroverse.studio/manual.html",
+  "rom": "https://two-voices.retroverse.studio/two-voices-bush-songs.bin",
+  "genre": [
+   "music"
+  ],
+  "players": "1",
+  "tags": "Two Voices song songs singalong sing karaoke music tune words lyrics 32K one player 1 player Bush Songs Australian Bush Songs Waltzing Matilda, Click Go the Shears, Botany Bay, Bound for South Australia",
+  "keys": [
+   [
+    "← →",
+    "Choose SING, PLAY or LISTEN. On a start screen, change the line"
+   ],
+   [
+    "↑ ↓",
+    "Choose a line"
+   ],
+   [
+    "Space",
+    "Go on, or start the song. In PLAY, catch the note"
+   ],
+   [
+    "Hold Space",
+    "Two seconds: go back"
+   ],
+   [
+    "F1, Select",
+    "The next song"
+   ],
+   [
+    "F2, Reset",
+    "Back to the title"
+   ]
+  ]
+ },
+ {
+  "id": "two-voices-classics",
+  "name": "Two Voices: Classics",
+  "short": "Classics",
+  "set": "two-voices",
+  "line": "Sing along, play along or listen: Ode to Joy, Für Elise, The Blue Danube and more.",
+  "page": "https://two-voices.retroverse.studio/#classics",
+  "manual": "https://two-voices.retroverse.studio/manual.html",
+  "rom": "https://two-voices.retroverse.studio/two-voices-classics.bin",
+  "genre": [
+   "music"
+  ],
+  "players": "1",
+  "tags": "Two Voices song songs singalong sing karaoke music tune words lyrics 32K one player 1 player Classics Popular Classics Ode to Joy, Für Elise, The Blue Danube, Can-Can, Morning, The Entertainer, Eine kleine Nachtmusik, In the Hall of the Mountain King, William Tell Overture",
+  "keys": [
+   [
+    "← →",
+    "Choose SING, PLAY or LISTEN. On a start screen, change the line"
+   ],
+   [
+    "↑ ↓",
+    "Choose a line"
+   ],
+   [
+    "Space",
+    "Go on, or start the song. In PLAY, catch the note"
+   ],
+   [
+    "Hold Space",
+    "Two seconds: go back"
+   ],
+   [
+    "F1, Select",
+    "The next song"
+   ],
+   [
+    "F2, Reset",
+    "Back to the title"
    ]
   ]
  }

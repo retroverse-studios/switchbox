@@ -1,6 +1,6 @@
 // The living room. It draws, and says what was clicked; it knows nothing about films, songs or games.
 import * as THREE from 'three';
-import { booklet, canvas, cover, label, listings, ring, rug, shag, sky, texture, wallpaper, wood } from './paint.js';
+import { booklet, canvas, cover, drawerFront, label, plaque, listings, ring, rug, shag, sky, texture, wallpaper, wood } from './paint.js';
 const calm = matchMedia('(prefers-reduced-motion: reduce)'), V = (x, y, z) => new THREE.Vector3(x, y, z), ease = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
 // Where you can look from. at: the middle of what you see. wide, high: what must fit in the window. from: which way you stand.
 export const VIEWS = {
@@ -8,7 +8,7 @@ export const VIEWS = {
   tv: { at: V(-0.07, 0.905, 0.1), wide: 1.0, high: 0.8, from: V(0, 0, 1), still: true, tall: { at: V(-0.09, 0.905, 0.1), wide: 0.86, high: 0.7 } },
   full: { at: V(-0.1, 0.905, 0.06), wide: 0.75, high: 0.59, from: V(0, 0, 1), still: true },
   radio: { at: V(-0.04, 1.44, 0.05), wide: 0.95, high: 0.52, from: V(0, 0.05, 1) },
-  shelf: { at: V(1.7, 1.12, -0.3), wide: 1.42, high: 1.56, from: V(-0.06, 0.02, 1) },
+  shelf: { at: V(1.7, 1.17, -0.3), wide: 1.42, high: 1.68, from: V(-0.06, 0.02, 1) },
   console: { at: V(0, 0.6, 0.75), wide: 1.25, high: 0.95, from: V(0, 0.55, 1), tall: { wide: 0.95 } },
 };
 const COLS = 6, CART = { w: 0.185, h: 0.205, d: 0.036 };
@@ -88,18 +88,46 @@ export function makeRoom(stage, glass, dial, channels) {
   // Something to read, leaning on the wall
   [['paper', 'The Daily Switch', 'All the news from every year at once', 0.3, 0.4, -0.84, -0.4], ['magazine', 'Fire Button', 'MAKE YOUR OWN ATARI THINGS', 0.22, 0.293, -0.76, -0.1]].forEach(([id, name, line, w, h, x, z], i) => { const o = new THREE.Group(); o.position.set(x, 0.5 + h / 2, z); o.rotation.set(-0.2, 0.12 - i * 0.05, 0); scene.add(o); const page = mat({ map: texture(cover(name, line, !!i)), roughness: i ? 0.4 : 0.95 }), edge = mat({ color: '#cfc4a6' }); mesh(new THREE.BoxGeometry(w, h, i ? 0.006 : 0.014), [edge, edge, edge, edge, page, edge], 0, 0, 0, o); touch('read:' + id, name, w, h, 0.03, 0, 0, 0, o); });
 
-  // The cartridge shelf
-  const shelf = new THREE.Group(); shelf.position.set(1.7, 1.12, -0.42); scene.add(shelf); const lit2 = new THREE.SpotLight('#ffe2b4', 7, 4, 0.75, 0.9, 1.5); lit2.position.set(1.7, 2.35, 1.25); lit2.target = shelf; scene.add(lit2); const carts = new Map(), shell = mat({ color: '#1d1916', roughness: 0.6 }), pale = mat({ color: '#cfc4ab', roughness: 0.6 }); let rows = 0, boards = [];
-  function build(n) { boards.forEach((b) => shelf.remove(b)); boards = []; rows = Math.ceil(n / COLS); const w = COLS * (CART.w + 0.025) + 0.05, h = rows * (CART.h + 0.036) + 0.03; for (const s of [-1, 1]) boards.push(box(0.025, h, 0.17, walnut, (s * w) / 2, 0, 0, shelf)); for (let r = 0; r <= rows; r++) boards.push(box(w, 0.018, 0.17, walnut, 0, h / 2 - r * (CART.h + 0.036) - 0.008, 0, shelf)); boards.push(box(w, h, 0.01, panel, 0, 0, -0.08, shelf)); return h; }
-  const place = (i, h) => V(((i % COLS) - (COLS - 1) / 2) * (CART.w + 0.025), h / 2 - 0.02 - (Math.floor(i / COLS) + 1) * (CART.h + 0.036) + 0.018 + CART.h / 2, 0.015);
-  function addCart(cart) {
-    const g = new THREE.Group(), i = carts.size; scene.add(g); soft(CART.w - 0.02, CART.h - 0.02, CART.d, 0.008, cart.blank ? pale : shell, 0, 0, 0, g); const art = new THREE.MeshStandardMaterial({ map: texture(label(cart)), roughness: 0.45, emissive: '#ffffff', emissiveIntensity: 0.1 }); art.emissiveMap = art.map; const l = mesh(new THREE.PlaneGeometry(CART.w - 0.022, CART.h - 0.03), art, 0, 0, CART.d / 2 + 0.0012, g); l.castShadow = false; const hit = touch('cart:' + cart.id, cart.name, CART.w, CART.h, CART.d + 0.02, 0, 0, 0, g);
-    carts.set(cart.id, { cart, g, art, i, hit, state: 'shelf', from: null, t: 1, match: true, up: 0 }); const h = Math.ceil(carts.size / COLS) !== rows ? build(carts.size) : rows * (CART.h + 0.036) + 0.03; for (const c of carts.values()) { c.home = place(c.i, h).add(shelf.position); if (c.state === 'shelf') { c.g.position.copy(c.home); } }
-    
+  // The cartridge shelf. One shelf is in view at a time, and one of its drawers may be open, as a tray in front of it.
+  const shelf = new THREE.Group(); shelf.position.set(1.7, 1.12, -0.42); scene.add(shelf); const lit2 = new THREE.SpotLight('#ffe2b4', 7, 4, 0.75, 0.9, 1.5); lit2.position.set(1.7, 2.35, 1.25); lit2.target = shelf; scene.add(lit2);
+  const carts = new Map(), shell = mat({ color: '#1d1916', roughness: 0.6 }), pale = mat({ color: '#cfc4ab', roughness: 0.6 }), felt = mat({ color: '#23493f', roughness: 1 }), oak = mat({ map: texture(wood('#9a5f30', '#542c10')), roughness: 0.45 }), SIDE = CART.w + 0.025, UP = CART.h + 0.036, WIDE = COLS * SIDE + 0.05, tallOf = (rows) => rows * UP + 0.03; let rows = 0, boards = [], opened = null, tray2 = null;
+  const clear = (o, from) => { from.remove(o); o.traverse((x) => x.geometry?.dispose()); };
+  function build(n) {
+    if (n === rows) return; boards.forEach((b) => clear(b, shelf)); boards = []; rows = n; const h = tallOf(n); for (const x of [-1, 1]) boards.push(box(0.025, h, 0.17, walnut, (x * WIDE) / 2, 0, 0, shelf)); for (let r = 0; r <= rows; r++) boards.push(box(WIDE, 0.018, 0.17, walnut, 0, h / 2 - r * UP - 0.008, 0, shelf)); boards.push(box(WIDE, h, 0.01, panel, 0, 0, -0.08, shelf));
+    sign.position.y = h / 2 + 0.055; back.scale.y = h; VIEWS.shelf.high = h + 0.2;
   }
+  // The name of the shelf, on top of it, with an arrow at each end when there is another
+  const sign = new THREE.Group(), plate2 = mat({ roughness: 0.5 }); shelf.add(sign); box(0.62, 0.1, 0.02, oak, 0, 0, 0.03, sign); mesh(new THREE.PlaneGeometry(0.6, 0.0833), plate2, 0, 0, 0.0412, sign).castShadow = false; const turns = [-1, 1].map((d) => touch('shelf:' + d, d < 0 ? 'The shelf before' : 'The next shelf', 0.12, 0.11, 0.04, d * 0.25, 0, 0.04, sign));
+  const back = touch('closed:', 'Close the drawer', WIDE, 1, 0.02, 0, 0, 0.13, shelf); back.userData.off = true;
+  const place = (i, n, cols, h) => V(((i % cols) - (cols - 1) / 2) * SIDE, h / 2 - 0.02 - (Math.floor(i / cols) + 1) * UP + 0.018 + CART.h / 2, 0.015);
+  const paintOn = (c) => { c.art.map?.dispose(); c.art.map = c.art.emissiveMap = texture(c.cart.drawer ? drawerFront(c.cart) : label(c.cart, sheetNow)); c.art.needsUpdate = true; c.painted = c.cart.name + '|' + (c.cart.count ?? ''); c.hit.userData.name = c.cart.drawer ? `${c.cart.name}: ${c.cart.count === 1 ? '1 cartridge' : c.cart.count + ' cartridges'}. Open the drawer` : c.cart.name; };
+  function made(cart) {
+    let c = carts.get(cart.id); if (c) { c.cart = cart; if (c.painted !== cart.name + '|' + (cart.count ?? '')) paintOn(c); return c; }
+    const g = new THREE.Group(), art = new THREE.MeshStandardMaterial({ roughness: 0.45, emissive: '#ffffff', emissiveIntensity: 0.1 }), d = cart.drawer ? 0.1 : CART.d; scene.add(g);
+    if (cart.drawer) { box(CART.w + 0.012, CART.h + 0.008, d, oak, 0, 0, 0, g); mesh(new THREE.SphereGeometry(0.013, 20, 14), metal, 0, -0.068, d / 2 + 0.014, g); } else soft(CART.w - 0.02, CART.h - 0.02, CART.d, 0.008, cart.blank ? pale : shell, 0, 0, 0, g);
+    mesh(new THREE.PlaneGeometry(CART.w - 0.022, CART.h - 0.03), art, 0, 0, d / 2 + 0.0012, g).castShadow = false;
+    g.position.copy(shelf.position); c = { cart, g, art, hit: touch('cart:' + cart.id, cart.name, CART.w, CART.h, d + 0.02, 0, 0, 0, g), state: 'shelf', home: null, t: 1, match: true, up: 0, size: 1 }; c.hit.userData.off = true; carts.set(cart.id, c); paintOn(c); return c;
+  }
+  // What to put out: the shelf's name, its things in order, and the drawer that is open, if one is. `many` is how many shelves there are.
+  function arrange({ name, items, drawer, many }) {
+    build(Math.max(6, Math.ceil(items.length / COLS))); const h = tallOf(rows), was = new Map([...carts].map(([id, c]) => [id, c.home])), wasOpen = opened; plate2.map?.dispose(); plate2.map = texture(plaque(name, many > 1)); plate2.needsUpdate = true; for (const t of turns) t.userData.off = many < 2;
+    for (const c of carts.values()) { c.home = null; c.deep = false; } items.forEach((it, i) => { made(it).home = place(i, items.length, COLS, h).add(shelf.position); }); const hole = drawer && carts.get(drawer.id)?.home; opened = drawer?.id ?? null; back.userData.off = !drawer; if (tray2) { clear(tray2, scene); tray2 = null; }
+    if (drawer) {
+      const n = drawer.items.length, cols = n > 15 ? COLS : Math.max(3, Math.min(5, n)), deep = Math.max(1, Math.ceil(n / cols)), w = cols * SIDE + 0.05, t = tallOf(deep); tray2 = new THREE.Group(); tray2.position.copy(shelf.position); tray2.position.z += 0.24; scene.add(tray2); box(w, t, 0.012, felt, 0, 0, -0.03, tray2); for (const x of [-1, 1]) { box(0.02, t + 0.04, 0.07, oak, (x * (w + 0.02)) / 2, 0, 0, tray2); box(w + 0.04, 0.02, 0.07, oak, 0, (x * (t + 0.02)) / 2, 0, tray2); }
+      drawer.items.forEach((it, i) => { const c = made(it); c.home = place(i, n, cols, t).add(tray2.position); c.deep = true; });
+    }
+    for (const [id, c] of carts) {
+      c.hit.userData.off = c.state === 'shelf' && (!c.home || (!!drawer && !c.deep)); if (c.state !== 'shelf') continue; const from = was.get(id);
+      if (c.home && !from) { if (c.deep && hole && opened !== wasOpen) { c.path = [hole.clone(), null]; c.t = calm.matches ? 1 : 0; } else { c.t = 1; c.size = calm.matches ? 1 : 0.7; } }
+      else if (c.home && from && from.distanceTo(c.home) > 0.001) { c.path = [c.g.position.clone(), null]; c.t = calm.matches ? 1 : 0; }
+      else if (!c.home && from) { const into = !drawer && wasOpen && c.wasDeep && carts.get(wasOpen)?.home; if (into && !calm.matches) { c.path = [c.g.position.clone(), into.clone()]; c.t = 0; } else { c.t = 1; c.art.map?.dispose(); } }
+    }
+    for (const c of carts.values()) c.wasDeep = c.deep;
+  }
+  function forget(id) { const c = carts.get(id); if (!c) return; clear(c.g, scene); c.art.map?.dispose(); c.art.dispose(); hits.splice(hits.indexOf(c.hit), 1); carts.delete(id); }
   const slot = V(-0.04, 0.36 + 0.03 + 0.18, 1.02 - 0.02 - 0.085), above = slot.clone().add(V(0, 0.3, 0)), flat = new THREE.Quaternion(), tipped = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.12, 0, 0));
-  function send(id, state) { const c = carts.get(id); if (!c || c.state === state) return; c.path = [c.g.position.clone(), ...(state === 'slot' ? [above, slot] : c.state === 'slot' ? [above, null] : [null])]; c.turned = c.g.quaternion.clone(); c.state = state; c.t = calm.matches ? 1 : 0; }
-  const end = (c) => (c.state === 'held' ? held() : c.state === 'slot' ? slot : c.home), held = () => { const p = pose('shelf'); return p.eye.clone().lerp(p.at, 0.5); };
+  function send(id, state) { const c = carts.get(id); if (!c || c.state === state) return; c.path = [c.g.position.clone(), ...(state === 'slot' ? [above, slot] : c.state === 'slot' ? [above, null] : [null])]; c.state = state; c.t = calm.matches ? 1 : 0; c.hit.userData.off = state === 'shelf' && (!c.home || (!!opened && !c.deep)); }
+  const end = (c) => (c.state === 'held' ? held() : c.state === 'slot' ? slot : c.home ?? shelf.position), held = () => { const p = pose('shelf'); return p.eye.clone().lerp(p.at, 0.5); };
 
   // The camera
   let W = 1, H = 1, foot = 0, dock = 0, now = 'couch', from = null, to = null, t = 1; const mouse = V(0, 0, 0), lean = V(0, 0, 0), eye = V(0, 1, 4), aim = V(0, 1, 0);
@@ -110,7 +138,7 @@ export function makeRoom(stage, glass, dial, channels) {
 
   // The mouse
   const ray = new THREE.Raycaster(), spot = new THREE.Vector2(); let over = null, onAct = () => {}, onOver = () => {};
-  const find = (e) => { spot.set((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2); ray.setFromCamera(spot, camera); return ray.intersectObjects(hits, false)[0]?.object.userData ?? null; };
+  const find = (e) => { spot.set((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2); ray.setFromCamera(spot, camera); return ray.intersectObjects(hits.filter((o) => !o.userData.off), false)[0]?.object.userData ?? null; };
   stage.addEventListener('pointermove', (e) => { mouse.set((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2, 0); if (e.pointerType !== 'mouse') return; over = find(e); stage.style.cursor = over ? 'pointer' : ''; onOver(over, e.clientX, e.clientY); }); stage.addEventListener('pointerleave', () => { over = null; onOver(null); });
   const held1 = (h) => /^(switch|joy):/.test(h?.act ?? ''), hub = () => { const p = stick.localToWorld(V(0, 0.07, 0)).project(camera); return [((p.x + 1) / 2) * innerWidth, ((1 - p.y) / 2) * innerHeight]; };
   // Hold the stick and move: it follows
@@ -134,16 +162,16 @@ export function makeRoom(stage, glass, dial, channels) {
     for (const o of arrows) { const { x, y } = state.joy, on = { up: y > 0, down: y < 0, left: x < 0, right: x > 0 }[o.userData.id], near = over?.act.startsWith('joy:'); o.material.opacity = near01(o.material.opacity, on || over?.act === 'joy:' + o.userData.id ? 1 : near ? 0.45 : 0, dt * 14); o.material.color.set(on ? '#ff6a3c' : '#ffd891'); }
     drawn = calm.matches ? +!!state.shut : near01(drawn, state.shut ? 1 : 0, dt * 3.2); for (const o of drapes) { const s = o.userData.s, wide = 0.34 + drawn * 0.37; o.scale.x = wide / 0.34; o.position.x = -1.72 + s * (0.69 - wide / 2); } day.intensity = near01(day.intensity, bright * (1 - drawn) * (state.night ? 1.5 : 0.7), dt * 4);
     if (book.visible) book.scale.setScalar(near01(book.scale.x, 1, dt * 5));
-    for (const c of carts.values()) { const e = end(c); if (c.t < 1) { c.t = Math.min(1, c.t + dt / (c.path.length > 2 ? 1.5 : 0.65)); const n = c.path.length - 1, u = c.t * n, i = Math.min(n - 1, Math.floor(u)); c.g.position.lerpVectors(c.path[i] ?? e, c.path[i + 1] ?? e, ease(u - i)); } else { const out = c.state === 'shelf' && (over?.act === 'cart:' + c.cart.id || c.pick) ? 0.09 : 0; c.up = near01(c.up, out, dt * 12); c.g.position.copy(e); c.g.position.z += c.up; } if (c.state === 'held' && !calm.matches) c.g.rotation.y = Math.sin(ms / 1100) * 0.13; else c.g.quaternion.slerp(c.state === 'slot' ? tipped : flat, Math.min(1, dt * 8)); c.dim = near01(c.dim ?? 1, c.match || c.state !== 'shelf' ? 1 : 0.13, dt * 8); c.art.color.setScalar(c.dim); c.art.emissiveIntensity = near01(c.art.emissiveIntensity, c.state === 'held' ? 0.6 : 0.1 * c.dim, dt * 6); }
+    for (const c of carts.values()) { c.g.visible = c.state !== 'shelf' || !!c.home || c.t < 1; if (!c.g.visible) continue; c.size = near01(c.size, 1, dt * 9); c.g.scale.setScalar(c.size); const e = end(c); if (c.t < 1) { c.t = Math.min(1, c.t + dt / (c.path.length > 2 ? 1.5 : 0.65)); const n = c.path.length - 1, u = c.t * n, i = Math.min(n - 1, Math.floor(u)); c.g.position.lerpVectors(c.path[i] ?? e, c.path[i + 1] ?? e, ease(u - i)); } else { const out = c.state === 'shelf' && (over?.act === 'cart:' + c.cart.id || c.pick) ? 0.09 : 0; c.up = near01(c.up, out, dt * 12); c.g.position.copy(e); c.g.position.z += c.up; } if (c.state === 'held' && !calm.matches) c.g.rotation.y = Math.sin(ms / 1100) * 0.13; else c.g.quaternion.slerp(c.state === 'slot' ? tipped : flat, Math.min(1, dt * 8)); c.dim = near01(c.dim ?? 1, c.state !== 'shelf' ? 1 : !c.match ? 0.13 : opened && !c.deep ? 0.22 : 1, dt * 8); c.art.color.setScalar(c.dim); c.art.emissiveIntensity = near01(c.art.emissiveIntensity, c.state === 'held' ? 0.6 : 0.1 * c.dim, dt * 6); }
     if (t < 1) { t = Math.min(1, t + dt / 1.1); const p = pose(now), k = ease(t); eye.lerpVectors(from.eye, p.eye, k); aim.lerpVectors(from.aim, p.at, k); } else { const p = pose(now); eye.copy(p.eye); aim.copy(p.at); }
     lean.lerp(calm.matches || VIEWS[now].still ? V(0, 0, 0) : mouse, Math.min(1, dt * 3)); camera.position.copy(eye); camera.position.x += lean.x * 0.1; camera.position.y += lean.y * 0.05; camera.lookAt(aim); renderer.render(scene, camera);
   });
   return {
-    state, look, addCart, send, get view() { return now; }, act: (f) => (onAct = f), over: (f) => (onOver = f), foot: (px) => { if (Math.abs(px - foot) > 2) { foot = px; size(); } }, every: (f) => live.push(f),
+    state, look, arrange, made, forget, send, get view() { return now; }, act: (f) => (onAct = f), over: (f) => (onOver = f), foot: (px) => { if (Math.abs(px - foot) > 2) { foot = px; size(); } }, every: (f) => live.push(f),
     flip: (id, forward) => (switches[id].to = forward ? 0.42 : -0.42), power: (on) => lamp.material.color.set(on ? '#ff3b22' : '#3a0a06'),
     side: (px) => { if (px !== dock) { dock = px; from = { eye: eye.clone(), aim: aim.clone() }; size(); t = calm.matches ? 1 : 0.35; } },
     booklet: (cart) => { book.visible = !!cart; if (cart) { jacket.map?.dispose(); jacket.map = texture(booklet(cart, sheetNow)); jacket.needsUpdate = true; book.scale.setScalar(0.01); } },
-    dress: (sheet) => { sheetNow = sheet; for (const { cart, art } of carts.values()) if (!cart.own) { art.map.dispose(); art.map = art.emissiveMap = texture(label(cart, sheet)); art.needsUpdate = true; } },
+    dress: (sheet) => { sheetNow = sheet; for (const c of carts.values()) if (!c.cart.own && !c.cart.drawer) paintOn(c); },
     show: (ids) => { for (const [id, c] of carts) c.match = !ids || ids.has(id); }, point: (id) => { for (const [k, c] of carts) c.pick = k === id; }, where: (act) => { const h = hits.find((o) => o.userData.act === act), p = h.getWorldPosition(V(0, 0, 0)).project(camera); return [((p.x + 1) / 2) * innerWidth, ((1 - p.y) / 2) * innerHeight]; }, info: () => renderer.info.render,
   };
 }

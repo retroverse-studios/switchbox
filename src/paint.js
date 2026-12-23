@@ -46,15 +46,24 @@ export function cover(name, line, magazine) {
   else { p.fillRect(20, 100, 320, 3); p.font = '700 36px Georgia, serif'; p.fillText('WHO TAPS ON', 180, 148, 320); p.fillText('A DEAD WIRE?', 180, 188, 320); p.fillStyle = '#8b8068'; p.fillRect(20, 210, 205, 130); for (let y = 0; y < 22; y++) for (const [x, w, from] of [[20, 97, 12], [128, 97, 12], [238, 102, 0]]) if (y >= from) p.fillRect(x, 216 + y * 11, w - ((y * 13) % 17), 4); } return c;
 }
 const BANDS = ['#c8452b', '#e38b2c', '#f0c04a', '#3f8f86'];
+// The front of a drawer: a card in a brass holder
+export function drawerFront({ name, count }) {
+  const [c, p] = canvas(360, 384); p.drawImage(wood('#9a5f30', '#542c10'), 0, 0, 360, 384); p.strokeStyle = '#3a1d0a'; p.lineWidth = 6; p.strokeRect(12, 12, 336, 360); p.fillStyle = '#b99a52'; p.fillRect(24, 44, 312, 200); p.fillStyle = '#f3e6c8'; p.fillRect(36, 56, 288, 176); p.fillStyle = '#2c1a0f'; p.textAlign = 'center';
+  const face = (n) => `800 ${n}px "Avenir Next Condensed", "Arial Narrow", Arial, sans-serif`, words = name.toUpperCase().split(' '), lines = ['']; p.font = face(62); for (const w of words) { const t = (lines.at(-1) + ' ' + w).trim(); if (p.measureText(t).width > 268 && lines.at(-1)) lines.push(w); else lines[lines.length - 1] = t; } const few = lines.length > 2 ? [lines[0], lines.slice(1).join(' ')] : lines; few.forEach((t, i) => p.fillText(t, 180, 132 + (i - (few.length - 1) / 2) * 56, 268)); p.font = '600 32px "Avenir Next Condensed", Arial, sans-serif'; p.fillText(count === 1 ? '1 cartridge' : `${count} cartridges`, 180, 218, 268); return c;
+}
+// The name of a shelf
+export function plaque(name, more) {
+  const [c, p] = canvas(864, 120); p.fillStyle = '#f3e6c8'; p.fillRect(0, 0, 864, 120); p.strokeStyle = '#c8452b'; p.lineWidth = 6; p.strokeRect(9, 9, 846, 102); p.fillStyle = '#2c1a0f'; p.textAlign = 'center'; p.textBaseline = 'middle'; p.font = '800 62px "Avenir Next Condensed", "Arial Narrow", Arial, sans-serif'; p.fillText(name.toUpperCase(), 432, 64, more ? 600 : 800); if (more) { p.fillStyle = '#c8452b'; for (const d of [-1, 1]) { p.beginPath(); p.moveTo(432 + d * 385, 60); p.lineTo(432 + d * 345, 34); p.lineTo(432 + d * 345, 86); p.fill(); } } return c;
+}
 export function label(cart, sheet) {
   if (cart.blank) {   // a plain sticker, written on by hand
     const [c, p] = canvas(360, 384); p.fillStyle = '#f7f1e1'; p.fillRect(0, 0, 360, 384); p.strokeStyle = '#b9ac8f'; p.lineWidth = 3; p.setLineDash([14, 10]); p.strokeRect(16, 16, 328, 352); p.setLineDash([]);
     p.fillStyle = '#23409a'; p.textAlign = 'center'; p.font = '700 66px "Marker Felt", "Comic Sans MS", "Segoe Print", cursive'; p.fillText('LOAD', 180, 102, 300); p.fillText('YOUR OWN', 180, 176, 300); p.strokeStyle = '#c8452b'; p.lineWidth = 20; p.lineCap = 'round'; p.beginPath(); p.moveTo(180, 222); p.lineTo(180, 332); p.moveTo(125, 277); p.lineTo(235, 277); p.stroke(); return c;
   }
   const [c, p] = canvas(360, 384); p.fillStyle = '#14100d'; p.fillRect(0, 0, 360, 384);
-  p.fillStyle = '#f3e6c8'; let size = 38; const words = cart.name.toUpperCase(); do { p.font = `800 ${--size}px "Avenir Next Condensed", "Arial Narrow", Arial, sans-serif`; } while (size > 17 && p.measureText(words).width > 332); p.textBaseline = 'middle'; p.fillText(words, 14, 42, 332);
+  p.fillStyle = '#f3e6c8'; let size = 38; const words = (cart.short ?? cart.name).toUpperCase(); do { p.font = `800 ${--size}px "Avenir Next Condensed", "Arial Narrow", Arial, sans-serif`; } while (size > 17 && p.measureText(words).width > 332); p.textBaseline = 'middle'; p.fillText(words, 14, 42, 332);
   BANDS.forEach((b, i) => { p.fillStyle = b; p.fillRect(0, 78 + i * 7, 360, 5); });
-  if (sheet) p.drawImage(sheet, (cart.at % 6) * 360, Math.floor(cart.at / 6) * 270, 360, 270, 0, 110, 360, 270);
-  else { p.fillStyle = '#e9d9b4'; p.fillRect(0, 110, 360, 270); BANDS.forEach((b, i) => { p.strokeStyle = b; p.lineWidth = 17; p.beginPath(); p.arc(180, 390, 190 - i * 24, Math.PI, 0); p.stroke(); }); p.fillStyle = '#4a2a14'; p.font = '700 24px "Avenir Next Condensed", Arial, sans-serif'; p.textAlign = 'center'; p.fillText('YOUR OWN CARTRIDGE', 180, 150); }
+  if (sheet && !cart.own) p.drawImage(sheet, (cart.at % 6) * 360, Math.floor(cart.at / 6) * 270, 360, 270, 0, 110, 360, 270);
+  else { const mix = parseInt(cart.id.slice(-2), 16) || 0; p.fillStyle = ['#e9d9b4', '#d9e0c4', '#e6cdb8', '#cddcdc'][mix >> 6]; p.fillRect(0, 110, 360, 270); BANDS.map((_, i) => BANDS[(i + mix) % 4]).forEach((b, i) => { p.strokeStyle = b; p.lineWidth = 17; p.beginPath(); p.arc(180, 390, 190 - i * 24, Math.PI, 0); p.stroke(); }); p.fillStyle = '#4a2a14'; p.font = '700 24px "Avenir Next Condensed", Arial, sans-serif'; p.textAlign = 'center'; p.fillText('YOUR OWN CARTRIDGE', 180, 150); }
   return c;
 }

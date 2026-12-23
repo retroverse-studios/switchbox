@@ -9,9 +9,11 @@ export const CHANNELS = [{ n: 3, label: '2/3', name: 'Games' }, { n: 4, look: 't
 const card = new Image(); card.src = 'testcard.png'; export const isCard = () => LOOK === 'test-card';
 // Channel 10 is the film itself, as ordinary video. Where the picture house has none, it shows Fine cells
 const tape = follower(), filmed = (f) => LOOK === 'film' && !!f?.original, sharp = () => (LOOK === 'film' ? 'fine-cells' : LOOK); let loudness = 0;
+// Fine cells was called MovieCart. A picture house that still has the old name gets asked for that
+const theirs = (l) => (l === 'fine-cells' && house?.screens?.length && !house.screens.some((x) => x.id === l) ? 'moviecart' : l);
 const follow = () => { const o = on(); if (!o || !filmed(o.film)) { tape.stop(); return false; } return tape.keep(`${HOUSE}/originals/${o.film.id}.mp4?v=${version}`, (o.picture + (((now() % 86400000) / 1000) * house.rate) % 1) / house.rate, loudness); };
 export const original = (watching, loud) => { loudness = loud; if (watching) follow(); else tape.stop(); };
-let LOOK = 'two-tone'; export const setLook = (l) => { LOOK = l; }, look = () => LOOK, describe = (l) => (l === 'test-card') ? 'Colour bars, greys and a circle, for setting up your television. Drawn by an Atari 2600.' : l === 'film' ? 'The film itself, as it was made, at the same moment as the other channels.' : house?.screens?.find((x) => x.id === l)?.about ?? '';
+let LOOK = 'two-tone'; export const setLook = (l) => { LOOK = l; }, look = () => LOOK, describe = (l) => (l === 'test-card') ? 'Colour bars, greys and a circle, for setting up your television. Drawn by an Atari 2600.' : l === 'film' ? 'The film itself, as it was made, at the same moment as the other channels.' : house?.screens?.find((x) => x.id === theirs(l))?.about ?? '';
 const CARD = 4, PART = 240, light = (v) => (v / 255) ** 2.2, mixed = [], seen = (pair) => (mixed[pair] ??= PALETTE[pair >> 7].map((v, c) => Math.round(255 * ((light(v) + light(PALETTE[pair & 127][c])) / 2) ** (1 / 2.2))));
 let house = null, ahead = 0, playing = null, version = null, shown = '', image = null; const files = new Map(), film = document.createElement('canvas'), pen = film.getContext('2d'), waves = new Map();
 export const now = () => Date.now() + ahead;
@@ -23,7 +25,7 @@ function get(path) {
   if (!files.has(path)) { const f = { data: null }; files.set(path, f); if (files.size > 10) files.delete(files.keys().next().value); fetch(HOUSE + path).then((r) => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then((b) => { f.data = new Uint8Array(b); }).catch(() => setTimeout(() => files.delete(path), 3000)); }
   return files.get(path).data;
 }
-const reel = (f, n) => get(`/reels/${sharp()}/${f.id}.reel?from=${n - (n % PART)}&v=${version}`), track = (f) => get(`/reels/sound/${f.id}.snd?v=${version}`);
+const reel = (f, n) => get(`/reels/${theirs(sharp())}/${f.id}.reel?from=${n - (n % PART)}&v=${version}`), track = (f) => get(`/reels/sound/${f.id}.snd?v=${version}`);
 export const full = (f) => f.title + (f.year && !f.guide ? `, ${f.year}` : '');
 export function on() { if (!house) return null; const o = whatsOn(house, now()), f = house.films[o.film]; return { film: f, next: house.films[o.next], picture: o.picture, left: (f.pictures - o.picture) / house.rate, show: house.sessions[o.session].name }; }
 // The story of each film, which the picture house keeps. Asked for again when the programme changes

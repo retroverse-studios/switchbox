@@ -34,9 +34,11 @@
   <div id="channels" hidden role="group" aria-label="Channels"></div>
   <div id="switches" hidden role="group" aria-label="The console's switches"></div>
   <form id="finder" hidden role="search">
-    <div class="row"><input type="search" id="find" placeholder="Search the shelf" aria-label="Search the shelf" autocomplete="off"><button type="button" id="lucky" class="main">Pick one for me</button><label class="button" id="own">Use your own ROM<input type="file" accept=".bin,.a26,.rom"></label></div>
+    <div class="row top"><div id="tabs" role="group" aria-label="Shelves"></div><button type="button" id="tidy">Tidy</button></div>
+    <div class="row"><input type="search" id="find" placeholder="Search every shelf" aria-label="Search every shelf" autocomplete="off"><button type="button" id="lucky" class="main">Pick one for me</button><label class="button" id="own">Use your own ROM<input type="file" accept=".bin,.a26,.rom,.json" multiple></label></div>
     <div class="row" id="moods" role="group" aria-label="What are you in the mood for?"></div>
-    <ul id="names" aria-label="Cartridges on the shelf"></ul>
+    <ul id="names" aria-label="Cartridges"></ul>
+    <p id="note" role="status"></p>
   </form>
 </main>
 
@@ -50,11 +52,11 @@
   <ul>
     <li><b>Radio:</b> <a href="https://switchbox-radio.retroverse.studio/">Switchbox Radio</a> plays songs about our games all day. For your own player: <code>https://radio.retroverse.studio/live</code></li>
     <li><b>TV:</b> turn the dial on the television, or press 4 to 9, or 0 for channel 10. Channels 4 to 8 show the same film as a different kind of Atari 2600 screen. Channel 9 is a test card, channel 10 is the original film, and channel 2/3 is the console. Switchbox TV shows <a href="https://picture-house.retroverse.studio/">The All-Day Picture House</a>: old films, as an Atari 2600 would show them. In a terminal: <code>curl -N https://picture-house.retroverse.studio</code></li>
-    <li><b>Games:</b> take a cartridge off the shelf, or drop in a ROM of your own. Each game has its own page, and <a href="https://2600.retroverse.studio/">RetroVerse 2600</a> lists them all.</li>
+    <li><b>Games:</b> take a cartridge off a shelf, or drop in ROMs of your own. A drawer holds a set of cartridges. <b>Tidy</b> is where you name, move and hide them, add shelves and drawers, and save it all to a file. Each game has its own page, and <a href="https://2600.retroverse.studio/">RetroVerse 2600</a> lists them all.</li>
   </ul>
   <p>There is a newspaper and a magazine by the television. The newspaper's people and towns are made up, and come from the games. The magazine's tools are real. Anything marked with an arrow opens another page.</p>
   <h3>Playing</h3>
-  <p>Arrow keys or a gamepad to move, <kbd>Space</kbd> to fire, <kbd>F1</kbd> for Select and <kbd>F2</kbd> for Reset. <kbd>F</kbd> fills the screen, and <kbd>Esc</kbd> sits you back on the couch. On the radio, full screen is patterns that move with the music: click, or press the arrow keys, for another. <b>Picture</b> has a rolling bar, a noisy signal, and NTSC, PAL or SECAM for the games. The switches and the joystick on the table work too. With a cartridge in, its manual is on the table, and Controls shows the keys. A ROM of your own stays in your browser. It is not sent anywhere.</p>
+  <p>Arrow keys or a gamepad to move, <kbd>Space</kbd> to fire, <kbd>F1</kbd> for Select and <kbd>F2</kbd> for Reset. <kbd>F</kbd> fills the screen, and <kbd>Esc</kbd> sits you back on the couch. On the radio, full screen is patterns that move with the music: click, or press the arrow keys, for another. <b>Picture</b> has a rolling bar, a noisy signal, and NTSC, PAL or SECAM for the games. The switches and the joystick on the table work too. With a cartridge in, its manual is on the table, and Controls shows the keys. ROMs of your own are kept in your browser, on this device. They are not sent anywhere. Clearing the browser’s data removes them, so save your shelves to a file if you want to be sure of them.</p>
   <h3>Who made this, and how</h3>
   <p>I am Michael Borck. I have followed the Atari 2600 scene for years and I am not an expert on the machine. The people who built the scene are. This page was made with the help of generative AI models, under my direction. <a href="https://github.com/retroverse-studios/switchbox/blob/main/AI-USE.md">AI-USE.md</a> has the details.</p>
   <p>The console is emulated by <a href="https://github.com/6502ts/6502.ts">6502.ts</a>, by Christian Speckner and contributors. The room is drawn with <a href="https://threejs.org/">three.js</a>. Both are under the <a href="licenses.txt">MIT licence</a>. From <a href="https://retroverse.studio/">RetroVerse Studios</a>. Not made or approved by Atari.</p>

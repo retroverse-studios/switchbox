@@ -89,3 +89,15 @@ Made with Trailerwright by recording the room. It shows songs only on the radio,
 ## 2026-12-23, channel 8
 
 Channel 8 is now called Fine cells. The look is our own program, inspired by MovieCart, and none of MovieCart's code is in it, so Michael asked for a different name. The picture house's page now has the same channel numbers as the dial here.
+
+## 2026-12-24: more than one shelf
+
+**Asked.** Several cartridges had been made since the shelf was filled, and Michael asked whether it needed an update. ASTRON and the thirteen Two Voices cartridges were missing. Thirteen that are so alike would crowd the shelf, so he suggested a drawer: click it, see all thirteen, and pick again. He also asked what happens to a ROM of your own, what it is called, and how someone with a lot of them would manage: more shelves, drawers, removing and hiding, a way back to the shelf as it came, a warning about browser storage, and a file to save and load.
+
+**Came back.** All of those. A drawer opens as a tray in front of the shelf. Your own ROMs used to be forgotten when you closed the page, and now they are kept, on a shelf called Your cartridges, named from their files. A search looks on every shelf and in every drawer, and it finds a song by its title. The Tidy panel does the rest.
+
+**Changed.** Michael's idea was for the saved file to hold the path to each ROM. A web page may not know or reopen a path on your computer, so the file holds the ROMs themselves. They are small.
+
+**Decided by the model.** Loading a file never deletes a ROM you have. Starting again keeps your ROMs too. A game added to the site later finds its own place on shelves you have already changed.
+
+**The model's mistakes.** The code that keeps the ROMs had the same name as an older function, and the shelf stayed empty until a test showed it. In a browser that refuses to store anything, the page raised an error as well as its message.

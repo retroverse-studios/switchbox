@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import * as S from '../src/shelves.js';
+const games = JSON.parse(fs.readFileSync(new URL('../site/games.json', import.meta.url))), own = (n) => Array.from({ length: n }, (_, i) => 'own-' + String(i).padStart(3, '0'));
+// Every cartridge is in exactly one place, no box is too full, and every drawer is on a shelf
+function sound(l, ids) {
+  const out = [...S.all(l), ...l.hidden]; assert.deepEqual([...out].sort(), [...ids].sort()); for (const s of l.shelves) assert.ok(s.items.length <= S.LIMIT, s.name); for (const [k, d] of Object.entries(l.drawers)) { assert.ok(d.items.length <= S.DEEP); assert.equal(l.shelves.filter((s) => s.items.includes(k)).length, 1, k); } assert.equal(new Set(l.shelves.map((s) => s.id)).size, l.shelves.length);
+}
+const ids = games.map((g) => g.id);
+
+test('the shelves as they come', () => { const l = S.fresh(games); sound(l, ids); assert.deepEqual(l.shelves.map((s) => s.name), ['RetroVerse', 'Your cartridges']); assert.equal(l.drawers['drawer-two-voices'].items.length, 13); assert.equal(l.shelves[1].items.length, 0); });
+test('two hundred ROMs spill over onto numbered shelves', () => { const o = own(200), l = S.fresh(games, o); sound(l, [...ids, ...o]); assert.deepEqual(l.shelves.slice(1).map((s) => s.name), ['Your cartridges', 'Your cartridges 2', 'Your cartridges 3', 'Your cartridges 4', 'Your cartridges 5']); });
+test('a new game finds its place, and one that is gone leaves', () => { const l = S.fresh(games.slice(1)); S.hide(l, ['agar']); const n = S.settle({ ...l, hidden: [...l.hidden, 'gone'] }, games); sound(n, ids); assert.deepEqual(S.where(n, ids[0]), { shelf: 'retroverse', drawer: null }); assert.deepEqual(n.hidden, ['agar']); });
+test('settling twice changes nothing', () => { const o = own(60), l = S.fresh(games, o); S.hide(l, ['agar']); S.newDrawer(l, l.shelves[1], 'Mine'); assert.deepEqual(S.settle(JSON.parse(JSON.stringify(l)), games, o), l); });
+test('nonsense becomes the shelves as they come, or near', () => { for (const bad of [null, 5, {}, { shelves: 'x' }, { shelves: [null, 3, { id: 4 }, { id: 'a', items: [1, null, 'agar', 'agar', 'drawer-x', 'drawer-toString'] }, { id: 'a' }], drawers: { 'drawer-x': null }, hidden: 'agar' }]) sound(S.settle(bad, games), ids); });
+test('a crowded shelf from a file is spread out', () => { const o = own(120), l = S.settle({ shelves: [{ id: 's', name: 'All', items: [...o, ...ids] }], drawers: {}, hidden: [] }, games, o); sound(l, [...ids, ...o]); });
+test('move, and drawers in drawers', () => {
+  const l = S.fresh(games, own(3)), d = S.newDrawer(l, S.shelfOf(l, 'yours'), 'Best'); S.move(l, ['agar', 'drawer-two-voices', 'own-000'], d); sound(l, [...ids, ...own(3)]); assert.equal(l.drawers[d].items.length, 15); assert.ok(!l.drawers['drawer-two-voices']); S.move(l, ['agar'], 'retroverse'); assert.deepEqual(S.where(l, 'agar'), { shelf: 'retroverse', drawer: null }); S.move(l, [d], 'retroverse'); assert.equal(S.where(l, 'own-000').shelf, 'retroverse'); S.move(l, [d], d); sound(l, [...ids, ...own(3)]);
+});
+test('a full drawer leaves the rest where they were', () => { const o = own(90), l = S.fresh(games, o), d = S.newDrawer(l, S.shelfOf(l, 'yours'), 'Big'); assert.equal(S.move(l, o, d), 90 - S.DEEP); sound(l, [...ids, ...o]); });
+test('hide and bring back', () => { const l = S.fresh(games); S.hide(l, ['drawer-two-voices', 'agar']); sound(l, ids); assert.equal(l.hidden.length, 14); assert.equal(S.where(l, 'agar'), null); S.show(l, [...l.hidden], games); sound(l, ids); assert.equal(l.drawers['drawer-two-voices'].items.length, 13); assert.equal(l.hidden.length, 0); });
+test('take shelves and drawers away', () => { const o = own(50), l = S.fresh(games, o); assert.ok(S.remove(l, 'retroverse', games)); sound(l, [...ids, ...o]); assert.ok(S.remove(l, 'drawer-two-voices', games)); sound(l, [...ids, ...o]); while (S.remove(l, l.shelves[0].id, games) && l.shelves.length > 1 && l.shelves.length < 9) { sound(l, [...ids, ...o]); if (l.shelves.length <= 3) break; } const one = S.fresh(games.slice(0, 3)); S.remove(one, 'yours', games); assert.equal(S.remove(one, 'retroverse', games), false); });
+test('your ROMs go on yours, or the shelf you made', () => { const l = S.fresh(games); assert.equal(S.target(l, { shelf: 'retroverse' }).id, 'yours'); const s = S.addShelf(l, 'Racing'); assert.equal(S.target(l, { shelf: s.id }), s); S.remove(l, 'yours', games); S.remove(l, s.id, games); assert.equal(S.target(l, { shelf: 'retroverse' }).name, 'Your cartridges'); });
+test('sort and front', () => { const l = S.fresh(games); S.sort(l, { shelf: 'retroverse' }, (i) => i); const it = l.shelves[0].items; assert.deepEqual(it, [...it].sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }))); S.toFront(l, ['wake-diver'], { shelf: 'retroverse' }); assert.equal(l.shelves[0].items[0], 'wake-diver'); sound(l, ids); });
+test('save and load', async () => {
+  const bytes = Uint8Array.from({ length: 65536 }, (_, i) => (i * 7) & 255), id = await S.idOf(bytes), l = S.fresh(games, [id]); S.rename(l, 'yours', 'Mine'); const f = await S.unpack(S.pack(l, [{ id, name: 'Test', bytes }])); assert.deepEqual(f.layout, l); assert.deepEqual(f.roms, [{ id, name: 'Test', bytes }]);
+  const forged = JSON.parse(S.pack(l, [{ id, name: 'Test', bytes }])); forged.roms[0].id = 'agar'; const g = await S.unpack(JSON.stringify(forged)); assert.equal(g.roms[0].id, id); forged.roms.push({ data: '!!' }, null, { data: 'AAAA' }); assert.equal((await S.unpack(JSON.stringify(forged))).roms.length, 1); for (const bad of ['', '{}', '[]', 'null', '{"switchbox":1}']) await assert.rejects(S.unpack(bad));
+});
+test('names from files', () => { for (const [a, b] of [['Night_Driver (1980) [!].bin', 'Night Driver'], ['still-life-v1.1.a26', 'still life v1.1'], ['Empire, The (USA).bin', 'The Empire'], ['Pick & Mix - two.bin', 'Pick & Mix - two'], ['(x).bin', 'My cartridge']]) assert.equal(S.nameOf(a), b); });

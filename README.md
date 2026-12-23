@@ -4,7 +4,8 @@ A living room from about 1977, in the browser. The radio, the television and the
 
 - **Radio:** [Switchbox Radio](https://switchbox-radio.retroverse.studio/), live. The radio's screen shows the song and its sound wave. You can read the story and the words of a song, and go from it to its game.
 - **TV:** Switchbox TV, showing [The All-Day Picture House](https://picture-house.retroverse.studio/), with a channel dial, a TV guide, the story behind each film, and a link to the original. Channel 10 shows the original film. Channels 4 to 8 show the same film as five kinds of Atari 2600 screen: two-tone, blocks, edges, colour cells, and fine cells (inspired by [MovieCart](https://github.com/lodefmode/moviecart), by Lodef Mode, and needing special hardware like it). Channel 9 is a [test card](testcard/testcard.asm), a real cartridge that draws with every part of the console's picture chip. Channel 2/3 is the console.
-- **Games:** a shelf of cartridges to search, or to have one picked for you. Take one, plug it in, and play it on the television. The switches on the console work. The joystick on the table works too. The game's manual lies beside it, and **Controls** shows the keys, lit up as you press them. To play a ROM file of your own, take the blank cartridge, first on the shelf, or drop the file on the page. It stays in your browser.
+- **Games:** shelves of cartridges to search, or to have one picked for you. A drawer holds a set: the thirteen [Two Voices](https://two-voices.retroverse.studio/) singalong cartridges are in one. Take one, plug it in, and play it on the television. The switches on the console work. The joystick on the table works too. The game's manual lies beside it, and **Controls** shows the keys, lit up as you press them. To play a ROM file of your own, take the blank cartridge, first on each shelf, or drop files on the page. It is named from its file, and you can rename it.
+- **Your shelves:** **Tidy** adds shelves and drawers, moves, sorts, renames and hides cartridges, and deletes ROMs of yours. It is all kept in your browser, on your device, and goes if you clear the browser's data. **Save shelves** puts it in one file, your ROMs included, and **Load shelves** brings it back, there or on another device. **Start again** puts the shelves back as they came, and keeps your ROMs.
 - **The radio, full screen:** seven patterns that move with the music and melt into each other. The arrow keys or a click bring another.
 - **The picture:** full screen, a rolling bar, a noisy signal, and NTSC, PAL or SECAM for the games.
 - **Something to read:** *The Daily Switch*, a newspaper of made-up news, weather, sport and ads from the towns in the games, and *Fire Button*, a magazine about the tools for making your own Atari 2600 things. The words of both are in `site/papers.json`.
@@ -22,9 +23,10 @@ Everything in the room can also be used from the buttons below it, with a mouse,
     npm install
     npm run games    # reads the games from ../2600/index.html, and makes games.json, labels.jpg and manuals/ in site/
     npm run testcard # assembles testcard/ with dasm, checks its picture, and puts both in site/
+    npm test         # checks the shelves: nothing lost, nothing twice, nothing overfull
     npm run build    # puts src/ into site/app.js and site/emulator-worker.js
 
-A new game on RetroVerse 2600's page also needs a line in `tools/games.mjs`, to say where its ROM is, and one for its manual or controls if its own page has neither. The film stories come from the picture house, at `/stories.json`. The tool needs ImageMagick and pandoc. `npm run games` names any that are missing.
+A new game on RetroVerse 2600's page also needs a line in `tools/games.mjs`, to say where its ROM is, and one for its manual or controls if its own page has neither. It then finds its own place, on the shelves people have already changed too. Two Voices is read from its README, and a new volume needs a line in the same tool. The film stories come from the picture house, at `/stories.json`. The tool needs ImageMagick and pandoc. `npm run games` names any that are missing.
 
 | File | What it is |
 | --- | --- |
@@ -34,6 +36,8 @@ A new game on RetroVerse 2600's page also needs a line in `tools/games.mjs`, to 
 | `src/tv.js`, `src/reel.js`, `src/palette.js` | The television. The last two are copies from the picture house |
 | `src/radio.js` | The stream, what is playing, and the radio's screen |
 | `src/play.js`, `src/emulator-worker.js` | The console |
+| `src/shelves.js`, `test/` | What is on which shelf and in which drawer, and the file you can save |
+| `src/keep.js` | Your shelves and ROMs, in the browser's IndexedDB |
 | `src/main.js` | The switch, the buttons, the shelf and the guides |
 
 ## Who made this, and how
