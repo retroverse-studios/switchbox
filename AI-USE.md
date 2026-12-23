@@ -13,6 +13,7 @@ Switchbox was made with the help of generative AI models, under my direction. I 
 - Designed the radio's full-screen patterns, and wrote the code that draws them.
 - Wrote the journal, from our conversations.
 - Wrote the checks described below.
+- Made the trailer, with [Trailerwright](https://github.com/retroverse-studios/trailerwright): the words, the shot list, the music and the narration. The song in it is Pole Ten, by our Third Voice, also made with generative AI models.
 
 The paintings on some of the cartridge labels are from the games' own boxes. Each game's repo says how its art was made.
 
