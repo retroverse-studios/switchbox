@@ -122,6 +122,7 @@ export function makeRoom(stage, glass, dial, channels) {
   const state = { on: 'tv', channel: 4, volume: 0.7, power: 0, wanted: 1, snow: 0, sound: 0, night: false, play: false, joy: { x: 0, y: 0, fire: false } }, small = canvas(4, 3)[0].getContext('2d', { willReadFrequently: true }), shine = new THREE.Color('#888'), tint = new THREE.Color(); let last = performance.now(), sampled = 0, sum = 0.4;
   const near01 = (v, to, k) => v + (to - v) * Math.min(1, k);
   renderer.setAnimationLoop((ms) => {
+    if (state.rest) return;
     const dt = Math.min(0.1, (ms - last) / 1000); last = ms; for (const f of live) f(dt);
     state.power = calm.matches ? state.wanted : state.wanted > state.power ? Math.min(1, state.power + dt * 2.2) : Math.max(0, state.power - dt * 2.4); state.snow = Math.max(0, state.snow - dt * 1.6); tube.uniforms.power.value = state.power; tube.uniforms.snow.value = calm.matches ? 0 : Math.min(1, state.snow); tube.uniforms.time.value = (ms / 1000) % 100; tube.uniforms.bar.value = near01(tube.uniforms.bar.value, state.bar ? 1 : 0, dt * 4); tube.uniforms.noise.value = near01(tube.uniforms.noise.value, state.noise ? 1 : 0, dt * 4);
     if (state.power > 0) picture.needsUpdate = true; strip.needsUpdate = true;

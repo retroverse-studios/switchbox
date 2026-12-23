@@ -2,6 +2,7 @@
 import { canvas } from './paint.js';
 import { makeRoom } from './room.js';
 import * as tv from './tv.js';
+import { makeLights } from './lights.js';
 import * as radio from './radio.js';
 import * as play from './play.js';
 const $ = (id) => document.getElementById(id), make = (tag, text = '', more = {}, ...kids) => { const e = Object.assign(document.createElement(tag), { textContent: text }, more); if (kids.length) e.append(...kids); return e; };
@@ -35,7 +36,7 @@ function open() {
     if (shelf) return;
     if (on === 'radio') {
       const n = radio.news?.now, c = cartFor(n), talk = radio.playing() || radio.tuning();
-      return say(n?.title ?? 'Switchbox Radio', n ? [`${radio.news.show}.`, n.about].filter(Boolean).join(' ') : 'The station is not answering just now.', [button(talk ? 'Radio off' : 'Radio on', () => { if (talk) radio.stop(); else { wake(); radio.start(audio, out.radio); } draw(); }, !talk), ...(n ? [button('About this song', () => toggle('info'))] : []), button('What’s on', () => toggle('radio')), ...(c ? [button(`Play ${c.name}`, () => take(c.id))] : []), near()]);
+      return say(n?.title ?? 'Switchbox Radio', n ? [`${radio.news.show}.`, n.about].filter(Boolean).join(' ') : 'The station is not answering just now.', [button(talk ? 'Radio off' : 'Radio on', () => { if (talk) radio.stop(); else { wake(); radio.start(audio, out.radio); } draw(); }, !talk), ...(n ? [button('About this song', () => toggle('info'))] : []), button('What’s on', () => toggle('radio')), button('Full screen', fill1), ...(c ? [button(`Play ${c.name}`, () => take(c.id))] : []), near()]);
     }
     if (on === 'tv' && powered && tv.isCard()) return say('Test card', 'Channel 9. Colour bars, greys and a circle, drawn by an Atari 2600.', [button(tone ? 'Tone off' : 'Tone on', () => { hum(!tone); draw(); }), button('About this card', () => toggle('info')), button('TV guide', () => toggle('tv')), button('Picture', () => toggle('picture')), button('Full screen', fill1), near()]);
     if (on === 'tv') {
@@ -47,10 +48,15 @@ function open() {
   }
 
   // ---- Full screen: the glass fills the window. Where the browser cannot fill the display, as on some phones, it fills the page.
-  let full = false, native = false, idle = 0; function look(v) { if (full && v !== 'full') { full = false; document.body.classList.remove('full'); if (document.fullscreenElement) document.exitFullscreen(); native = false; } room.look(v); }
-  async function fill1() { shut(); full = true; look('full'); document.body.classList.add('full'); awake(); draw(); stage.focus({ preventScroll: true }); try { await document.documentElement.requestFullscreen({ navigationUI: 'hide' }); native = true; if (!full) document.exitFullscreen(); } catch { native = false; } }
-  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && native && full) go('tv'); });
-  function awake() { document.body.classList.remove('idle'); clearTimeout(idle); if (full) idle = setTimeout(() => full && document.body.classList.add('idle'), 2500); } addEventListener('pointermove', awake); addEventListener('pointerdown', awake); $('leave').onclick = () => go('tv');
+  let full = false, native = false, idle = 0; function look(v) { if (full && v !== 'full') { full = false; document.body.classList.remove('full', 'lit'); if (room.state.rest) { room.state.rest = false; lights?.stop(); } if (document.fullscreenElement) document.exitFullscreen(); native = false; } room.look(v); }
+  // The radio has no picture, so its full screen is patterns made from the sound
+  let lights = null, sleeve = 0, pattern = ''; const home = () => go(on === 'radio' ? 'radio' : 'tv');
+  function caption() { if (!full || on !== 'radio') return; const n = radio.news?.now; $('song').textContent = n?.title ?? 'Switchbox Radio'; $('song-from').textContent = [n?.game, pattern].filter(Boolean).join('  ·  '); $('sleeve').classList.add('up'); clearTimeout(sleeve); sleeve = setTimeout(() => $('sleeve').classList.remove('up'), 6000); }
+  function dream() { if (!radio.playing() && !radio.tuning()) { wake(); radio.start(audio, out.radio); } try { lights ??= makeLights($('lights'), radio.ear); } catch (e) { console.warn('patterns', e); } if (!lights) return false; room.state.rest = true; document.body.classList.add('lit'); lights.start((name) => { pattern = name; caption(); }); return true; }
+  $('lights').addEventListener('click', () => lights?.next(1)); $('next').onclick = () => lights?.next(1);
+  async function fill1() { shut(); full = true; if (on !== 'radio') look('full'); else if (!dream()) { full = false; return; } document.body.classList.add('full'); awake(); draw(); stage.focus({ preventScroll: true }); try { await document.documentElement.requestFullscreen({ navigationUI: 'hide' }); native = true; if (!full) document.exitFullscreen(); } catch { native = false; } }
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && native && full) home(); });
+  function awake() { document.body.classList.remove('idle'); clearTimeout(idle); if (full) idle = setTimeout(() => full && document.body.classList.add('idle'), 2500); } addEventListener('pointermove', awake); addEventListener('pointerdown', awake); $('leave').onclick = home;
 
   // ---- The picture: a bar that rolls, a poor signal, and the kind of television
   const KINDS = { ntsc: ['NTSC', 'America and Japan. Our games are made for it.'], pal: ['PAL', 'Australia and most of Europe. The same game in other colours.'], secam: ['SECAM', 'France. The console could show only eight colours.'] }; let standard = 'ntsc';
@@ -80,7 +86,7 @@ function open() {
     if (to === 'radio') { tune('radio'); if (byHand) radio.start(audio, out.radio); } else radio.stop(); if (to === 'games') { room.power(!!inserted); if (inserted) play.resume(); } else { play.pause(); room.power(false); } if (to === 'tv') tune('tv'); mix();
     if (to === 'games' && !inserted) browse(false); else go(to === 'radio' ? (byHand ? 'radio' : 'couch') : to === 'games' ? 'tv' : room.view === 'tv' ? 'tv' : 'couch'); if (to !== 'radio') room.state.channel = to === 'games' ? 3 : film().n; address(); draw();
   }
-  async function tune(what) { if (what === 'radio') await radio.read(); else try { await tv.tune(); trouble = ''; } catch { if (!tv.on() && on === 'tv') trouble = 'No signal. The picture house is not answering just now.'; } draw(); }
+  async function tune(what) { if (what === 'radio') { const was = radio.news?.now?.title; await radio.read(); if (radio.news?.now?.title !== was) caption(); } else try { await tv.tune(); trouble = ''; } catch { if (!tv.on() && on === 'tv') trouble = 'No signal. The picture house is not answering just now.'; } draw(); }
   function power(yes) { powered = yes; room.state.wanted = yes ? 1 : 0; if (on === 'games') { room.power(yes && !!inserted); if (yes && inserted) boot(inserted); else play.stop(); } draw(); }
 
   // ---- Cartridges
@@ -121,7 +127,7 @@ function open() {
   function press(k, down) { for (const e of document.querySelectorAll(`#panel [data-k="${k}"]`)) e.classList.toggle('down', down); }
   function push(k, down) { dirs[k] = down; press(k, down); joy.x = (dirs.right ? 1 : 0) - (dirs.left ? 1 : 0); joy.y = (dirs.up ? 1 : 0) - (dirs.down ? 1 : 0); joy.fire = !!dirs.fire; play.press(k, down); }
   const canPlay = () => on === 'games' && inserted && !shelf && (!panel || docked(panel)) && [stage, document.body].includes(document.activeElement);
-  addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (panel) shut(); else if (held) putBack(); else if (shelf) leave(); else go(full ? 'tv' : 'couch'); return; } if (e.code === 'KeyF' && on !== 'radio' && !shelf && !e.metaKey && !e.ctrlKey && !e.altKey && [stage, document.body].includes(document.activeElement)) return full ? go('tv') : fill1(); if (on !== 'radio' && /^Digit[2-9]$/.test(e.code) && [stage, document.body].includes(document.activeElement) && !shelf && !e.metaKey && !e.ctrlKey && !e.altKey) return channel(Math.max(3, +e.code[5])); if (!canPlay() || e.metaKey || e.ctrlKey || e.altKey) return; const f = { F1: 'select', F2: 'reset' }[e.code]; if (f || KEYS[e.code]) e.preventDefault(); if (e.repeat) return; if (f) { flip(f, true); press(f, true); } else if (KEYS[e.code]) push(KEYS[e.code], true); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (panel) shut(); else if (held) putBack(); else if (shelf) leave(); else if (full) home(); else go('couch'); return; } if (full && on === 'radio' && ['ArrowRight', 'ArrowLeft', 'Space'].includes(e.code) && e.target.tagName !== 'BUTTON') { e.preventDefault(); if (!e.repeat) lights?.next(e.code === 'ArrowLeft' ? -1 : 1); return; } if (e.code === 'KeyF' && !shelf && !e.metaKey && !e.ctrlKey && !e.altKey && [stage, document.body].includes(document.activeElement)) return full ? home() : fill1(); if (on !== 'radio' && /^Digit[2-9]$/.test(e.code) && [stage, document.body].includes(document.activeElement) && !shelf && !e.metaKey && !e.ctrlKey && !e.altKey) return channel(Math.max(3, +e.code[5])); if (!canPlay() || e.metaKey || e.ctrlKey || e.altKey) return; const f = { F1: 'select', F2: 'reset' }[e.code]; if (f || KEYS[e.code]) e.preventDefault(); if (e.repeat) return; if (f) { flip(f, true); press(f, true); } else if (KEYS[e.code]) push(KEYS[e.code], true); });
   addEventListener('keyup', (e) => { const f = { F1: 'select', F2: 'reset' }[e.code]; if (f) { press(f, false); flip(f, false); } else if (dirs[KEYS[e.code]]) push(KEYS[e.code], false); }); addEventListener('blur', () => { for (const k in dirs) if (dirs[k]) push(k, false); });
   const pad = $('pad'), thumbs = new Map(), under = (e) => document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-key]')?.dataset.key; const thumb = (e, k) => { const was = thumbs.get(e.pointerId); if (was === k) return; if (was) push(was, false); if (k) { thumbs.set(e.pointerId, k); push(k, true); } else thumbs.delete(e.pointerId); };
   pad.addEventListener('pointerdown', (e) => { e.preventDefault(); e.target.releasePointerCapture?.(e.pointerId); thumb(e, under(e)); }); pad.addEventListener('pointermove', (e) => { if (thumbs.has(e.pointerId)) { const k = under(e); if (k) thumb(e, k); } }); for (const t of ['pointerup', 'pointercancel']) addEventListener(t, (e) => thumbs.has(e.pointerId) && thumb(e, null)); pad.addEventListener('contextmenu', (e) => e.preventDefault());
@@ -203,7 +209,7 @@ function open() {
   });
   setInterval(() => { if (on === 'radio') tune('radio'); if (panel === 'tv') fill(); }, 10000); setInterval(() => { if (on === 'tv') tune('tv'); }, 60000);
   document.addEventListener('visibilitychange', () => { if (on === 'games' && inserted && powered) document.hidden ? play.pause() : play.resume(); });
-  new ResizeObserver(() => { room.foot($('bar').offsetHeight); document.body.style.setProperty('--foot', $('bar').offsetHeight + 'px'); }).observe($('bar')); window.switchbox = { room, play, state: () => ({ on, view: room.view, inserted: inserted?.id, held: held?.id, starting, trouble, loud, full, standard, powered, volume, shelf, sound: radio.loudness(), radio: radio.playing() }) };
+  new ResizeObserver(() => { room.foot($('bar').offsetHeight); document.body.style.setProperty('--foot', $('bar').offsetHeight + 'px'); }).observe($('bar')); window.switchbox = { room, play, get lights() { return lights; }, state: () => ({ on, view: room.view, inserted: inserted?.id, held: held?.id, starting, trouble, loud, full, lights: lights?.state(), standard, powered, volume, shelf, sound: radio.loudness(), radio: radio.playing() }) };
 
   // ---- Come in
   const want = location.hash.slice(1), [first, id] = want.split('/'); if (first === 'tv' && tv.CHANNELS.some((c) => c.look === id)) tv.setLook(id); mix(); turn(['radio', 'games'].includes(first) ? first : 'tv', false);

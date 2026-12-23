@@ -10,6 +10,6 @@ Asked for by Michael on 2026-12-23.
 ## The site
 
 - [x] Put it online at switchbox.retroverse.studio.
-- [ ] Try it in Safari and on a real phone.
+- [ ] Try it in Safari and on a real phone, the radio's patterns too.
 - [ ] Try the test card on a real Atari 2600.
 - [ ] Perhaps: the test card in the picture house too, for browsers and terminals.

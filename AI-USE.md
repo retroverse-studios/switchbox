@@ -10,6 +10,7 @@ Switchbox was made with the help of generative AI models, under my direction. I 
 - Wrote the newspaper and the magazine. The people, towns and prices in the newspaper come from the games' manuals and from Switchbox Radio's scripts. Some of its quotes and small events were made up by the model.
 - Wrote the list of keys for the games whose own pages have none, from their manuals.
 - Designed the test card, and wrote its cartridge.
+- Designed the radio's full-screen patterns, and wrote the code that draws them.
 - Wrote the journal, from our conversations.
 - Wrote the checks described below.
 
@@ -18,7 +19,7 @@ The paintings on some of the cartridge labels are from the games' own boxes. Eac
 ## What I did
 
 - Had the idea: one front door that looks like a television with a radio on top, and a switch between them.
-- Asked for the 1970s living room, the console with live switches, the shelf of cartridges, the use of your own ROM, the radio's screen, the TV guide, the newspaper and the magazine, the manuals on the table, the working joystick, the channel dial, the curtains, the rolling bar, the noisy picture, the three kinds of television and the full screen. Asked for a test card drawn with the background, sprites, missiles and ball.
+- Asked for the 1970s living room, the console with live switches, the shelf of cartridges, the use of your own ROM, the radio's screen, the TV guide, the newspaper and the magazine, the manuals on the table, the working joystick, the channel dial, the curtains, the rolling bar, the noisy picture, the three kinds of television and the full screen. Asked for a test card drawn with the background, sprites, missiles and ball, and for bright, swirling patterns on the radio's full screen.
 - Tried it as it was made, and said what to change.
 - Decided that the radio, the television and the games stay projects of their own.
 
@@ -37,6 +38,8 @@ I check the work by using it. I do not review the code line by line; the automat
 A program opened the page in a browser, at the size of a desktop and of a phone. It turned the switch and the channel dial, pushed the joystick, used the guide, the manuals and the shelf, started every cartridge, tried full screen and the three kinds of television, and looked for errors.
 
 The test card is run in an emulator each time it is built. A program counts its lines and checks its bars, its greys and its circle against the plan.
+
+The radio's patterns were run with the station playing, and measured for speed and for flashing.
 
 Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/switchbox/issues) or send a pull request.
 

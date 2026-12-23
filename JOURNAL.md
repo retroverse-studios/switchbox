@@ -64,4 +64,12 @@ The idea came up while working on [The All-Day Picture House](https://github.com
 
 **The model's mistakes.** Some lines were counted a cycle too long, which doubled the height of the bars. The lower half of the circle began two lines early. A check that compares the picture with the plan, dot by dot, found the second.
 
+## Something to look at while you listen
+
+**Asked.** For a full screen for the radio, as the television and the games have: swirls, pulsing bright colours, pastels, waves, shapes like the Mandelbrot set, and a smooth sound wave moving across. Michael offered to look at mock-ups first, and was not sure how to explain it.
+
+**Came back.** The patterns that music players of the late 1990s drew, made new. There are seven: a swirl, silk, a Julia set, a mandala, ribbons, a dive into the Mandelbrot set, and a lava lamp, for the room it is in. The station's own sound moves them. Each stays for half a minute and melts into another. The colours drift between bright and pastel.
+
+**Decided.** The beat moves shapes and shifts colours. It never flashes the whole screen, because that can bring on a seizure in some people. A computer set to show less motion gets slower patterns.
+
 **Next.** Try it in Safari and on a real phone. Later, perhaps, a week's guide with set times, and the radio's made-up advertisements and news on the television.

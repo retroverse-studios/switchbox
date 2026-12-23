@@ -8,6 +8,7 @@ export async function read() { try { const r = await fetch(STATION + '/np/now-pl
 export function start(audio, out) { if (!meter) { meter = audio.createAnalyser(); meter.fftSize = 1024; bytes = new Uint8Array(meter.fftSize); audio.createMediaElementSource(air).connect(meter).connect(out); } wanted = true; air.src = STATION + '/live'; return air.play().catch(() => { wanted = false; }); }
 export function stop() { wanted = false; if (!air.src) return; air.pause(); air.removeAttribute('src'); air.load(); }
 export const playing = () => wanted && !air.paused && air.readyState > 2, tuning = () => wanted && !playing();
+export const ear = () => (playing() ? meter : null);
 export const loudness = () => level;
 export function shows() { const perth = Math.floor((Date.now() + 8 * HOUR) / 86400000) * 86400000 - 8 * HOUR, all = [0, 1].flatMap((d) => SHOWS.map(([h, name]) => ({ name, starts: perth + (d * 24 + h) * HOUR }))); const i = all.findIndex((x) => x.starts > Date.now()); return all.slice(i, i + 3); }
 const FACE = '"Avenir Next Condensed", "Arial Narrow", Arial, sans-serif'; let slid = 0, gain = 1.5;

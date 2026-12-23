@@ -5,6 +5,7 @@ A living room from about 1977, in the browser. The radio, the television and the
 - **Radio:** [Switchbox Radio](https://switchbox-radio.retroverse.studio/), live. The radio's screen shows the song and its sound wave. You can read the story and the words of a song, and go from it to its game.
 - **TV:** Switchbox TV, showing [The All-Day Picture House](https://picture-house.retroverse.studio/), with a channel dial, a TV guide, the story behind each film, and a link to the original. Channels 4 to 8 show the same film as five kinds of Atari 2600 screen: two-tone, blocks, edges, colour cells, and MovieCart (by Lodef Mode, which needs special hardware). Channel 9 is a [test card](testcard/testcard.asm), a real cartridge that draws with every part of the console's picture chip. Channel 2/3 is the console.
 - **Games:** a shelf of cartridges to search, or to have one picked for you. Take one, plug it in, and play it on the television. The switches on the console work. The joystick on the table works too. The game's manual lies beside it, and **Controls** shows the keys, lit up as you press them. You can use a ROM file of your own; it stays in your browser.
+- **The radio, full screen:** seven patterns that move with the music and melt into each other. The arrow keys or a click bring another.
 - **The picture:** full screen, a rolling bar, a noisy signal, and NTSC, PAL or SECAM for the games.
 - **Something to read:** *The Daily Switch*, a newspaper of made-up news, weather, sport and ads from the towns in the games, and *Fire Button*, a magazine about the tools for making your own Atari 2600 things. The words of both are in `site/papers.json`.
 
@@ -28,6 +29,7 @@ A new game on RetroVerse 2600's page also needs a line in `tools/games.mjs`, to 
 | File | What it is |
 | --- | --- |
 | `testcard/`, `tools/testcard.mjs` | The test card's cartridge. It needs `vcs.h`, from the folder named in `DASM_INCLUDE` |
+| `src/lights.js` | The radio's patterns |
 | `src/room.js`, `src/paint.js` | The room, the camera and what you can click |
 | `src/tv.js`, `src/reel.js`, `src/palette.js` | The television. The last two are copies from the picture house |
 | `src/radio.js` | The stream, what is playing, and the radio's screen |
