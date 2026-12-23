@@ -54,4 +54,14 @@ The idea came up while working on [The All-Day Picture House](https://github.com
 
 **The model's mistakes.** On PAL and SECAM the top of the title was cut off, because the emulator waits longer for the picture to start than our NTSC games do. They now start sooner. The noise was so strong that it hid the film, and was cut by about half.
 
-**Next.** Put it online at switchbox.retroverse.studio. Try it in Safari and on a real phone. Later, perhaps, a week's guide with set times, and the radio's made-up advertisements and news on the television.
+**Online.** The repo went public the same day, and the site is at switchbox.retroverse.studio.
+
+## Channel 9
+
+**Asked.** For a test pattern on a channel of its own: a real one converted, or one made from background, sprites, missiles and ball.
+
+**Came back.** One made for the console, as a 4K cartridge. The famous cards belong to the broadcasters who drew them, and converting one would lose its fine lines. Every kind of object has a job: the background is the colour bars and greys, the playfield the grid, the missiles the circle, the ball the centre line, and the players the name and the stripes. The channel shows a picture taken from the running cartridge, so a game that is paused on channel 2/3 stays as it was. The cartridge can be downloaded.
+
+**The model's mistakes.** Some lines were counted a cycle too long, which doubled the height of the bars. The lower half of the circle began two lines early. A check that compares the picture with the plan, dot by dot, found the second.
+
+**Next.** Try it in Safari and on a real phone. Later, perhaps, a week's guide with set times, and the radio's made-up advertisements and news on the television.

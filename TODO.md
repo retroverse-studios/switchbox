@@ -9,5 +9,7 @@ Asked for by Michael on 2026-12-23.
 
 ## The site
 
-- [ ] Put it online at switchbox.retroverse.studio.
+- [x] Put it online at switchbox.retroverse.studio.
 - [ ] Try it in Safari and on a real phone.
+- [ ] Try the test card on a real Atari 2600.
+- [ ] Perhaps: the test card in the picture house too, for browsers and terminals.

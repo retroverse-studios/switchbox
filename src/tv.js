@@ -3,8 +3,10 @@ import { SCREENS, SOUND_RATE, pairAt, whatsOn } from './reel.js';
 import { PALETTE } from './palette.js';
 export const HOUSE = 'https://picture-house.retroverse.studio';
 // The dial. The console was on 2 or 3; the others show the same film at the same moment, each on a different screen.
-export const CHANNELS = [{ n: 3, label: '2/3', name: 'Games' }, { n: 4, look: 'two-tone', name: 'Two-tone' }, { n: 5, look: 'blocks', name: 'Blocks' }, { n: 6, look: 'edges', name: 'Edges' }, { n: 7, look: 'colour-cells', name: 'Colour cells' }, { n: 8, look: 'moviecart', name: 'MovieCart' }];
-let LOOK = 'two-tone'; export const setLook = (l) => { LOOK = l; }, look = () => LOOK, describe = (l) => house?.screens?.find((x) => x.id === l)?.about ?? '';
+export const CHANNELS = [{ n: 3, label: '2/3', name: 'Games' }, { n: 4, look: 'two-tone', name: 'Two-tone' }, { n: 5, look: 'blocks', name: 'Blocks' }, { n: 6, look: 'edges', name: 'Edges' }, { n: 7, look: 'colour-cells', name: 'Colour cells' }, { n: 8, look: 'moviecart', name: 'MovieCart' }, { n: 9, look: 'test-card', name: 'Test card' }];
+// The test card's picture is made by running its cartridge: see tools/testcard.mjs.
+const card = new Image(); card.src = 'testcard.png'; export const isCard = () => LOOK === 'test-card';
+let LOOK = 'two-tone'; export const setLook = (l) => { LOOK = l; }, look = () => LOOK, describe = (l) => (l === 'test-card') ? 'Colour bars, greys and a circle, for setting up your television. Drawn by an Atari 2600.' : house?.screens?.find((x) => x.id === l)?.about ?? '';
 const CARD = 4, PART = 240, light = (v) => (v / 255) ** 2.2, mixed = [], seen = (pair) => (mixed[pair] ??= PALETTE[pair >> 7].map((v, c) => Math.round(255 * ((light(v) + light(PALETTE[pair & 127][c])) / 2) ** (1 / 2.2))));
 let house = null, ahead = 0, playing = null, version = null, shown = '', image = null; const files = new Map(), film = document.createElement('canvas'), pen = film.getContext('2d'), waves = new Map();
 export const now = () => Date.now() + ahead;
@@ -25,6 +27,7 @@ export function guide(many = 14) {
   for (let i = 0; i < many * 3 && list.length < many; i++) { const o = whatsOn(house, ms), f = house.films[o.film], starts = ms - (o.picture / house.rate) * 1000, stops = Math.min(o.ends, starts + (f.pictures / house.rate) * 1000); if (!f.guide || !list.length) list.push({ film: f, starts, stops, show: house.sessions[o.session].name }); ms = stops + 40; } return list;
 }
 export function paint(ctx, w, h) {
+  if (isCard()) { if (!card.complete || !card.naturalWidth) return false; ctx.imageSmoothingEnabled = false; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, w, h); ctx.drawImage(card, 0, h * 0.045, w, h * 0.91); return true; }
   const o = on(), s = SCREENS[LOOK]; if (!o) return false; const data = reel(o.film, o.picture), soon = o.picture + 8 * house.rate; if (soon < o.film.pictures) reel(o.film, soon); else reel(o.next, 0);
   const key = LOOK + o.film.id + ':' + o.picture; if (data && key !== shown) { shown = key; if (!image || film.width !== s.wide || film.height !== s.lines) { film.width = s.wide; film.height = s.lines; image = pen.createImageData(s.wide, s.lines); } for (let y = 0, i = 0; y < s.lines; y++) for (let x = 0; x < s.wide; x++, i += 4) { const c = seen(pairAt(s, data, (o.picture % PART) * s.size, x, y)); image.data[i] = c[0]; image.data[i + 1] = c[1]; image.data[i + 2] = c[2]; image.data[i + 3] = 255; } pen.putImageData(image, 0, 0); }
   if (!shown) return false; ctx.imageSmoothingEnabled = false; ctx.drawImage(film, 0, 0, w, h); return true;
