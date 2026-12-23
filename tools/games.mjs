@@ -1,0 +1,84 @@
+// Makes site/games.json, and a label picture for each cartridge all in site/labels.jpg, from the games on
+// RetroVerse 2600's page (../2600/index.html) and the list below, which says where each ROM is.
+// A game with several ROMs becomes several cartridges. Needs ImageMagick for the pictures.
+import fs from 'node:fs';
+import os from 'node:os';
+import { execFileSync } from 'node:child_process';
+const at = (p) => new URL('../../' + p, import.meta.url), page = fs.readFileSync(at('2600/index.html'), 'utf8');
+const text = (s) => (s ?? '').replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/&rsquo;|&#39;/g, "'").replace(/\s+/g, ' ').trim();
+const D = 'https://deep-six.retroverse.studio/', K = 'https://keepers.retroverse.studio/', S = 'https://stellasevolution.retroverse.studio/downloads/', dive = (id, n, name, line) => ({ id, name, line, rom: `${D}${id}/${id}.bin`, page: `${D}${id}/`, art: `deep-six/games/${n}-${id}/art/box-front.png` });
+const keep = (id, bin) => ({ id: 'keepers-' + id, rom: `${K}${id}/${bin}.bin` });
+// One entry for each game on the page: its cartridges. `art` is a picture in the game's own project; without it, the page's screenshot is used.
+const CARTS = {
+  'Last Spur': [{ id: 'last-spur', rom: 'last-spur.bin' }],
+  'Dot & Dash: The Open World': [{ id: 'dot-and-dash-open-world', rom: 'open-world.bin', page: 'https://dot-and-dash.retroverse.studio/' }],
+  'Dot & Dash': [{ id: 'dot-and-dash', rom: 'dot-and-dash.bin', page: 'https://dot-and-dash.retroverse.studio/', art: 'dot-and-dash/site/assets/label.jpg' }],
+  'The Deep Six': [dive('soundings', '01', 'Soundings', 'Take a submarine down a trench you can only see by sonar, to a hatch in the sea floor.'), dive('downclimb', '02', 'Downclimb', 'Climb down a shaft under the sea floor for the shovel the diggers left, hanging ropes as you go, then climb back out.'), dive('undercut', '03', 'Undercut', 'Dig a thousand rows down through earth that keeps every tunnel you cut, with boulders over your head and the roof creeping down.'), dive('piton', '04', 'Piton', 'Cross a ring of 255 chambers on a rope, with no jump button.'), { ...dive('rail-ghost', '05', 'Rail Ghost', 'Ride a mine cart through the dark with a lantern burning down and a ghost cart closing in.'), rom: D + 'rail-ghost/railghost.bin' }, dive('cloudbase', '06', 'Cloudbase', 'Climb out of a gorge under a paraglider, finding rising air you cannot see by the sound of a variometer.')],
+  'Wake Diver': [{ id: 'wake-diver', rom: 'wake-diver.bin', art: 'wake-diver/site/art/box-front.jpg' }],
+  'Phosphor Deep': [{ id: 'phosphor-deep', rom: 'downloads/phosphor-deep-prototype-9.bin' }],
+  'Please Go On': [{ id: 'please-go-on', rom: 'downloads/please-go-on.bin', art: 'please-go-on/assets/extra-label.jpg' }],
+  'Many Worlds': [{ id: 'many-worlds', rom: 'downloads/many-worlds.bin', art: 'many-worlds/assets/print/label.jpg' }],
+  "Stella's Evolution": [{ id: 'stella-was-alone', name: 'Stella Was Alone', line: 'Stella wakes alone, a red rectangle in a black room. She can walk and she can jump.', players: '1', rom: S + 'stella-was-alone-v1.0-rc3.bin', art: 'stellas-evolution/games/01-stella-was-alone/art/box-front.png' }, { id: 'stella-was-together', name: 'Stella Was Together', line: 'Stella and Alex meet Marcus, a blue square who fits where the others cannot. Three friends, and rooms that need them all.', rom: S + 'stella-was-together-v1.0-rc3.bin', art: 'stellas-evolution/games/02-stella-was-together/art/box-front.png' }],
+  'Still Life': [{ id: 'still-life', rom: 'downloads/still-life-v1.1-rc1.bin' }],
+  'B3/S23': [{ id: 'b3s23', rom: 'downloads/b3s23-v1.1-rc6.bin', art: 'b3s23/docs/img/box-front.jpg' }],
+  Agar: [{ id: 'agar', rom: 'downloads/agar-v0.5.bin' }],
+  'Hands-on AI Lab': [{ id: 'hands-on-ai-lab', rom: 'downloads/hands-on-ai-lab.bin' }],
+  'Hands-on Security Lab': [{ id: 'hands-on-security-lab', rom: 'downloads/hands-on-security-lab.bin' }],
+  'Hands-on Algorithms Lab': [{ id: 'hands-on-algorithms-lab', rom: 'downloads/hands-on-algorithms-lab.bin' }],
+  'Hands-on CA Lab': [{ id: 'hands-on-ca-lab', rom: 'downloads/hands-on-ca-lab.bin', art: 'hands-on-ca-lab/print/hands-on-ca-lab-label.png' }],
+  'Spell Caster': [{ id: 'spell-caster', rom: 'spell-caster.bin' }],
+  NUMERON: [{ id: 'numeron', rom: 'numeron.bin', art: 'numeron-2600/site/print/label-front-small.jpg' }],
+  Arcade: [keep('arcade', 'arcade')], Junction: [keep('junction', 'line')], Paddock: [keep('paddock', 'park')], Roadside: [keep('roadside', 'road')], Island: [keep('island', 'island')], Airfield: [keep('airfield', 'field')],
+  'Lot & Block': [{ id: 'lot-and-block', rom: 'lot-and-block.bin', art: 'lot-and-block/site/print/label-front-small.jpg' }],
+  'Stake & Claim': [{ id: 'stake-and-claim', rom: 'stake-and-claim.bin', art: 'stake-and-claim/art/hero-7.png' }],
+  'County Seat': [{ id: 'county-seat', rom: 'county-seat.bin', art: 'county-seat/site/print/label-front-small.jpg' }],
+};
+// Boxes and labels have the title above the painting. This keeps the painting: how wide, and how far down it starts, as parts of the picture's width.
+const cut = (wide, down) => (w) => [`-crop`, `${Math.round(w * wide)}x${Math.round(w * wide * 0.75)}+${Math.round((w * (1 - wide)) / 2)}+${Math.round(w * down)}`, '+repage'], width = (f) => +execFileSync('magick', ['identify', '-format', '%w', f]);
+const crop = (p) => (/box-front/.test(p) ? cut(0.76, 0.52) : /label-front|many-worlds/.test(p) ? cut(0.76, 0.42) : cut(0.74, 0.25))(width(decodeURI(at(p).pathname)));
+// Manuals: an address on the web, or a file in the game's project that becomes a page in site/manuals. A game with neither has its controls only.
+const WEB = { 'dot-and-dash-open-world': 'handbook-2.html', 'stake-and-claim': 'how-to-play.html', 'stella-was-alone': 'https://stellasevolution.retroverse.studio/games/01-stella-was-alone/manual/manual.html', 'stella-was-together': 'https://stellasevolution.retroverse.studio/games/02-stella-was-together/manual/manual.html' }, NONE = new Set(['rail-ghost', 'cloudbase', 'agar']);
+const FILES = { 'phosphor-deep': 'phosphor-deep/MANUAL.md', 'still-life': 'still-life/MANUAL.md', b3s23: 'b3s23/games/04-b3s23-hires/MANUAL.md', 'hands-on-ai-lab': 'hands-on-ai-lab/MANUAL.md', 'hands-on-security-lab': 'hands-on-security-lab/MANUAL.md', 'hands-on-algorithms-lab': 'hands-on-algorithms-lab/MANUAL.md', 'hands-on-ca-lab': 'hands-on-ca-lab/MANUAL.md', 'please-go-on': 'please-go-on/docs/manual.md', 'spell-caster': 'hey-stella/rom/spell-caster/README.md' };
+function manual(c, page) {
+  if (NONE.has(c.id)) return undefined; if (!FILES[c.id]) return new URL(WEB[c.id] ?? 'manual.html', page.replace(/[?#].*$/, '')).href;
+  const [repo, ...rest] = FILES[c.id].split('/'), base = `https://raw.githubusercontent.com/retroverse-studios/${repo}/main/${rest.join('/')}`, web = `https://github.com/retroverse-studios/${repo}/blob/main/${rest.join('/')}`;
+  const body = execFileSync('pandoc', ['-f', 'gfm', '-t', 'html', decodeURI(at(FILES[c.id]).pathname)], { encoding: 'utf8' }).replace(/(<img[^>]*src=")([^"]+)"/g, (_, a, u) => `${a}${new URL(u, base)}"`).replace(/(<a[^>]*href=")(?!#)([^"]+)"/g, (_, a, u) => `${a}${new URL(u, web)}" target="_blank" rel="noopener"`);
+  fs.mkdirSync(new URL('../site/manuals/', import.meta.url), { recursive: true }); fs.writeFileSync(new URL(`../site/manuals/${c.id}.html`, import.meta.url), `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${c.id}: the manual</title><link rel="stylesheet" href="manual.css"><main>${body}</main></html>\n`); return `manuals/${c.id}.html`;
+}
+// Controls: the table on the game's own page, or these, from its manual.
+const LAB = [['↑ ↓', 'Choose a room'], ['Space', 'Go in, and start it. The bottom line says what else it does'], ['← → ↑ ↓', 'Move, or turn the room\'s knobs'], ['SELECT', 'Back to the menu'], ['RESET', 'The room from the start']];
+const KEYS = {
+  'last-spur': (t) => t.map(([k, v]) => (/^RESET/.test(k) ? ['RESET', 'Return to the title'] : [k, v])),
+  'wake-diver': (t) => t.filter(([k]) => k !== 'M').map(([k, v]) => [{ L: 'Colour switch', C: 'Left switch', P: 'Right switch' }[k] ?? k, v.replace(/: the (Colour\/B&W|left difficulty|right difficulty) switch/, '')]),
+  numeron: (t) => t.map(([k, v]) => [{ 'Up, down': '↑ ↓', 'Left, right': '← →', Fire: 'Space', 'Hold fire': 'Hold Space' }[k] ?? k, v]),
+  'phosphor-deep': [['← → ↑ ↓', 'Walk, or choose a line'], ['Space', 'Act: go in, take, or choose'], ['SELECT', 'Back to the title. The adventure is lost'], ['RESET', 'A new adventure. Everything not saved in a password is lost'], ['Left switch', 'A: monsters hit harder'], ['Right switch', 'A: you heal half as fast']],
+  'many-worlds': [['← →', 'Turn through the worlds, or pick an answer'], ['Space', 'Play this world, or commit this answer'], ['SELECT', 'Leave a run']],
+  'stella-was-alone': [['← →', 'Move the shape you control'], ['Space', 'Jump. On the title, start. On her thoughts, go on'], ['↓ with Space', 'Change shape, when there are two']],
+  'stella-was-together': [['← →', 'Walk'], ['Space', 'Jump. On the title, start. On her thoughts, go on'], ['↓ with Space', 'Change who you are']],
+  'still-life': [['← →', 'Move the piece. On the title, change the line'], ['Space', 'Turn the piece. On the title, play'], ['↑', 'Drop it'], ['↓', 'Hurry it down'], ['SELECT', 'Back to the title'], ['RESET', 'The same game again']],
+  b3s23: [['← → ↑ ↓', 'Choose a line, or move the cursor'], ['Tap Space', 'Turn a cell on or off. While it runs, pause'], ['Space held as you move', 'Draw'], ['Space held still', 'Run'], ['SELECT', 'The next pattern'], ['RESET', 'Run, or pause']],
+  'hands-on-ai-lab': [['← → ↑ ↓', 'Sail. On an island, choose a room'], ['Space', 'Land, go in, and run or pause a room'], ['SELECT', 'Back to the sea'], ['RESET', 'The room from the start. At sea, a new voyage']], 'hands-on-security-lab': LAB,
+  'spell-caster': [['Hold Space', 'On the title, start a duel with the joystick'], ['← →', 'Choose a spell. The rune beside your wizard shows it'], ['Space', 'Cast it'], ['RESET', 'Back to the title']],
+};
+async function controls(c, page) {
+  const own = KEYS[c.id]; if (Array.isArray(own)) return own.map(([k, v]) => [name(k), v]);
+  const b = await (await fetch(page.replace(/[?#].*$/, ''))).text(), tables = [...b.matchAll(/<table class="controls[^>]*>([\s\S]*?)<\/table>/g)].map((m) => [...m[1].matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].map((r) => [...r[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((d) => plain(d[1]))).filter((r) => r.length === 2));
+  let t = c.id === 'dot-and-dash-open-world' ? tables[1] : c.id === 'agar' ? tables.slice(0, 2).flat() : tables[0]; if (!t) { missing.push(c.id + ': controls'); return []; } if (own) t = own(t); return t.filter(([, v]) => v !== 'Full screen').map(([k, v]) => [name(k), v]);
+}
+const plain = (s) => text(s.replace(/&larr;/g, '←').replace(/&rarr;/g, '→').replace(/&uarr;/g, '↑').replace(/&darr;/g, '↓').replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&deg;/g, '°').replace(/&nbsp;/g, ' ')), name = (k) => k.replace(/^(SELECT|Shift\+Space)$/, 'F1, Select').replace(/^(RESET|Shift\+Enter)$/, 'F2, Reset').replace(/^Arrows$/, '← → ↑ ↓');
+// These are type 3E, as their own pages say. The emulator works out the others for itself.
+const BIG = new Set(['last-spur', 'wake-diver', 'phosphor-deep', 'please-go-on', 'many-worlds', 'still-life', 'agar', 'hands-on-ai-lab', 'hands-on-security-lab', 'hands-on-algorithms-lab', 'hands-on-ca-lab', 'numeron', 'lot-and-block', 'stake-and-claim', 'county-seat']), carts = [], missing = [], art = fs.mkdtempSync(os.tmpdir() + '/labels-') + '/';
+for (const [, head, body] of page.matchAll(/<a class="game"([^>]*)>([\s\S]*?)<\/a>/g)) {
+  const a = (n) => text(head.match(new RegExp(`\\b${n}="([^"]*)"`))?.[1]), pic = body.match(/<img[^>]*src="([^"]+)"/)?.[1], name = text(body.match(/class="game-name">([\s\S]*?)<\/span>/)?.[1]), url = a('href');
+  if (!name || !pic || !['now', 'early'].includes(a('data-status')) || /patcher|title-cart/.test(url)) continue;
+  if (!CARTS[name]) { missing.push(name); continue; }
+  const line = text(body.match(/class="game-line">([\s\S]*?)<\/span>\s*$/)?.[1] ?? body.match(/class="game-line">([\s\S]*?)<\/span>/)?.[1]), short = line.match(/^.*?[.!?](?= [A-Z]|$)(?: .*?[.!?](?= [A-Z]|$))?/)?.[0] ?? line;
+  for (const c of CARTS[name]) {
+    const from = c.art ? at(c.art) : at('2600/' + pic); if (!fs.existsSync(from)) missing.push(name + ': ' + from.pathname);
+    execFileSync('magick', [decodeURI(from.pathname), ...(/hero/.test(c.art) ? [] : c.art ? crop(c.art) : ['-filter', 'point']), '-resize', c.art ? '360x270^' : '360x270!', '-gravity', 'center', '-extent', '360x270', '-strip', art + c.id + '.png']);
+    carts.push({ id: c.id, name: c.name ?? (/keepers\./.test(url) ? 'Keepers: ' + name : name), line: c.line ?? short, page: c.page ?? url, manual: manual(c, c.page ?? url), rom: new URL(c.rom, url).href, type: BIG.has(c.id) ? 'bankswitch_3E' : undefined, genre: a('data-genre').split(' '), players: c.players ?? a('data-players'), tags: a('data-tags') + ' ' + (c.name ? name : '') });
+  }
+}
+await Promise.all(carts.map(async (c) => { c.keys = await controls(c, c.page); }));
+const notes = JSON.parse(fs.readFileSync(at('picture-house/guide-notes.json'), 'utf8')); fs.writeFileSync(new URL('../site/films.json', import.meta.url), JSON.stringify(Object.fromEntries(Object.entries(notes).map(([id, { stills, ...n }]) => [id, n])), null, 1) + '\n');
+fs.writeFileSync(new URL('../site/games.json', import.meta.url), JSON.stringify(carts, null, 1) + '\n'); execFileSync('magick', ['montage', ...carts.map((c) => art + c.id + '.png'), '-geometry', '360x270+0+0', '-tile', '6x', '-quality', '82', decodeURI(new URL('../site/labels.jpg', import.meta.url).pathname)]); fs.rmSync(art, { recursive: true }); console.log(carts.length + ' cartridges'); if (missing.length) { console.log('Not in the list in this file: ' + missing.join(', ')); process.exitCode = 1; }

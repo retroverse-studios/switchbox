@@ -1,0 +1,13 @@
+{
+  "name": "switchbox",
+  "private": true,
+  "type": "module",
+  "description": "A 1970s living room with a radio, a television and a cartridge console, all working",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "games": "node tools/games.mjs",
+    "start": "python3 -m http.server 8620 -d site"
+  },
+  "dependencies": { "6502.ts": "1.1.4", "three": "0.180.0", "worker-rpc": "0.2.0" },
+  "devDependencies": { "esbuild": "0.24.2" }
+}

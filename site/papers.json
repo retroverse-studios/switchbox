@@ -1,0 +1,42 @@
+{
+ "paper": {
+  "name": "The Daily Switch",
+  "line": "All the news from every year at once",
+  "issue": "No. 1",
+  "price": "One coin",
+  "stories": [
+   { "kind": "News", "title": "WHO TAPS ON A DEAD WIRE?", "by": "From our Redwater correspondent", "text": ["REDWATER. The northern spur carries no line and has no operator. Miss Clara Vance, who keeps the brass sounder at the Telegraph Depot, says that something on it is sending all the same.", "\"It has a hand,\" she told this paper, meaning the way each operator taps. She would not say whose. Riders are asked to look at the copper on their way past, and to mend what they find cut.", "Marshal Harlan had one remark. \"The wire beats the train, friend. Always has.\""], "cart": "last-spur" },
+   { "kind": "News", "title": "Lamp out for an hour at Gannet Rock", "text": ["GANNET ROCK, 1871. The supply boat is on the reef, and the Board of Lights would like to know why the lamp was dark for an hour. Mr Abel Rusk, head keeper, says that it was not. Three others were on the rock that night. One of them will say nothing at all until asked about the right thing."], "cart": "please-go-on" },
+   { "kind": "News", "title": "Bypass to open. Town asks for a sign", "text": ["THE HIGHWAY, 1957. Three cars in four are expected to take the new road. The diner, which is next to the motel, says it is not worried. The motel, which is next to the diner, says the same. A sign at the exit would cost $4,000."], "cart": "keepers-roadside" },
+   { "kind": "News", "title": "Calder's chart has a sixth mark", "text": ["Ruth Calder's boat was found adrift with nobody aboard and a chart on the table. Five of the wrecks on it have names. Her pencil note says to begin with the easy one, the Kittiwake, whose pay chest was never brought up."], "cart": "wake-diver" },
+   { "kind": "Weather", "title": "Everywhere, all at once", "text": ["The island, 1726: rain stops. Storms, one after another. Gather the crop today. Gannet Rock: the glass is falling fast. The river towns: WATER RISING, which means a flood in a month. The Salt Reach: dry. Fill the large canteen. The airstrip: fine, and the grass is up again. The Hollow: no weather, no sky."], "cart": "keepers-island" },
+   { "kind": "Sport", "title": "Yarrow and Bluestem level at the river", "text": ["COUNTY SEAT. The towns have met on Division Street, where a lot can change hands between Monday and Friday. Yarrow has a brick works at the end of the row, all chimney and smoke, and Bluestem has not found an answer to it. The count decides it."], "cart": "county-seat" },
+   { "kind": "Sport", "title": "Yellow van beaten to the kerb", "text": ["KEYWICK. Pronto's red van took another job from Dot & Dash on Tuesday. The yellow van had stopped to let people cross. Sergeant Hale, who was watching both, gave the day to the people crossing."], "cart": "dot-and-dash-open-world" },
+   { "kind": "Sport", "title": "Red and Blue: ten cells a side", "text": ["B3/S23. No contact, no fouls, and nobody touches a piece once play begins. Red set out a line and Blue set out a corner. By the end neither side could say which cells had been theirs."], "cart": "b3s23" }
+  ],
+  "ads": [
+   { "title": "REDWATER LIVERY & STORE", "text": "Horses at $60, $140 and $260. The last is for riders of rank. Outruns ambushes, not consequences.", "cart": "last-spur" },
+   { "title": "STEEL FENCING", "text": "You paid $12,000 for that Tyrannosaur. Are you really keeping it behind wire? $1,500, installed.", "cart": "keepers-paddock" },
+   { "title": "BARROW & SONS", "text": "Memorial masons to adventurers. How deep you got, how much gold you had, and what killed you.", "cart": "phosphor-deep" },
+   { "title": "LEVEES, $30", "text": "Build a bank before the flood. Not needed on the plains, where there is also no view.", "cart": "lot-and-block" }
+  ],
+  "small": "Every person, town and shop in this paper is made up, and comes from one of our games."
+ },
+ "magazine": {
+  "name": "Fire Button",
+  "line": "Make your own Atari 2600 things",
+  "issue": "No. 1",
+  "stories": [
+   { "kind": "Games", "title": "Build a game this weekend", "text": ["Cartwright is a workshop for making 2600 games, in your browser or on your desktop. Draw the pictures and set the rules without writing code, write the code yourself, or mix the two. There is AI help if you want it."], "link": "https://cartwright.retroverse.studio/", "go": "Open Cartwright" },
+   { "kind": "Pictures", "title": "Your holiday snaps, two colours to a line", "text": ["Picture Cart puts one photo, or an album of up to 16 pages, on a cartridge file. Your photos stay on your computer."], "link": "https://picture-cart.retroverse.studio/", "go": "Open Picture Cart" },
+   { "kind": "Film", "title": "An 1878 horse on a 1977 console", "text": ["Film to Atari turns a clip into an ordinary cartridge, with recorded sound and no extra chips. It is how the pictures on our television are made. Try a clip of your own."], "link": "https://film-to-atari.retroverse.studio/make.html", "go": "Make a film cartridge" },
+   { "kind": "Sound", "title": "Hum it. The Atari will sing it back", "text": ["The console has two sound channels. Song to Atari gives one to the tune and one to the bass, from a MIDI file, a recording of one voice, or a hum into the microphone."], "link": "https://song-to-atari.retroverse.studio/", "go": "Open Song to Atari" },
+   { "kind": "Any file at all", "title": "What does your tax return sound like?", "text": ["Binary to Atari takes any file, draws it in the console's colours, and plays it through its sound chip. It never runs the file, and never sends it anywhere."], "link": "https://binary-to-atari.retroverse.studio/", "go": "Open Binary to Atari" },
+   { "kind": "Old cartridges", "title": "Give an old game a title screen", "text": ["Most early games opened straight on the game. Title Cart adds a title and a menu to a 2K or 4K ROM of yours, with the game's own characters walking across it."], "link": "https://title-cart.retroverse.studio/", "go": "Open Title Cart" },
+   { "kind": "Hacks", "title": "Repaint the Old West", "text": ["Hack Kit changes the colours and a few of the numbers in Last Spur and Dot & Dash. Watch the result, play it, and save your own cartridge. Then bring it back here and plug it in."], "link": "https://hack-kit.retroverse.studio/", "go": "Open Hack Kit" },
+   { "kind": "Trailers", "title": "Coming soon, to a cartridge near you", "text": ["Trailerwright plays a ROM by itself, picks the best moments, and cuts a film trailer with title cards and music."], "link": "https://trailerwright.retroverse.studio/", "go": "Open Trailerwright" },
+   { "kind": "The book", "title": "Design the Game, Direct the AI", "text": ["How to make 2600 games by directing an AI model, with game theory and design theory as the words for judging and fixing them. The games on our shelf are the case files."], "link": "https://michael-borck.github.io/design-the-game-direct-ai/", "go": "Read the book" }
+  ],
+  "small": "The tools and the book are by RetroVerse Studios. They are real, and free to use."
+ }
+}

@@ -1,0 +1,615 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>hands-on-ai-lab: the manual</title><link rel="stylesheet" href="manual.css"><main><h1 id="hands-on-ai-lab-the-manual">Hands-on AI Lab: the manual</h1>
+<p>Thirty-six ideas about machines that learn, each one a room you can
+play with in about ninety seconds, on an Atari 2600. Every number on the
+screen is worked out by the console itself, while you watch.</p>
+<h2 id="what-ai-is">What AI is</h2>
+<p>Artificial intelligence is the name for getting a machine to do
+things that seem to need thought: recognise a face, finish a sentence,
+win a game, find a route. The name dates from a summer meeting at
+Dartmouth College in 1956, and people have argued about what it covers
+ever since. A useful habit is to ask of any AI not "is it intelligent?"
+but "what is it actually doing?" Every room here is an answer small
+enough to watch.</p>
+<p>Six ideas run through the rooms, an island each.</p>
+<p><strong>Simple rules surprise.</strong> Nobody has to design the
+clever thing. A few plain rules, followed by many small parts at once,
+can make patterns nobody wrote down. It is the oldest hint that a mind
+might be built from things that are not minds.</p>
+<p><strong>A machine can learn.</strong> The older way was to write the
+rules in by hand. The way that won is to show the machine examples and
+let it adjust thousands of small numbers, called weights, until its
+answers come out right. Nobody tells it the rule, and afterwards nobody
+can easily read the rule out of it.</p>
+<p><strong>Words are numbers too.</strong> A language model does one
+thing: given the words so far, it gives odds for the next one, and
+rolls. Everything a chat model says is made that way, one piece at a
+time. That is why it can be fluent and wrong in the same breath.</p>
+<p><strong>Learning by trying.</strong> Some things have no examples to
+learn from, only a reward at the end: the game won, the cheese found. A
+machine can learn from that alone, by trying, and by search.</p>
+<p><strong>Numbers can fool you.</strong> A model is judged by numbers,
+and numbers mislead: a 96% that ships most of the faults, a perfect mark
+on an exam the model set itself. Half of working with AI is knowing
+which numbers to distrust.</p>
+<p><strong>Chance makes shapes.</strong> Randomness is not the opposite
+of order. Used on purpose, dice draw triangles, measure pi and make a
+bell.</p>
+<p>None of this needs a big computer to understand. The chat models of
+today differ from the rooms here in size, by a factor of billions, far
+more than in kind. That is the reason for doing it on a console from
+1977.</p>
+<h2 id="where-it-came-from">Where it came from</h2>
+<p>It began as one small idea: a 4K cartridge, the size of most 2600
+games, with a single neural network learning which drinks you like. That
+room is still here, as Iced or hot. Then another idea needed a room, and
+another, and the cartridge grew to hold them: 128K, and now 256K.</p>
+<p>No 2600 cartridge sold in the console's lifetime came close. Most
+games of 1977 to 1982 were 2K or 4K. Bank switching, from about 1981,
+made 8K and then 16K possible, and a handful of games at the very end
+reached 32K. This cartridge is eight times the biggest of them. A
+publisher in 1983 would have needed six or more cartridges to sell it,
+about one for each island of the map.</p>
+<p>It fits on one because the 2600 kept going after its makers stopped.
+Homebrew programmers took Tigervision's bank switching of 1982, extended
+it into the format called 3E, and flash cartridges made a quarter of a
+megabyte cheap. AI is a modern idea, so it runs on the modern 2600.</p>
+<p>What did not change is the rule that matters: there is no processor
+in the cartridge. The console's own 6507, running at 1.19 MHz with 128
+bytes of memory of its own, does every sum: every weight of the neural
+networks, every step of the searches, every dice roll.</p>
+<h2 id="getting-started">Getting started</h2>
+<p><strong>What you need.</strong> Any one of:</p>
+<ul>
+<li>An Atari 2600 or 7800 with a flash cartridge that runs the 3E
+format, such as an UnoCart or a PlusCart. Copy
+<code>hands-on-ai-lab.bin</code> to it and choose it.</li>
+<li>Stella, the emulator, with the cartridge type set to 3E.</li>
+<li>A web browser: <a
+href="https://hands-on-ai.retroverse.studio/" target="_blank" rel="noopener">hands-on-ai.retroverse.studio</a>.</li>
+</ul>
+<p>A joystick in the left port is all it needs.</p>
+<p><strong>The map.</strong> The cartridge opens on a map of six
+islands. You are the boat, starting in the harbour.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>On the sea</th>
+<th>On an island's list</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Joystick</td>
+<td>Sail</td>
+<td>Up, down: choose a room. Left: back to sea</td>
+</tr>
+<tr>
+<td>Fire</td>
+<td>Land on an island, and see its rooms</td>
+<td>Go into the room chosen</td>
+</tr>
+<tr>
+<td>Select</td>
+<td></td>
+<td>Back to sea</td>
+</tr>
+<tr>
+<td>Reset</td>
+<td>A new voyage: the boat home, nothing seen</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>The bottom two lines say where you are and what fire does there.
+Three places are not islands:</p>
+<ul>
+<li><strong>The harbour</strong> lists every room, A to Z. Teachers:
+this is the quick way to send a class to one room.</li>
+<li><strong>The whirlpool</strong> takes you to a room you have not been
+into yet, chosen at random.</li>
+<li><strong>The lighthouse</strong> changes how the picture is drawn:
+scanlines, steady but with a fine dark line between rows, or flicker,
+solid but shimmering. Choose whichever looks better on your screen or
+projector.</li>
+</ul>
+<p>Each room you visit fills in a hut on its island and gets a star on
+its island's list, so you can see what you have explored.</p>
+<p><strong>In every room.</strong> Each room opens on a help page saying
+what it is and how to drive it. Fire starts it. Select always comes back
+to the map, with the boat where you left it. Reset starts the room's
+experiment again.</p>
+<p>Most rooms have knobs, settings you can turn, shown on the bottom
+line. The common pattern: fire runs and pauses; while paused, left and
+right choose a knob and up and down change it. Where a room does
+something different, its help page says so.</p>
+<h2 id="the-islands">The islands</h2>
+<p>The islands came about as a way to organise the rooms: a map to
+explore instead of a long list, with the rooms on each island sharing a
+theme, which also makes a good order for a demonstration.</p>
+<table>
+<thead>
+<tr>
+<th>Island</th>
+<th>What its rooms have in common</th>
+<th>Rooms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Simple rules surprise</strong></td>
+<td>A rule you can write in one line, and a result nobody wrote</td>
+<td>Life, Langton's ant, One-line worlds, Flock, Wires and brains</td>
+</tr>
+<tr>
+<td><strong>How a machine learns</strong></td>
+<td>Machines that change themselves from examples</td>
+<td>Dividing line, Iced or hot, Ball on a slope, Decision tree, Memory
+that repairs, Biased coin, The drink mixer</td>
+</tr>
+<tr>
+<td><strong>Words</strong></td>
+<td>Machines that write and read, and how much they understand of
+it</td>
+<td>Nearly English, Next word, Tiny GPT, Twelve steps, Good or bad, Word
+pieces, ELIZA</td>
+</tr>
+<tr>
+<td><strong>Learning by trying</strong></td>
+<td>Machines that find answers by search, by reward and by being
+told</td>
+<td>Matchboxes, Mouse in a maze, Every town, Mandelbrot, Breeding,
+Twenty questions, Real or fake</td>
+</tr>
+<tr>
+<td><strong>Numbers that fool you</strong></td>
+<td>Figures that are true and still mislead</td>
+<td>Datasaurus, Mean vs median, Best fit, K-means stepper, Threshold
+dial, Rigged exam</td>
+</tr>
+<tr>
+<td><strong>Chance makes shapes</strong></td>
+<td>Dice, and the patterns that come out of them anyway</td>
+<td>Chaos game, Darts for pi, Peg board, Random walkers</td>
+</tr>
+</tbody>
+</table>
+<h2 id="a-walk-through-the-history-of-ai">A walk through the history of
+AI</h2>
+<p>The rooms were not chosen as a history, but taken in order of when
+their idea first appeared, they make one. It starts with a clergyman's
+essay on chance in 1763 and ends with the chat models of the 2020s.</p>
+<table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Who</th>
+<th>The idea</th>
+<th>Room</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1763</td>
+<td>Thomas Bayes</td>
+<td>How to change a belief when evidence comes in</td>
+<td>Biased coin</td>
+</tr>
+<tr>
+<td>1805</td>
+<td>Adrien-Marie Legendre</td>
+<td>Least squares: the line whose squared misses are smallest</td>
+<td>Best fit</td>
+</tr>
+<tr>
+<td>1835</td>
+<td>Adolphe Quetelet</td>
+<td>The "average man", and what an average hides</td>
+<td>Mean vs median</td>
+</tr>
+<tr>
+<td>1847</td>
+<td>Augustin-Louis Cauchy</td>
+<td>Gradient descent: step downhill by the slope</td>
+<td>Ball on a slope</td>
+</tr>
+<tr>
+<td>1889</td>
+<td>Francis Galton</td>
+<td>The bean machine: many random bounces make a bell</td>
+<td>Peg board</td>
+</tr>
+<tr>
+<td>1905</td>
+<td>Albert Einstein, Karl Pearson</td>
+<td>The random walk: it spreads as the square root of time</td>
+<td>Random walkers</td>
+</tr>
+<tr>
+<td>1940s</td>
+<td>Radar operators</td>
+<td>Setting a threshold: which mistakes cost more</td>
+<td>Threshold dial</td>
+</tr>
+<tr>
+<td>1946</td>
+<td>Stanislaw Ulam, John von Neumann</td>
+<td>The Monte Carlo method: an exact number from dice</td>
+<td>Darts for pi</td>
+</tr>
+<tr>
+<td>1948</td>
+<td>Claude Shannon</td>
+<td>Writing by counting which letter follows which</td>
+<td>Nearly English</td>
+</tr>
+<tr>
+<td>1951</td>
+<td>Evelyn Fix and Joseph Hodges</td>
+<td>Nearest neighbours</td>
+<td>Rigged exam</td>
+</tr>
+<tr>
+<td>1957</td>
+<td>Stuart Lloyd</td>
+<td>K-means: groups that the method makes up</td>
+<td>K-means stepper</td>
+</tr>
+<tr>
+<td>1958</td>
+<td>Frank Rosenblatt</td>
+<td>The perceptron: one neuron, nudged</td>
+<td>Dividing line</td>
+</tr>
+<tr>
+<td>1962</td>
+<td>Martin Gardner, after Donald Michie</td>
+<td>A machine of matchboxes that learns a game</td>
+<td>Matchboxes</td>
+</tr>
+<tr>
+<td>1966</td>
+<td>Joseph Weizenbaum</td>
+<td>ELIZA: a therapist that turns your words round</td>
+<td>ELIZA</td>
+</tr>
+<tr>
+<td>1970</td>
+<td>John Conway</td>
+<td>Life</td>
+<td>Life</td>
+</tr>
+<tr>
+<td>1973</td>
+<td>David Ahl's <em>101 BASIC Computer Games</em></td>
+<td>Animal: a program that learns by being told when it is wrong</td>
+<td>Twenty questions</td>
+</tr>
+<tr>
+<td>1977</td>
+<td></td>
+<td><strong>The Atari 2600 goes on sale</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>1980</td>
+<td>Benoit Mandelbrot</td>
+<td>The Mandelbrot set, and the cost of asking every dot</td>
+<td>Mandelbrot</td>
+</tr>
+<tr>
+<td>1982</td>
+<td>John Hopfield</td>
+<td>A memory that is a shape the network falls into</td>
+<td>Memory that repairs</td>
+</tr>
+<tr>
+<td>1983</td>
+<td>Stephen Wolfram</td>
+<td>Rules of eight bits, from order to chaos</td>
+<td>One-line worlds</td>
+</tr>
+<tr>
+<td>1983</td>
+<td>Scott Kirkpatrick and others</td>
+<td>Simulated annealing: sometimes make it worse on purpose</td>
+<td>Every town</td>
+</tr>
+<tr>
+<td>1986</td>
+<td>Richard Dawkins</td>
+<td>Biomorphs: creatures bred by picking, from nine genes</td>
+<td>Breeding</td>
+</tr>
+<tr>
+<td>1986</td>
+<td>Chris Langton</td>
+<td>An ant that builds a highway after ten thousand steps</td>
+<td>Langton's ant</td>
+</tr>
+<tr>
+<td>1986</td>
+<td>Ross Quinlan</td>
+<td>Decision trees, learned from examples</td>
+<td>Decision tree</td>
+</tr>
+<tr>
+<td>1986</td>
+<td>David Rumelhart, Geoffrey Hinton, Ronald Williams</td>
+<td>Training hidden layers, the answer to the perceptron's limits of
+1969</td>
+<td>Iced or hot</td>
+</tr>
+<tr>
+<td>1987</td>
+<td>Craig Reynolds</td>
+<td>A flock with no leader</td>
+<td>Flock</td>
+</tr>
+<tr>
+<td>1987</td>
+<td>Brian Silverman</td>
+<td>Wireworld: electrons, diodes and gates from one rule</td>
+<td>Wires and brains</td>
+</tr>
+<tr>
+<td>1988</td>
+<td>Michael Barnsley</td>
+<td>The chaos game: order out of dice</td>
+<td>Chaos game</td>
+</tr>
+<tr>
+<td>1989</td>
+<td>Chris Watkins</td>
+<td>Q-learning: from reward alone</td>
+<td>Mouse in a maze</td>
+</tr>
+<tr>
+<td>1992</td>
+<td></td>
+<td><strong>Atari stops making the 2600</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>1992</td>
+<td>David Goldberg and others</td>
+<td>Machines that learn your taste from what you rate</td>
+<td>The drink mixer</td>
+</tr>
+<tr>
+<td>1994</td>
+<td>Philip Gage</td>
+<td>Byte-pair encoding: glue the commonest pair, again; now how language
+models cut text into tokens</td>
+<td>Word pieces</td>
+</tr>
+<tr>
+<td>2002</td>
+<td>Bo Pang, Lillian Lee, Shivakumar Vaithyanathan</td>
+<td>"Thumbs up?": learning whether a review is good or bad from its
+words</td>
+<td>Good or bad</td>
+</tr>
+<tr>
+<td>2014</td>
+<td>Ian Goodfellow and others</td>
+<td>A generator and a judge, each trained against the other</td>
+<td>Real or fake</td>
+</tr>
+<tr>
+<td>2017</td>
+<td>Justin Matejka and George Fitzmaurice</td>
+<td>The Datasaurus: thirteen sets with the same summary</td>
+<td>Datasaurus</td>
+</tr>
+<tr>
+<td>2017</td>
+<td>Ashish Vaswani and others</td>
+<td>The transformer, the design inside chat models</td>
+<td>Tiny GPT</td>
+</tr>
+<tr>
+<td>2020s</td>
+<td></td>
+<td>Chat models: odds for the next word, and a roll</td>
+<td>Next word</td>
+</tr>
+<tr>
+<td>2020s</td>
+<td></td>
+<td>AI agents: many steps, and errors that compound</td>
+<td>Twelve steps</td>
+</tr>
+</tbody>
+</table>
+<p>Twenty of the thirty-six ideas are younger than the console they run
+on here. Several are from the years it was in the shops: when Hopfield
+published his memory and Wolfram his rules, you could buy a 2600
+new.</p>
+<p><strong>As a course.</strong> Following the table from the top is one
+way to use the cartridge over several lessons: chance and averages, then
+the first learning machines, then search and emergence, then language.
+Each idea leans on the ones before. The perceptron of 1958 (Dividing
+line) cannot learn the drinks pattern; Iced or hot shows the hidden
+layer of 1986 that can. Shannon's letter counting of 1948 (Nearly
+English) and the transformer of 2017 (Tiny GPT) are fed the same 671
+game titles, and at this size write about as well as each other.</p>
+<h2 id="the-rooms">The rooms</h2>
+<p>Each room below has the one thing it shows, and something to try
+first. Its help page on the screen has its controls.</p>
+<h3 id="simple-rules-surprise">Simple rules surprise</h3>
+<p>Four of this island's rules have a cartridge of their own: <a
+href="https://hands-on-ca.retroverse.studio/" target="_blank" rel="noopener">Hands-on CA Lab</a>, which
+adds a sandpile, a forest fire, a maze that grows and Life played as
+music, and whose manual tells where each rule came from.</p>
+<p><strong>Life.</strong> Nobody wrote what you are watching: the whole
+program is one rule about a cell and its eight neighbours. <em>Try:</em>
+press Reset until the screen is empty, draw three cells in a row, and
+run. They blink for ever. Add two more to make five and they fill the
+screen.</p>
+<p><strong>Langton's ant.</strong> An ant turns right on an empty dot,
+left on a lit one, and flips it. <em>Try:</em> set SPEED to FAST. A
+ragged blob grows for about 10,000 steps, then a straight highway breaks
+out and marches off for ever. The rule never changed.</p>
+<p><strong>One-line worlds.</strong> Each row is made from the one above
+by a rule of eight bits, drawn at the top so you can flip any bit.
+<em>Try:</em> rule 30 makes chaos; turn it to 90 for Sierpinski's
+triangle; rule 110 can compute anything a computer can.</p>
+<p><strong>Flock.</strong> Twelve birds, three small rules each, no
+leader. <em>Try:</em> watch them gather and turn as one, then pause, set
+ALIGN to 0, and run again: they mill about like midges. Steer the hawk
+into them.</p>
+<p><strong>Wires and brains.</strong> One rule about neighbours carries
+signals: electrons run along wire, and a small knot of wire lets them
+through one way only. <em>Try:</em> watch the electrons stop at the
+lower diode, then put the cursor in its gap and press fire to fill it:
+they get through. Reset for Brian's Brain, which never settles.</p>
+<h3 id="how-a-machine-learns">How a machine learns</h3>
+<p><strong>Dividing line.</strong> One neuron is a straight line that
+parts two kinds of point, nudged each time it gets one wrong.
+<em>Try:</em> the SLOPE points: learned in ten nudges. Then the ICED
+points: it swings for ever and never settles.</p>
+<p><strong>Iced or hot.</strong> You like an iced drink on a hot day and
+a hot drink on a cold one. No single straight line can learn that.
+<em>Try:</em> run it with HIDDEN 0 and it stops at 3 of 4 right. Set
+HIDDEN to 2: in about 200 rounds it says SURE.</p>
+<p><strong>Ball on a slope.</strong> Training is stepping downhill by
+the slope under your feet. <em>Try:</em> drop the ball at 8.8 and it
+settles in the shallow valley. Drop it at 1.0 and it finds the deep one,
+at less than half the error. It never knew the other valley was
+there.</p>
+<p><strong>Decision tree.</strong> A tree learns by asking yes-or-no
+questions, each a straight cut. <em>Try:</em> the ICED points. It gives
+up at once, 16 of 32. Set STUCK to ASK and three questions get all
+32.</p>
+<p><strong>Memory that repairs.</strong> A Hopfield network is taught
+some pictures; show it a damaged one and the damage heals, cell by cell.
+<em>Try:</em> harm the face yourself and watch it mend. Teach it more
+than about nine pictures and they blur into each other.</p>
+<p><strong>The drink mixer.</strong> One neuron learns which drinks you
+like from your yes and no. <em>Try:</em> say yes only to drinks with ice
+and no sugar; in about twenty answers the filled glasses are the ones
+you would pick. Then like ice or lemon but not both: it never gets
+there.</p>
+<p><strong>Biased coin.</strong> A belief is a curve, and every toss
+bends it. <em>Try:</em> toss ten times: 7 heads. OPEN, who started with
+no idea, now guesses 0.67; SURE, who started sure the coin was fair,
+still says 0.53. Hold fire to 200 tosses and they agree.</p>
+<h3 id="words">Words</h3>
+<p><strong>Nearly English.</strong> Count which letter follows which in
+671 Atari game titles, then write by rolling dice. <em>Try:</em> turn
+LOOK BACK from 0 to 3, from alphabet soup to COSMIC SWAR WORLD, and then
+to real titles copied whole.</p>
+<p><strong>Next word.</strong> A language model gives odds for the next
+word and rolls. <em>Try:</em> the capital of Australia: CANBERRA, 62%.
+Ask again: SYDNEY, the second bar at 24%, which was there all along.</p>
+<p><strong>Tiny GPT.</strong> The design inside the chat models, a
+transformer, with 4,688 weights instead of hundreds of billions.
+<em>Try:</em> watch the odds for each letter come up before it is
+chosen. The model never chooses; it only gives odds.</p>
+<p><strong>Good or bad.</strong> A model that adds up words cannot read.
+<em>Try:</em> build NOT GOOD: it says GOOD, because NOT is worth 0.
+Teach it otherwise with fire and down, then teach it GOOD, BAD and NOT
+BAD too: it never gets all four right.</p>
+<p><strong>Word pieces.</strong> Language models read pieces, not
+letters or words, and nobody designed the pieces. <em>Try:</em> press
+fire seven times and watch SPACE become one piece in all three titles;
+keep going for IDER, a piece no dictionary has.</p>
+<p><strong>ELIZA.</strong> The famous therapist of 1966 answers with
+your own words turned round. <em>Try:</em> say I AM A BANANA. It asks
+how long you have been one.</p>
+<p><strong>Twelve steps.</strong> Small errors compound, and a wrong
+answer does not look wrong. <em>Try:</em> twelve steps each 95% right:
+only 54 of 100 runs come out right, and the 46 wrong ones finish as
+tidily as the rest. One review at the end catches ten more; four spread
+through catch them all.</p>
+<h3 id="learning-by-trying">Learning by trying</h3>
+<p><strong>Matchboxes.</strong> A machine of matchboxes and beads learns
+hexapawn with nobody telling it how to play. <em>Try:</em> set WHITE to
+BEST and SPEED to FAST. It loses 12 games to a perfect player, then
+never again.</p>
+<p><strong>Mouse in a maze.</strong> Learning from reward alone.
+<em>Try:</em> the first run takes 620 steps. Watch the glow spread back
+from the cheese, run after run, until it goes straight there in 16.</p>
+<p><strong>Every town.</strong> Twelve towns have 20 million routes.
+<em>Try:</em> watch the console comb out the crossings, two roads at a
+time, and stop after about 200 tries. Move a town and it untangles
+again.</p>
+<p><strong>Breeding.</strong> Selection alone can build a shape nobody
+drew. <em>Try:</em> pick whichever child has the most going on, a dozen
+times or so. A tiny Y becomes a many-legged thing, the same on both
+sides, and the line under it shows the nine numbers that are all it
+is.</p>
+<p><strong>Twenty questions.</strong> It guesses your animal down a tree
+of questions, and when it is wrong you teach it. <em>Try:</em> teach it
+a few animals, one question each. Soon it finds any of them in a handful
+of questions, every one of which you chose.</p>
+<p><strong>Real or fake.</strong> Is it a real Atari game, or did Tiny
+GPT make it up? <em>Try:</em> guess ten. KWIBBLE was sold; STAR PHACK
+was not. A judge that only counts letter pairs does about as well as
+you.</p>
+<p><strong>Mandelbrot.</strong> A smarter search beats a faster machine.
+<em>Try:</em> let it draw: 31,634 multiplies, a minute. Turn on KNOWN
+and MIRROR and it draws the same picture, dot for dot, in 9,712.</p>
+<h3 id="numbers-that-fool-you">Numbers that fool you</h3>
+<p><strong>Datasaurus.</strong> A summary does not tell you the shape of
+the data. <em>Try:</em> push right through the sets: a dinosaur, a star,
+a circle, every one with the same means, spreads and correlation.</p>
+<p><strong>Mean vs median.</strong> One extreme value can drag the mean
+past everyone. <em>Try:</em> hold right to raise the owner's pay. The
+mean walks past every wage in the building; the median does not
+move.</p>
+<p><strong>Best fit.</strong> "Best fit" has an exact meaning: the
+smallest total of squared misses. <em>Try:</em> move the line's ends
+until your number matches the machine's 108, then press fire to see its
+line on top of yours.</p>
+<p><strong>K-means stepper.</strong> The groups are not in the data.
+<em>Try:</em> step it to the end, then change only where it starts. Two
+starts, two different and equally confident answers.</p>
+<p><strong>Threshold dial.</strong> Overall accuracy is not evidence
+that a model works. <em>Try:</em> the best headline, 96.5%, ships 29 of
+50 faults; a detector that flags nothing at all scores 95.0%.</p>
+<p><strong>Rigged exam.</strong> Never mark a model on the exam it set
+itself. <em>Try:</em> push right to k = 1: 100% on the points it learnt
+from. Press fire for fresh points: 73.3%, and the ones it gets wrong
+blink.</p>
+<h3 id="chance-makes-shapes">Chance makes shapes</h3>
+<p><strong>Chaos game.</strong> A dot jumps half way to a corner picked
+by dice, again and again. <em>Try:</em> set SPEED to FAST and wait. A
+triangle made of triangles appears, with a middle no dot ever lands
+in.</p>
+<p><strong>Darts for pi.</strong> Darts at random in a square measure
+pi. <em>Try:</em> let it stop at 10, 100, 1000 and 10000 darts and watch
+OFF BY: each right digit costs a hundred times the darts.</p>
+<p><strong>Peg board.</strong> Eight random bounces each, and the bins
+make a bell. <em>Try:</em> run to 500, then push up to lean it: the bell
+slides over, still a bell.</p>
+<p><strong>Random walkers.</strong> Sixteen walkers, each step any way
+at random. <em>Try:</em> compare how far they get at 16, 64 and 256
+steps with the square roots beside it: 4, 8 and 16.</p>
+<h2 id="for-teachers">For teachers</h2>
+<ul>
+<li><strong>Ninety seconds a room</strong> is the aim: the help page,
+one push, and the moment above.</li>
+<li><strong>The harbour</strong> is the fastest way to a room by name.
+The whirlpool is a good way to end a lesson.</li>
+<li><strong>Stars and huts</strong> last until the console is switched
+off, or Reset on the map clears them for the next class.</li>
+<li><strong>Projectors:</strong> if the picture shimmers or looks
+striped, sail to the lighthouse and switch.</li>
+<li><strong>Every number is the console's.</strong> Nothing on the
+screen is a stored answer. Each room was checked against a Python model
+of the same idea, dot for dot, and the models are in the repository's
+<code>sims/</code> folder for students who want to look inside.</li>
+</ul>
+<h2 id="credits">Credits</h2>
+<p>Made by Michael Borck at RetroVerse Studios. Several rooms are the
+2600 versions of his <a href="https://aitoys.borck.education/" target="_blank" rel="noopener">AI
+Toys</a>, made for his students, and keep their data: Best fit,
+Datasaurus, K-means stepper, Mean vs median, Threshold dial, Twelve
+steps (Drift Compounds), Next word (Next Token), Ball on a slope
+(Gradient Descent) and Rigged exam (Overfit).
+<code>docs/sources.md</code> lists where every number and picture came
+from. The code, the tools that check it, the documents and the paintings
+were made with generative AI under his direction.</p>
+</main></html>

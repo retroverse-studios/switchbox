@@ -1,0 +1,678 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>hands-on-algorithms-lab: the manual</title><link rel="stylesheet" href="manual.css"><main><h1 id="hands-on-algorithms-lab-the-manual">Hands-on Algorithms Lab: the
+manual</h1>
+<p>Fifteen everyday problems and the algorithms that solve them, each
+one a room you can play with in about ninety seconds, on an Atari 2600.
+Every number on the screen is worked out by the console itself, while
+you watch.</p>
+<h2 id="what-an-algorithm-is">What an algorithm is</h2>
+<p>An algorithm is a way of doing something, written down so exactly
+that it can be followed without thought. A recipe is nearly one. Long
+division is one. So is the way you look up a word in a dictionary: open
+in the middle, see which half the word is in, and do the same again to
+that half.</p>
+<p>Three things make an algorithm more than a habit. It always finishes.
+It always gives the right answer, whatever it is handed. And it can be
+followed by someone, or something, with no idea what it is for. That
+last is why computers run on them: a computer has no ideas at all, only
+steps.</p>
+<p>Four ideas run through the rooms.</p>
+<p><strong>The obvious way is often not the best, and sometimes not even
+right.</strong> Every room has a moment where the answer most people
+reach for loses: the champion sort comes last, the fair-looking shuffle
+is not fair, the shorter queue is slower.</p>
+<p><strong>What matters is how the work grows.</strong> Sorting fifteen
+bars any way is quick. The question is what happens with fifteen
+thousand. One way takes a thousand times longer and another a million
+times, and no faster computer makes up the difference. The rooms count
+their steps on the screen so that you can see it.</p>
+<p><strong>Good enough, now, often beats perfect, never.</strong> Some
+problems have no quick exact answer that anybody knows. Then the
+algorithm is a rule of thumb with a promise attached: within so much of
+the best, in a time you can wait for.</p>
+<p><strong>They are older than computers, and they are about ordinary
+life.</strong> Euclid's is 2,300 years old, and the puzzle behind When
+to stop is as old as Kepler looking for a wife. The same few ideas
+decide how a queue is run, a bag is packed and a road is planned, which
+is why this cartridge is set in a town, a market, the mountains and a
+lake.</p>
+<h2 id="where-it-came-from">Where it came from</h2>
+<p>It began with a question while Hands-on AI Lab was being built: where
+do sorting algorithms belong? Not in the AI lab, and not in its sibling,
+Hands-on Security Lab. The answer was a third cartridge, and a better
+pitch than a course in computer science: algorithms for everyday life.
+Putting a shelf in order. Finding a word in a dictionary. Packing a bag.
+Choosing a queue. Each room is one of those problems, the trick people
+found for it, and a moment where the obvious answer turns out wrong.</p>
+<p>Hands-on means what it means in a museum: push the stick and see what
+happens. Take the idea away and use it on a real problem.</p>
+<p>There is no processor in the cartridge. The console's own 6507,
+running at 1.19 MHz with 128 bytes of memory of its own, does every sum:
+every comparison of every sort, every shuffle, every roll of the dice.
+The cartridge is 128K, in the format called 3E, which homebrew
+programmers built from Tigervision's bank switching of 1982. Most
+cartridges sold in the console's lifetime were 2K or 4K.</p>
+<h2 id="getting-started">Getting started</h2>
+<p><strong>What you need.</strong> Any one of:</p>
+<ul>
+<li>An Atari 2600 or 7800 with a flash cartridge that runs the 3E
+format, such as an UnoCart, a PlusCart or a Harmony. Copy
+<code>hands-on-algorithms-lab.bin</code> to it and choose it.</li>
+<li>Stella, the emulator, with the cartridge type set to 3E.</li>
+<li>A web browser: <a
+href="https://hands-on-algorithms.retroverse.studio/" target="_blank" rel="noopener">hands-on-algorithms.retroverse.studio</a>.</li>
+</ul>
+<p>A joystick in the left port is all it needs.</p>
+<p><strong>The map.</strong> The cartridge opens on a map of four
+regions. You are the walker, starting at the station.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>On the map</th>
+<th>On a region's list</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Joystick</td>
+<td>Walk</td>
+<td>Up, down: choose a room. Left: back to the map</td>
+</tr>
+<tr>
+<td>Fire</td>
+<td>Open the region's list of rooms</td>
+<td>Go into the room chosen</td>
+</tr>
+<tr>
+<td>Select</td>
+<td></td>
+<td>Back to the map</td>
+</tr>
+<tr>
+<td>Reset</td>
+<td>Start again: the walker at the station, nothing seen</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>The bottom two lines say where you are and what fire does there.
+Three places are not regions:</p>
+<ul>
+<li><strong>The station</strong> lists every room, A to Z. Teachers:
+this is the quick way to send a class to one room.</li>
+<li><strong>The signpost</strong> takes you to a room you have not been
+into yet.</li>
+<li><strong>The aerial</strong> changes how the picture is drawn: lines,
+steady but with a fine dark line between rows, or flicker, solid but
+shimmering. Lines is where it starts. Choose whichever looks better on
+your screen or projector.</li>
+</ul>
+<p>Each room you visit fills in its hut on the map and gets a star on
+its region's list, so you can see what you have explored. All of it is
+forgotten when the console is switched off.</p>
+<p><strong>In every room.</strong> Each room opens on a help page saying
+what it is and how to drive it. Fire starts it. Select always comes back
+to the map, with the walker where you left it. Reset starts the room's
+experiment again, or deals a new one. Each room's help page has its own
+controls; most use up and down for the size of the problem and fire to
+run and pause.</p>
+<p><strong>Sound.</strong> Turn it up a little. The walker's feet tap on
+the map, and each room makes one small sound at a time: a click when
+something happens, a note when a step is made, a buzz when the obvious
+answer loses or two things clash, and a chime when the moment has come
+to look at the screen.</p>
+<h2 id="the-regions">The regions</h2>
+<p>The regions group the rooms by the kind of problem they solve, and
+are a good order for a demonstration.</p>
+<table>
+<thead>
+<tr>
+<th>Region</th>
+<th>What its rooms have in common</th>
+<th>Rooms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>The town</strong></td>
+<td>Sorting and finding: putting things in order so they can be found
+again</td>
+<td>Sorting race, Higher or lower, Cloakroom, The desk</td>
+</tr>
+<tr>
+<td><strong>The market</strong></td>
+<td>Choosing well: deciding with too little time or too little room</td>
+<td>Pack the bag, When to stop, One queue or many, Quick jobs first</td>
+</tr>
+<tr>
+<td><strong>The mountains</strong></td>
+<td>Getting there: a long job done as small steps</td>
+<td>Shortest way home, Tower of discs, Cheapest roads</td>
+</tr>
+<tr>
+<td><strong>The lake</strong></td>
+<td>Chance and codes: randomness done right, squeezing a picture, and
+the numbers that codes are built on</td>
+<td>Fair shuffle, Squeeze the picture, The sieve, Euclid's tiles</td>
+</tr>
+</tbody>
+</table>
+<h2 id="a-walk-through-the-history">A walk through the history</h2>
+<p>The rooms were chosen as everyday problems, not as a history, but
+every one of their ideas is older than the console they run on here, and
+half are older than the computer. Taken in order of when each first
+appeared, they run from two scholars in Alexandria to a bug found in
+2006.</p>
+<table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Who</th>
+<th>The idea</th>
+<th>Room</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>c. 300 BC</td>
+<td>Euclid</td>
+<td>The biggest tile that fits two lengths: cut off squares until one
+fits exactly</td>
+<td>Euclid's tiles</td>
+</tr>
+<tr>
+<td>c. 240 BC</td>
+<td>Eratosthenes</td>
+<td>The sieve: the primes are what is left when the multiples are
+crossed out</td>
+<td>The sieve</td>
+</tr>
+<tr>
+<td>1613</td>
+<td>Johannes Kepler</td>
+<td>Choosing among eleven candidates one at a time: the problem behind
+optimal stopping</td>
+<td>When to stop</td>
+</tr>
+<tr>
+<td>1844</td>
+<td>Gabriel Lamé</td>
+<td>How long Euclid's method can take: never more steps than five for
+each digit, the worst two neighbouring Fibonacci numbers</td>
+<td>Euclid's tiles</td>
+</tr>
+<tr>
+<td>1883</td>
+<td>Édouard Lucas</td>
+<td>The Tower of Hanoi, sold as a toy with a legend of 64 golden
+discs</td>
+<td>Tower of discs</td>
+</tr>
+<tr>
+<td>1897</td>
+<td>G. B. Mathews</td>
+<td>Splitting numbers to fit a limit: the first study of what became the
+knapsack problem</td>
+<td>Pack the bag</td>
+</tr>
+<tr>
+<td>1909</td>
+<td>Agner Krarup Erlang</td>
+<td>Telephone calls arrive at random, and the arithmetic of waiting</td>
+<td>One queue or many</td>
+</tr>
+<tr>
+<td>1926</td>
+<td>Otakar Borůvka</td>
+<td>The cheapest network that joins every town, for electricity in
+Moravia</td>
+<td>Cheapest roads</td>
+</tr>
+<tr>
+<td>1938</td>
+<td>Ronald Fisher and Frank Yates</td>
+<td>A fair shuffle, done with pencil, paper and a table of random
+numbers</td>
+<td>Fair shuffle</td>
+</tr>
+<tr>
+<td>1946</td>
+<td>John Mauchly</td>
+<td>Binary search, first mentioned, in lectures on the first electronic
+computers</td>
+<td>Higher or lower</td>
+</tr>
+<tr>
+<td>1953</td>
+<td>Hans Peter Luhn</td>
+<td>Hashing: work out where a thing goes from the thing itself</td>
+<td>Cloakroom</td>
+</tr>
+<tr>
+<td>1956</td>
+<td>Edward Friend</td>
+<td>Sorting by exchange, later called bubble sort</td>
+<td>Sorting race</td>
+</tr>
+<tr>
+<td>1956</td>
+<td>Edsger Dijkstra</td>
+<td>The shortest way, nearest place first, thought of in twenty minutes
+in a café</td>
+<td>Shortest way home</td>
+</tr>
+<tr>
+<td>1956</td>
+<td>Joseph Kruskal</td>
+<td>The shortest road left, unless it makes a loop</td>
+<td>Cheapest roads</td>
+</tr>
+<tr>
+<td>1956</td>
+<td>Wayne E. Smith</td>
+<td>Shortest job first: the least average wait of any order</td>
+<td>Quick jobs first</td>
+</tr>
+<tr>
+<td>1957</td>
+<td>George Dantzig</td>
+<td>The greedy rule for a bag: best value for its weight first</td>
+<td>Pack the bag</td>
+</tr>
+<tr>
+<td>1959</td>
+<td>Tony Hoare</td>
+<td>Quicksort, thought of in Moscow and written in London</td>
+<td>Sorting race</td>
+</tr>
+<tr>
+<td>1960</td>
+<td>Martin Gardner</td>
+<td>The "game of googol" in <em>Scientific American</em>, and its
+answer: look at 37%, then leap</td>
+<td>When to stop</td>
+</tr>
+<tr>
+<td>1962</td>
+<td>Tom Kilburn and the Atlas team</td>
+<td>Virtual memory: the computer itself decides what to keep in its fast
+store</td>
+<td>The desk</td>
+</tr>
+<tr>
+<td>1964</td>
+<td>Richard Durstenfeld</td>
+<td>Fisher and Yates's shuffle, made a computer program</td>
+<td>Fair shuffle</td>
+</tr>
+<tr>
+<td>1966</td>
+<td>Solomon Golomb</td>
+<td>Run-length encodings</td>
+<td>Squeeze the picture</td>
+</tr>
+<tr>
+<td>1966</td>
+<td>László Bélády</td>
+<td>The best rule there can be: send back what is wanted furthest in the
+future</td>
+<td>The desk</td>
+</tr>
+<tr>
+<td>1977</td>
+<td></td>
+<td><strong>The Atari 2600 goes on sale</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>1977</td>
+<td>Ron Rivest, Adi Shamir and Leonard Adleman</td>
+<td>A public code built on two large primes, RSA</td>
+<td>The sieve</td>
+</tr>
+<tr>
+<td>1980</td>
+<td>CCITT</td>
+<td>The fax machine's standard: every page sent as run lengths</td>
+<td>Squeeze the picture</td>
+</tr>
+<tr>
+<td>1992</td>
+<td></td>
+<td><strong>Atari stops making the 2600</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>1999</td>
+<td>Reliable Software Technologies</td>
+<td>An online poker site's shuffle found to be predictable</td>
+<td>Fair shuffle</td>
+</tr>
+<tr>
+<td>2006</td>
+<td>Joshua Bloch</td>
+<td>A bug in binary search, in Java's own library for nine years</td>
+<td>Higher or lower</td>
+</tr>
+</tbody>
+</table>
+<p><strong>As a course.</strong> The regions are one order for a set of
+lessons; the table is another. Euclid, Eratosthenes, Kepler and Lucas
+need nothing but paper. Erlang, Borůvka, Fisher and Yates are what
+mathematicians did for engineers and scientists before computers.
+Mauchly, Luhn, Friend, Dijkstra, Kruskal and Hoare are the first
+programmers finding out what a computer is good at, Kilburn and Bélády
+the first to ask what it should keep at hand, and the last three rows
+are what happens when those ideas meet the real world.</p>
+<h2 id="the-rooms">The rooms</h2>
+<p>Each room below has the one thing it shows, something to try first,
+and where its idea came from. Its help page on the screen has its
+controls.</p>
+<h3 id="the-town-sorting-and-finding">The town: sorting and finding</h3>
+<p><strong>Sorting race.</strong> Bubble, insertion and quick sort race
+on the same shelf of fifteen bars, one comparison each a tick.
+<em>Try:</em> race a shuffled shelf, and quicksort wins nine times in
+ten. Then push up or down to NEARLY SORTED and race again. Insertion
+sort is done in about 16 comparisons; quicksort, the champion, comes
+last at about 90, still checking a shelf that already looks sorted.</p>
+<p><em>Its story.</em> Edward Friend described bubble sort in 1956 as
+"sorting by exchange"; the name came later, in print by 1962. Donald
+Knuth's verdict: it "seems to have nothing to recommend it, except a
+catchy name". Tony Hoare thought of quicksort in 1959 as a student in
+Moscow, working on translating Russian by machine: the words of a
+sentence had to be put in order before they could be looked up in a
+dictionary on tape. He thought of bubble sort first and turned it down.
+Back in London at Elliott Brothers, he told his boss he knew a faster
+sort than the one he had just been asked to write, and was bet sixpence
+he did not. He won the sixpence.</p>
+<p><strong>Higher or lower.</strong> The console picks a page of a book;
+guess, and it says higher or lower. <em>Try:</em> press fire and nothing
+else: every guess lands in the middle of what is left, and any page of a
+million takes 20 guesses at most. Push up for two million pages, and the
+most it can need is 21. Then move the pointer and guess somewhere else,
+and count what it costs.</p>
+<p><em>Its story.</em> Binary search is the way a dictionary is used,
+and it was first mentioned for computers by John Mauchly in 1946, in the
+Moore School lectures where the builders of the first electronic
+computers taught the next ones. Writing it correctly took much longer: a
+version right for every length of list was not published until about
+1960. In <em>Programming Pearls</em> Jon Bentley reported that when he
+set professional programmers to write one, only about one in ten got it
+right. In 2006 Joshua Bloch found that Bentley's own version, and the
+one in Java's library, broke on lists of over a billion: adding the two
+ends together to find the middle overflowed. It had been there nine
+years.</p>
+<p><strong>Cloakroom.</strong> Each coat's peg is worked out from its
+owner's name, so it is found again at once without searching.
+<em>Try:</em> before pressing fire, guess: with 365 pegs, how many coats
+before two names want the same peg? Most people say a hundred or more.
+The console's runs average about 24. Push down to 50 pegs: about 10.</p>
+<p><em>Its story.</em> Working out a thing's place from the thing itself
+is hashing. Hans Peter Luhn suggested it in an IBM memo in January 1953,
+and Gene Amdahl, Elaine Boehme, Nathaniel Rochester and Arthur Samuel
+had the same idea at IBM at about the same time. The name was slow to
+follow: Knuth notes that nobody was "rash enough to use such an
+undignified word in print until 1967". The clash is the birthday
+problem: in a room of 23 people, two more likely than not share a
+birthday. It is credited to the mathematician Harold Davenport, and was
+in print by 1939. Every hash table has to plan for the clash, because it
+comes so soon.</p>
+<p><strong>The desk.</strong> A reader asks for books from a shelf of
+twelve; a desk holds a few, and any book not on it is a trip to the
+shelf. When the desk is full, which goes back? Three desks answer three
+ways: the book that came first, the book used longest ago, and the book
+the future will want last, which only a desk that knows the future can
+do. <em>Try:</em> with RESET's books and a desk of three, the one that
+only looks back makes 11 trips to the future's 10, and oldest out 16.
+Push down to a desk of two, too small for the three books the reader is
+working on, and the same rule is the worst of the three, 25 trips.</p>
+<p><em>Its story.</em> In 1962 the Atlas computer at Manchester, built
+by Tom Kilburn's team with Ferranti, was the first to keep only some of
+its program in fast memory and the rest on a drum, deciding for itself
+what to keep: virtual memory. Its "learning program" guessed which page
+would go unused longest and sent that one back. In 1966 László Bélády,
+at IBM's research centre in Yorktown Heights, proved what the best rule
+would be if you could see the future: send back what is wanted furthest
+ahead. No real computer can see the future, so every cache since, in
+every phone and browser, guesses from the past, and least recently used
+is the commonest guess. Bélády had left Hungary after the revolution of
+1956, worked as a draughtsman in Cologne and Paris, and joined IBM as a
+programmer in 1961. In 1969 he showed something stranger: with the
+oldest-out rule, a bigger memory can make more trips, not fewer.</p>
+<h3 id="the-market-choosing-well">The market: choosing well</h3>
+<p><strong>Pack the bag.</strong> Eight things and a bag that holds only
+so many kilos. The greedy rule takes the best value for its weight
+first; then the console tries all 256 bags. <em>Try:</em> with the first
+things (Reset brings them back), greedy's bag is worth less than the
+best, and the best bag leaves the best buy at home. Press fire for new
+things: greedy loses about a quarter of the time.</p>
+<p><em>Its story.</em> G. B. Mathews studied the problem in 1897, as a
+question about splitting numbers, and George Dantzig gave the greedy
+rule in 1957. It looks too simple to be hard, and it is hard: with many
+things and exact weights, no one knows a way to find the best bag that
+is always quick. In 1978 Ralph Merkle and Martin Hellman built a code on
+it, trusting that hardness. Adi Shamir broke it in 1982: their bags had
+a hidden shape that made them easy after all.</p>
+<p><strong>When to stop.</strong> Flats come one at a time, and there is
+no going back to one you turned down. Look at the first 37% and take
+none, then take the next one better than all of them. <em>Try:</em> hold
+fire and let it run hundreds of times. The count of how often it got the
+very best settles near 37%. Push up to 48 flats: still about 37%.</p>
+<p><em>Its story.</em> In 1611 the astronomer Johannes Kepler's first
+wife died, and over two years he considered eleven candidates for the
+second. He was drawn to the fifth, but friends talked him into proposing
+to the fourth, who turned him down. He married the fifth, Susanna
+Reuttinger, in October 1613, and described it all in a letter. The
+puzzle reached the public in Martin Gardner's column in <em>Scientific
+American</em> in February 1960, as the "game of googol". The answer,
+look at about 37% (one in e) and then leap, holds however long the
+list.</p>
+<p><strong>One queue or many.</strong> The same shoppers come to two
+shops of four tills: one with a single line, one with a line at each
+till. <em>Try:</em> press fire and let a day run. The single line waits
+less, every day, though the shoppers in the other shop chose the
+shortest line. Then push up from 80% busy to 95%: everyone waits about
+three times as long. A little busier, a lot more waiting.</p>
+<p><em>Its story.</em> Agner Krarup Erlang worked for the Copenhagen
+Telephone Company, and in 1909 showed that calls arrive at random in a
+pattern that can be counted on: the start of queueing theory. The unit
+of telephone traffic is named after him. David Kendall gave queues their
+shorthand in 1953, and John Little proved in 1961 that the number
+waiting is the arrival rate times the wait. The single snaking line is
+now in banks, post offices and airports, for the reason the room
+shows.</p>
+<p><strong>Quick jobs first.</strong> The same jobs, done one at a time,
+three ways, a row each: as they came, longest first, shortest first.
+Each job waits from the start until it is done. <em>Try:</em> press fire
+and watch the three rows fill together. All three finish at the same
+minute, since the work is the same, but the shortest-first row's jobs
+are done sooner: with RESET's five jobs, an average wait of 7.6 minutes,
+against 11.2 as they came and 12.8 longest first. Push up to seven jobs
+and the gap grows. The price: in that row the longest job always waits
+the whole time.</p>
+<p><em>Its story.</em> Wayne E. Smith proved it in 1956, in a paper on
+ordering work in a factory: to make the average wait least, do the jobs
+in order of length, shortest first, or if some matter more, by length
+over importance. The proof swaps two jobs next to each other and shows
+the swap never helps. In 1968 Linus Schrage proved the version for jobs
+that keep arriving: always work on the one with the least time left,
+stopping a job for a shorter one that comes in. Brian Christian and Tom
+Griffiths make the same case for a to-do list in <em>Algorithms to Live
+By</em>, the book whose title this cartridge was careful not to
+copy.</p>
+<h3 id="the-mountains-getting-there">The mountains: getting there</h3>
+<p><strong>Shortest way home.</strong> The quickest way across a town of
+roads: spread out from home, settling the nearest place first. The first
+time a place is settled, the way to it is the shortest. <em>Try:</em>
+choose the far corner and press fire. The spread settles all 24 places
+before it gets there. Press Reset for a new town, choose a place near
+home, and it is done after a handful.</p>
+<p><em>Its story.</em> In 1956 Edsger Dijkstra needed a problem to show
+off a new computer in Amsterdam, the ARMAC, that people who were not
+mathematicians would understand: the shortest way between two Dutch
+cities. He worked it out sitting on a café terrace with his fiancée,
+Ria, after shopping: "a twenty-minute invention", without pencil and
+paper. He published it three years later, in three pages. Every route
+planner since starts from it.</p>
+<p><strong>Tower of discs.</strong> Move the tower to the right peg a
+disc at a time, never a big disc on a small one. The console solves it
+by recursion: to move a tower, move the tower above the bottom disc out
+of the way, move the bottom disc, then move that tower back on top.
+<em>Try:</em> set ten discs at full speed: about 10 seconds. Push up to
+eleven: 20. The line under the board says how long at a move a second;
+twenty discs would take twelve days.</p>
+<p><em>Its story.</em> The French mathematician Édouard Lucas sold it as
+a toy in 1883, under the name of "Professor N. Claus, of Siam": an
+anagram of Lucas d'Amiens. The box told a legend of priests in a temple
+at Benares moving a tower of 64 golden discs, and when they finished,
+the world would end. At a move a second that takes 2 to the 64th power
+less one moves: about 585 billion years.</p>
+<p><strong>Cheapest roads.</strong> A few villages, and roads so that
+every village can reach every other, with as little road as possible.
+Take the shortest road not yet looked at; build it, unless the villages
+it joins are already joined some other way, when it would only make a
+loop, drawn dotted and skipped. <em>Try:</em> press fire and count:
+RESET's eight villages end with seven roads, one fewer than villages, as
+every set does, and the status line says so. Then remember Pack the bag,
+where taking the best first lost a quarter of the time. Here the same
+kind of greedy rule is always the cheapest network there is; the model
+checked it against every other.</p>
+<p><em>Its story.</em> In the winter of 1925, Jindřich Saxel, who worked
+for the West Moravian power company, brought the mathematician Otakar
+Borůvka in Brno a practical question: how to join the towns of
+south-west Moravia to the electricity network with the least cable.
+Borůvka's answer, published in 1926, is the first method for the
+problem. Vojtěch Jarník gave another in 1930, in the same Czech journal,
+and the two were forgotten abroad. Joseph Kruskal found the
+shortest-road-first rule again in 1956, Robert Prim at Bell Labs found
+Jarník's in 1957, for telephone networks, and Dijkstra a third time in
+1959. Saxel was executed by the Nazis in 1941. Later the power company,
+remembering his work for it, offered Borůvka a job; he stayed a
+mathematician.</p>
+<h3 id="the-lake-chance-and-codes">The lake: chance and codes</h3>
+<p><strong>Fair shuffle.</strong> Three cards shuffled ten thousand
+times, two ways. The obvious way swaps each card with any card: 27
+equally likely runs for 6 orders, and 27 will not share out into 6.
+Fisher and Yates swap each card with one at or before it: 6 runs for 6
+orders. <em>Try:</em> press fire and wait for the bars. The obvious
+way's are uneven, three orders a quarter more common than the others,
+every time. Fisher and Yates's sit level on the line.</p>
+<p><em>Its story.</em> Ronald Fisher and Frank Yates gave their shuffle
+in 1938, in a book of tables for scientists, to be done with pencil and
+a table of random numbers. Richard Durstenfeld made it a computer
+program in 1964, and Knuth's books spread it. The obvious way kept being
+used anyway. In 1999 programmers at Reliable Software Technologies found
+that an online poker site shuffled with it, and made the shuffle's
+random numbers from the time of day: from the two cards in their hand
+and the first three on the table, they could work out every other
+player's hand as the game was played.</p>
+<p><strong>Squeeze the picture.</strong> Making a file smaller, on the
+console's own picture: keep it as runs of dark and light, 12 dark, 3
+light, 7 dark, instead of dot by dot. <em>Try:</em> the house squeezes
+to 22% of the raw 576 bytes. Draw with the stick and fire and watch the
+size move. Press Reset until you reach the noise: about 400%, four times
+bigger than the picture it squeezes.</p>
+<p><em>Its story.</em> Solomon Golomb wrote on run-length encodings in
+1966, and in 1967 A. H. Robinson and Colin Cherry in London used runs to
+squeeze television pictures. The fax machine's standard of 1980 sends
+every page as run lengths, which is why a page of text faxes quickly and
+a photograph slowly. Apple's MacPaint, in 1984, saved its pictures the
+same way. Every squeezer has the room's catch: nothing can make every
+file smaller, and the ones it cannot shrink, it grows.</p>
+<p><strong>The sieve.</strong> The numbers from 1, in rows. The first
+not crossed out, 2, is prime: cross out its multiples. The next not
+crossed out, 3, is prime: cross out its multiples. And so on; nothing is
+ever divided. <em>Try:</em> sieve in rows of 6 and watch the status
+line: after 11 it says the rest are prime, because 13 times 13 is past
+156. Then look down the rows: every prime after 3 stands in one of two
+columns. Push up to rows of 30 and sieve again: 137 primes to 780, in
+eight columns, and only the primes to 23 were needed.</p>
+<p><em>Its story.</em> Eratosthenes, born in Cyrene about 276 BC, ran
+the great library at Alexandria. He also measured the size of the Earth,
+from the different lengths of the noon shadows at Syene and at
+Alexandria on midsummer's day. The sieve is known from a book written
+three hundred years later, Nicomachus's <em>Introduction to
+Arithmetic</em>, which credits him. For two thousand years primes were a
+puzzle with no use. Then in 1977, the year the 2600 went on sale, Ron
+Rivest, Adi Shamir and Leonard Adleman published a code anyone can send
+in but only one person can read, built on two large primes multiplied
+together; Martin Gardner put it in <em>Scientific American</em> that
+August. Every padlock in a web browser uses codes like it. Clifford
+Cocks had found the same idea in 1973 at GCHQ, the British
+code-breakers, and it stayed secret until 1997.</p>
+<p><strong>Euclid's tiles.</strong> A floor, set with the stick: right
+and left make it wider or narrower, down and up taller or shorter. Fire
+cuts off the biggest square that fits, and again from what is left,
+until what is left is itself a square. That last square is the biggest
+square tile that fits both lengths exactly. <em>Try:</em> RESET's floor,
+84 by 36, takes two steps: 2 squares of 36, then 3 of 12, and dots mark
+the corners of 12 by 12 tiles over the whole floor. Then set 89 by 55,
+as the knob line suggests. It takes 9 steps, more than any other floor
+on the screen, one square at a time, and they curl like a shell down to
+two of 1 by 1.</p>
+<p><em>Its story.</em> Euclid wrote it down in his <em>Elements</em> in
+Alexandria around 300 BC, twice: in Book VII for whole numbers, and in
+Book X for lengths, as here, by taking the smaller from the larger again
+and again. It is probably older; Knuth notes that many scholars think it
+was Eudoxus's, a generation before. Knuth also calls it the granddaddy
+of all algorithms, the oldest that has lasted to the present day. In
+1844 Gabriel Lamé proved how long it can take: never more steps than
+five for each digit of the smaller number, and the slowest pairs are
+neighbouring Fibonacci numbers, 89 and 55. Others had found the bound a
+few years before him, but his proof is counted as one of the first
+analyses of how long an algorithm takes. It is still at work: making an
+RSA key, the code of The sieve's story, uses a version of it to find one
+half of the key from the other.</p>
+<h2 id="the-same-ideas-in-other-cartridges">The same ideas in other
+cartridges</h2>
+<ul>
+<li><a href="https://hands-on-ai.retroverse.studio/" target="_blank" rel="noopener">Hands-on AI Lab</a>
+has the travelling salesman, in its room Every town, and Mandelbrot,
+where a smarter search beats a faster machine.</li>
+<li><a href="https://hands-on-security.retroverse.studio/" target="_blank" rel="noopener">Hands-on
+Security Lab</a> uses Cloakroom's idea, the hash, to keep passwords, in
+its room Crack Time. Its Cipher Bureau breaks a code for the reason
+Squeeze the picture works: real messages are not random.</li>
+<li><a href="https://hands-on-ca.retroverse.studio/" target="_blank" rel="noopener">Hands-on CA Lab</a>
+is about rules too, but of another kind: every cell follows the same
+small rule at once, and nobody knows what will come of it until it is
+run. Its Rule 30 is the far end of this cartridge's Fair shuffle: a
+fixed rule that looks like chance.</li>
+</ul>
+<h2 id="for-teachers">For teachers</h2>
+<ul>
+<li><strong>Ninety seconds a room</strong> is the aim: the help page,
+one push, and the room's <em>Try</em> above. Ask the class to guess
+first: how many coats before two want one peg, who wins on a nearly
+sorted shelf, which shop waits less. The guesses are the lesson.</li>
+<li><strong>The station</strong> is the fastest way to a room by name.
+The signpost is a good way to end a lesson.</li>
+<li><strong>Stars and huts</strong> last until the console is switched
+off, or Reset on the map clears them for the next class.</li>
+<li><strong>Projectors:</strong> if the picture shimmers or looks
+striped, walk to the aerial and switch.</li>
+<li><strong>Every number is the console's.</strong> Nothing on the
+screen is a stored answer. Each room was checked against a Python model
+of the same idea, exactly, and the models are in the repository's
+<code>sims/</code> folder for students who want to look inside. Run one
+with <code>python3 sims/sr_model.py</code> and it prints the numbers
+this manual quotes.</li>
+<li><strong>Away from the screen.</strong> Several rooms work with
+things in the classroom: a pack of cards for Sorting race and Fair
+shuffle, a dictionary for Higher or lower, coins of different sizes for
+Tower of discs, a birthday count of the class for Cloakroom, a hundred
+square and a pencil for The sieve, squared paper and scissors for
+Euclid's tiles.</li>
+</ul>
+<h2 id="credits">Credits</h2>
+<p>Made by Michael Borck at RetroVerse Studios, with the lab kit shared
+with Hands-on AI Lab and Hands-on Security Lab. The code, the tools that
+check it, the documents and the painting were made with generative AI
+under his direction. <code>docs/sources.md</code> lists where every
+number and every date in this manual came from. The 96 by 80 picture
+comes from <a
+href="https://retroverse-studios.github.io/b3s23/" target="_blank" rel="noopener">B3/S23</a>. The
+browser player is Stellerator, from 6502.ts, by Christian Speckner.</p>
+<p>Atari is a trademark of its owner, which has no connection with this
+project.</p>
+</main></html>

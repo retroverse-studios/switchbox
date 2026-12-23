@@ -1,0 +1,3 @@
+body { margin: 0; background: #fbf3df; color: #2c1a0f; font: 16px/1.55 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif; } main { max-width: 40rem; margin: 0 auto; padding: 20px 22px 60px; }
+h1, h2, h3 { line-height: 1.2; } h1 { font-size: 1.7rem; } h2 { margin-top: 1.8em; border-top: 4px solid #e38b2c; padding-top: .5em; font-size: 1.3rem; } a { color: #8c2f12; } img { max-width: 100%; height: auto; image-rendering: pixelated; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; } td, th { text-align: left; vertical-align: top; padding: .4em .5em; border-top: 1px solid #d3bf95; } pre { overflow-x: auto; background: #2c1a0f; color: #ffd891; padding: 12px; border-radius: 6px; } code { overflow-wrap: anywhere; }

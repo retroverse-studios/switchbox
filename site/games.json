@@ -1,0 +1,1217 @@
+[
+ {
+  "id": "last-spur",
+  "name": "Last Spur",
+  "line": "An open-world Western for the 2600 (64K 3E). Ride by mesa and camp smoke across 7 towns and the Salt Reach, where law travels only as fast as a rider or a telegraph wire.",
+  "page": "https://last-spur.retroverse.studio/",
+  "manual": "https://last-spur.retroverse.studio/manual.html",
+  "rom": "https://last-spur.retroverse.studio/last-spur.bin",
+  "type": "bankswitch_3E",
+  "genre": [
+   "adventure",
+   "open-world"
+  ],
+  "players": "1",
+  "tags": "western cowboy horse riding frontier open world story mystery telegraph railway showdown quick draw map comics 64K 3E SaveKey one player 1 player single player solo manual instructions ",
+  "keys": [
+   [
+    "← →",
+    "Pan horizon 360° (shows HEAD: N/E/S/W), ride Town Street, or step options"
+   ],
+   [
+    "↑",
+    "Ride forward across the basin, or enter a lit town doorway when on foot"
+   ],
+   [
+    "↓",
+    "Make Camp until dawn; press ↓ again while camped for Trail Log / SaveKey / Options"
+   ],
+   [
+    "Space",
+    "Fire: enter Town, hitch/mount horse, draw iron in Showdowns, Trail Ride on Map"
+   ],
+   [
+    "F1, Select",
+    "Open Colour Territory Map, cycle overlays (TERRAIN / WIRE / WATER), or step back"
+   ],
+   [
+    "F2, Reset",
+    "Return to the title"
+   ]
+  ]
+ },
+ {
+  "id": "dot-and-dash-open-world",
+  "name": "Dot & Dash: The Open World",
+  "line": "The courier firm in a town big enough to get lost in: sixty rooms in four districts, named addresses, a depot, a rival firm, the police and something hidden under the town. Playable and still changing.",
+  "page": "https://dot-and-dash.retroverse.studio/",
+  "manual": "https://dot-and-dash.retroverse.studio/handbook-2.html",
+  "rom": "https://dot-and-dash.retroverse.studio/open-world.bin",
+  "genre": [
+   "adventure",
+   "open-world"
+  ],
+  "players": "1",
+  "tags": "courier delivery parcels van scooter lorry driving car top down overhead town city districts open world depot bank rival firm police quests secret tunnel rain map 32K SaveKey one player 1 player single player solo early release early build manual handbook instructions to print printable ",
+  "keys": [
+   [
+    "← → ↑ ↓",
+    "Drive. On the options and at the depot, up and down choose a line"
+   ],
+   [
+    "Space",
+    "Fire: go on, or buy the line. Driving, one press opens the map and another closes it. With the map up, right and left turn the notebook's pages"
+   ],
+   [
+    "F1, Select",
+    "Knock off early: straight to the end of the shift"
+   ],
+   [
+    "F2, Reset",
+    "Back to the title"
+   ]
+  ]
+ },
+ {
+  "id": "soundings",
+  "name": "Soundings",
+  "line": "Take a submarine down a trench you can only see by sonar, to a hatch in the sea floor.",
+  "page": "https://deep-six.retroverse.studio/soundings/",
+  "manual": "https://deep-six.retroverse.studio/soundings/manual.html",
+  "rom": "https://deep-six.retroverse.studio/soundings/soundings.bin",
+  "genre": [
+   "adventure",
+   "arcade"
+  ],
+  "players": "1",
+  "tags": "series six games plain 4K no bankswitching sea submarine rock caves climbing sky Piton Cloudbase journey story one player 1 player single player solo manual instructions The Deep Six",
+  "keys": [
+   [
+    "← →",
+    "Steer. The submarine is slow to start and slow to stop"
+   ],
+   [
+    "↓",
+    "Dive at twice the speed"
+   ],
+   [
+    "↑",
+    "Dive at half the speed"
+   ],
+   [
+    "Space",
+    "Send a ping. Its light shows the walls for a moment, and it costs a little air"
+   ],
+   [
+    "Space on the title",
+    "Start a dive"
+   ]
+  ]
+ },
+ {
+  "id": "downclimb",
+  "name": "Downclimb",
+  "line": "Climb down a shaft under the sea floor for the shovel the diggers left, hanging ropes as you go, then climb back out.",
+  "page": "https://deep-six.retroverse.studio/downclimb/",
+  "manual": "https://deep-six.retroverse.studio/downclimb/manual.html",
+  "rom": "https://deep-six.retroverse.studio/downclimb/downclimb.bin",
+  "genre": [
+   "adventure",
+   "arcade"
+  ],
+  "players": "1",
+  "tags": "series six games plain 4K no bankswitching sea submarine rock caves climbing sky Piton Cloudbase journey story one player 1 player single player solo manual instructions The Deep Six",
+  "keys": [
+   [
+    "← →",
+    "Walk"
+   ],
+   [
+    "↑ ↓",
+    "Climb a ladder or a rope"
+   ],
+   [
+    "Space",
+    "Jump. Hold ← or → as you press it to jump that way"
+   ],
+   [
+    "↓ at the edge of a hole",
+    "Climb down the rope there, or hang one of yours"
+   ],
+   [
+    "Space on the title",
+    "Start a game"
+   ]
+  ]
+ },
+ {
+  "id": "undercut",
+  "name": "Undercut",
+  "line": "Dig a thousand rows down through earth that keeps every tunnel you cut, with boulders over your head and the roof creeping down.",
+  "page": "https://deep-six.retroverse.studio/undercut/",
+  "manual": "https://deep-six.retroverse.studio/undercut/manual.html",
+  "rom": "https://deep-six.retroverse.studio/undercut/undercut.bin",
+  "genre": [
+   "adventure",
+   "arcade"
+  ],
+  "players": "1",
+  "tags": "series six games plain 4K no bankswitching sea submarine rock caves climbing sky Piton Cloudbase journey story one player 1 player single player solo manual instructions The Deep Six",
+  "keys": [
+   [
+    "← → ↑ ↓",
+    "Move one cell that way. If it is dirt, you dig it first: two bites a cell"
+   ],
+   [
+    "Hold Space with ← or →",
+    "Push a boulder one cell along its row, if the cell beyond is open"
+   ],
+   [
+    "Space on the title",
+    "Start a game"
+   ]
+  ]
+ },
+ {
+  "id": "piton",
+  "name": "Piton",
+  "line": "Cross a ring of 255 chambers on a rope, with no jump button.",
+  "page": "https://deep-six.retroverse.studio/piton/",
+  "manual": "https://deep-six.retroverse.studio/piton/manual.html",
+  "rom": "https://deep-six.retroverse.studio/piton/piton.bin",
+  "genre": [
+   "adventure",
+   "arcade"
+  ],
+  "players": "1",
+  "tags": "series six games plain 4K no bankswitching sea submarine rock caves climbing sky Piton Cloudbase journey story one player 1 player single player solo manual instructions The Deep Six",
+  "keys": [
+   [
+    "Space",
+    "Throw the piton straight up. Tied on or on the rope, let go"
+   ],
+   [
+    "Space with ← or → in the air",
+    "Throw it up and that way"
+   ],
+   [
+    "← →",
+    "Walk. Tied on, walk and pay out rope. On the rope, swing harder"
+   ],
+   [
+    "↑",
+    "Climb the rope, or climb off the floor when tied on"
+   ],
+   [
+    "↓",
+    "Slide down the rope"
+   ],
+   [
+    "Space on the title",
+    "Start a run"
+   ]
+  ]
+ },
+ {
+  "id": "rail-ghost",
+  "name": "Rail Ghost",
+  "line": "Ride a mine cart through the dark with a lantern burning down and a ghost cart closing in.",
+  "page": "https://deep-six.retroverse.studio/rail-ghost/",
+  "rom": "https://deep-six.retroverse.studio/rail-ghost/railghost.bin",
+  "genre": [
+   "adventure",
+   "arcade"
+  ],
+  "players": "1",
+  "tags": "series six games plain 4K no bankswitching sea submarine rock caves climbing sky Piton Cloudbase journey story one player 1 player single player solo manual instructions The Deep Six",
+  "keys": [
+   [
+    "↑",
+    "Jump: pits, and low violet bats"
+   ],
+   [
+    "↓",
+    "Duck: dips in the roof, and high green bats"
+   ],
+   [
+    "← →",
+    "Nudge the cart back and forward. Back is nearer the ghost"
+   ],
+   [
+    "Space on the title",
+    "Start a run"
+   ]
+  ]
+ },
+ {
+  "id": "cloudbase",
+  "name": "Cloudbase",
+  "line": "Climb out of a gorge under a paraglider, finding rising air you cannot see by the sound of a variometer.",
+  "page": "https://deep-six.retroverse.studio/cloudbase/",
+  "rom": "https://deep-six.retroverse.studio/cloudbase/cloudbase.bin",
+  "genre": [
+   "adventure",
+   "arcade"
+  ],
+  "players": "1",
+  "tags": "series six games plain 4K no bankswitching sea submarine rock caves climbing sky Piton Cloudbase journey story one player 1 player single player solo manual instructions The Deep Six",
+  "keys": [
+   [
+    "← →",
+    "Turn to fly that way. The wing never stops"
+   ],
+   [
+    "↑",
+    "Brake: fly slower and sink less. Hold it to climb in a column"
+   ],
+   [
+    "↓",
+    "Speed bar: fly faster to cross between columns"
+   ],
+   [
+    "Space, held",
+    "Big ears: sink fast. The wing cannot collapse, and an eagle cannot touch you"
+   ],
+   [
+    "Space at the start",
+    "Take off"
+   ]
+  ]
+ },
+ {
+  "id": "wake-diver",
+  "name": "Wake Diver",
+  "line": "A first-person salvage game. Dive a flooded wreck, find what you came for, and get out before the air runs low.",
+  "page": "https://wake-diver.retroverse.studio/",
+  "manual": "https://wake-diver.retroverse.studio/manual.html",
+  "rom": "https://wake-diver.retroverse.studio/wake-diver.bin",
+  "type": "bankswitch_3E",
+  "genre": [
+   "adventure"
+  ],
+  "players": "1",
+  "tags": "Ruth Calder chart six wrecks first person 3D maze dungeon crawler diving diver shipwreck ships underwater sea salvage air lamp chart map labels one player 1 player single player solo manual instructions to print printable ",
+  "keys": [
+   [
+    "↑ ↓",
+    "Swim forward, back"
+   ],
+   [
+    "← →",
+    "Turn. On the title, change what the menu is on"
+   ],
+   [
+    "Tap Space",
+    "Wait a turn, or shoot with the harpoon"
+   ],
+   [
+    "Hold Space",
+    "Your map"
+   ],
+   [
+    "Space on the title",
+    "Tap to go down, again to skip. Hold for Calder's chart"
+   ],
+   [
+    "↑ ↓ on the title",
+    "Go round the menu: the wreck, the level, the picture, the sound"
+   ],
+   [
+    "Colour switch",
+    "Your lamp, in the Wick"
+   ],
+   [
+    "Left switch",
+    "The current, in the Plenty"
+   ],
+   [
+    "Right switch",
+    "The picture, shimmering or steady. It is in the title's menu too"
+   ]
+  ]
+ },
+ {
+  "id": "phosphor-deep",
+  "name": "Phosphor Deep",
+  "line": "A roguelike in green phosphor text. Take a shard from each of six dungeons, then go down into the Deep.",
+  "page": "https://phosphor-deep.retroverse.studio/",
+  "manual": "manuals/phosphor-deep.html",
+  "rom": "https://phosphor-deep.retroverse.studio/downloads/phosphor-deep-prototype-9.bin",
+  "type": "bankswitch_3E",
+  "genre": [
+   "adventure"
+  ],
+  "players": "1",
+  "tags": "roguelike rogue RPG dungeon crawler monsters text characters ASCII turn-based green screen map 32K 3E one player 1 player single player solo early release early build manual instructions ",
+  "keys": [
+   [
+    "← → ↑ ↓",
+    "Walk, or choose a line"
+   ],
+   [
+    "Space",
+    "Act: go in, take, or choose"
+   ],
+   [
+    "F1, Select",
+    "Back to the title. The adventure is lost"
+   ],
+   [
+    "F2, Reset",
+    "A new adventure. Everything not saved in a password is lost"
+   ],
+   [
+    "Left switch",
+    "A: monsters hit harder"
+   ],
+   [
+    "Right switch",
+    "A: you heal half as fast"
+   ]
+  ]
+ },
+ {
+  "id": "please-go-on",
+  "name": "Please Go On",
+  "line": "A detective game you play by talking. Every witness answers the way ELIZA did in 1966.",
+  "page": "https://please-go-on.retroverse.studio/",
+  "manual": "manuals/please-go-on.html",
+  "rom": "https://please-go-on.retroverse.studio/downloads/please-go-on.bin",
+  "type": "bankswitch_3E",
+  "genre": [
+   "adventure"
+  ],
+  "players": "1",
+  "tags": "detective mystery crime case talking conversation chatbot text ELIZA witnesses questions lighthouse story box label poster one player 1 player single player solo to print printable ",
+  "keys": [
+   [
+    "← →",
+    "Choose a book, or change group"
+   ],
+   [
+    "↑ ↓",
+    "Choose a word"
+   ],
+   [
+    "Tap Space",
+    "Open the book, or add the word"
+   ],
+   [
+    "Hold Space",
+    "Say the sentence"
+   ],
+   [
+    "Space as it prints",
+    "Print the rest"
+   ],
+   [
+    "F1, Select",
+    "Take back a word"
+   ]
+  ]
+ },
+ {
+  "id": "many-worlds",
+  "name": "Many Worlds",
+  "line": "Six small worlds. Answer left or right, and every answer costs you something.",
+  "page": "https://many-worlds.retroverse.studio/",
+  "manual": "https://many-worlds.retroverse.studio/manual.html",
+  "rom": "https://many-worlds.retroverse.studio/downloads/many-worlds.bin",
+  "type": "bankswitch_3E",
+  "genre": [
+   "adventure"
+  ],
+  "players": "1",
+  "tags": "choices decisions cards swipe left right story stories narrative kingdom cat pizza SwipeVerse one player 1 player single player solo manual instructions ",
+  "keys": [
+   [
+    "← →",
+    "Turn through the worlds, or pick an answer"
+   ],
+   [
+    "Space",
+    "Play this world, or commit this answer"
+   ],
+   [
+    "F1, Select",
+    "Leave a run"
+   ]
+  ]
+ },
+ {
+  "id": "stella-was-alone",
+  "name": "Stella Was Alone",
+  "line": "Stella wakes alone, a red rectangle in a black room. She can walk and she can jump.",
+  "page": "https://stellasevolution.retroverse.studio/",
+  "manual": "https://stellasevolution.retroverse.studio/games/01-stella-was-alone/manual/manual.html",
+  "rom": "https://stellasevolution.retroverse.studio/downloads/stella-was-alone-v1.0-rc3.bin",
+  "genre": [
+   "puzzle"
+  ],
+  "players": "1",
+  "tags": "platformer platform jumping series four games Stella Was Alone Stella Was Together co-op 4K 8K 32K ARM release candidate one or two players 1 player 2 players two-player multiplayer early release early build manual instructions Stella's Evolution",
+  "keys": [
+   [
+    "← →",
+    "Move the shape you control"
+   ],
+   [
+    "Space",
+    "Jump. On the title, start. On her thoughts, go on"
+   ],
+   [
+    "↓ with Space",
+    "Change shape, when there are two"
+   ]
+  ]
+ },
+ {
+  "id": "stella-was-together",
+  "name": "Stella Was Together",
+  "line": "Stella and Alex meet Marcus, a blue square who fits where the others cannot. Three friends, and rooms that need them all.",
+  "page": "https://stellasevolution.retroverse.studio/",
+  "manual": "https://stellasevolution.retroverse.studio/games/02-stella-was-together/manual/manual.html",
+  "rom": "https://stellasevolution.retroverse.studio/downloads/stella-was-together-v1.0-rc3.bin",
+  "genre": [
+   "puzzle"
+  ],
+  "players": "1 2",
+  "tags": "platformer platform jumping series four games Stella Was Alone Stella Was Together co-op 4K 8K 32K ARM release candidate one or two players 1 player 2 players two-player multiplayer early release early build manual instructions Stella's Evolution",
+  "keys": [
+   [
+    "← →",
+    "Walk"
+   ],
+   [
+    "Space",
+    "Jump. On the title, start. On her thoughts, go on"
+   ],
+   [
+    "↓ with Space",
+    "Change who you are"
+   ]
+  ]
+ },
+ {
+  "id": "still-life",
+  "name": "Still Life",
+  "line": "Falling blocks that come alive and obey Conway's Game of Life.",
+  "page": "https://still-life.retroverse.studio/",
+  "manual": "manuals/still-life.html",
+  "rom": "https://still-life.retroverse.studio/downloads/still-life-v1.1-rc1.bin",
+  "type": "bankswitch_3E",
+  "genre": [
+   "puzzle",
+   "life"
+  ],
+  "players": "1 2",
+  "tags": "falling blocks pieces Conway cellular automata cells side by side versus one or two players 1 player 2 players two-player multiplayer manual instructions ",
+  "keys": [
+   [
+    "← →",
+    "Move the piece. On the title, change the line"
+   ],
+   [
+    "Space",
+    "Turn the piece. On the title, play"
+   ],
+   [
+    "↑",
+    "Drop it"
+   ],
+   [
+    "↓",
+    "Hurry it down"
+   ],
+   [
+    "F1, Select",
+    "Back to the title"
+   ],
+   [
+    "F2, Reset",
+    "The same game again"
+   ]
+  ]
+ },
+ {
+  "id": "b3s23",
+  "name": "B3/S23",
+  "line": "Conway's Game of Life, with Red v Blue for two players or one against the console.",
+  "page": "https://b3s23.retroverse.studio/",
+  "manual": "manuals/b3s23.html",
+  "rom": "https://b3s23.retroverse.studio/downloads/b3s23-v1.1-rc6.bin",
+  "genre": [
+   "life"
+  ],
+  "players": "1 2",
+  "tags": "Conway cellular automata cells simulation patterns glider duel versus red blue one or two players 1 player 2 players two-player multiplayer manual instructions ",
+  "keys": [
+   [
+    "← → ↑ ↓",
+    "Choose a line, or move the cursor"
+   ],
+   [
+    "Tap Space",
+    "Turn a cell on or off. While it runs, pause"
+   ],
+   [
+    "Space held as you move",
+    "Draw"
+   ],
+   [
+    "Space held still",
+    "Run"
+   ],
+   [
+    "F1, Select",
+    "The next pattern"
+   ],
+   [
+    "F2, Reset",
+    "Run, or pause"
+   ]
+  ]
+ },
+ {
+  "id": "agar",
+  "name": "Agar",
+  "line": "Living patterns in jars, grown by rules like the Game of Life. Feed them, trim them, give them light, and see what lives.",
+  "page": "https://agar.retroverse.studio/",
+  "rom": "https://agar.retroverse.studio/downloads/agar-v0.5.bin",
+  "type": "bankswitch_3E",
+  "genre": [
+   "life"
+  ],
+  "players": "1",
+  "tags": "Conway cellular automata cells simulation cultures moss mites science lab bench sandbox pet 32K one player 1 player single player solo early release early build ",
+  "keys": [
+   [
+    "← →",
+    "Pick up another bottle"
+   ],
+   [
+    "Space",
+    "Pour it into a jar"
+   ],
+   [
+    "↓",
+    "The settings: ← → choose, Space changes, ↑ goes back"
+   ],
+   [
+    "← → ↑ ↓",
+    "Move the cursor"
+   ],
+   [
+    "Space",
+    "Use the tool in hand"
+   ],
+   [
+    "↓ past the floor",
+    "The tools: ← → choose, ↑ goes back"
+   ],
+   [
+    "Hold Space",
+    "In time lapse, look at the jar"
+   ]
+  ]
+ },
+ {
+  "id": "hands-on-ai-lab",
+  "name": "Hands-on AI Lab",
+  "line": "Early AI ideas cut down to run on the console, with knobs to turn. Thirty-six rooms on six islands.",
+  "page": "https://hands-on-ai.retroverse.studio/",
+  "manual": "manuals/hands-on-ai-lab.html",
+  "rom": "https://hands-on-ai.retroverse.studio/downloads/hands-on-ai-lab.bin",
+  "type": "bankswitch_3E",
+  "genre": [
+   "lab"
+  ],
+  "players": "1",
+  "tags": "learning education teaching artificial intelligence machine learning rooms islands experiments 256K 3E one player 1 player single player solo manual instructions ",
+  "keys": [
+   [
+    "← → ↑ ↓",
+    "Sail. On an island, choose a room"
+   ],
+   [
+    "Space",
+    "Land, go in, and run or pause a room"
+   ],
+   [
+    "F1, Select",
+    "Back to the sea"
+   ],
+   [
+    "F2, Reset",
+    "The room from the start. At sea, a new voyage"
+   ]
+  ]
+ },
+ {
+  "id": "hands-on-security-lab",
+  "name": "Hands-on Security Lab",
+  "line": "Security ideas to play with. Watch the console crack your password, or order a firewall's rules.",
+  "page": "https://hands-on-security.retroverse.studio/",
+  "manual": "manuals/hands-on-security-lab.html",
+  "rom": "https://hands-on-security.retroverse.studio/downloads/hands-on-security-lab.bin",
+  "type": "bankswitch_3E",
+  "genre": [
+   "lab"
+  ],
+  "players": "1",
+  "tags": "learning education teaching cyber security password cracking firewall rules cipher code breaking alerts attacker 128K 3E one player 1 player single player solo manual instructions ",
+  "keys": [
+   [
+    "↑ ↓",
+    "Choose a room"
+   ],
+   [
+    "Space",
+    "Go in, and start it. The bottom line says what else it does"
+   ],
+   [
+    "← → ↑ ↓",
+    "Move, or turn the room's knobs"
+   ],
+   [
+    "F1, Select",
+    "Back to the menu"
+   ],
+   [
+    "F2, Reset",
+    "The room from the start"
+   ]
+  ]
+ },
+ {
+  "id": "hands-on-algorithms-lab",
+  "name": "Hands-on Algorithms Lab",
+  "line": "Everyday problems and the algorithms that solve them, from sorting a shelf to queueing at the shop. Fifteen rooms in four regions.",
+  "page": "https://hands-on-algorithms.retroverse.studio/",
+  "manual": "manuals/hands-on-algorithms-lab.html",
+  "rom": "https://hands-on-algorithms.retroverse.studio/downloads/hands-on-algorithms-lab.bin",
+  "type": "bankswitch_3E",
+  "genre": [
+   "lab"
+  ],
+  "players": "1",
+  "tags": "learning education teaching computer science sorting searching towers shuffling primes packing queues 128K 3E one player 1 player single player solo manual instructions ",
+  "keys": [
+   [
+    "↑ ↓ ← →",
+    "The stick. Walk the map, choose a room, work its knobs"
+   ],
+   [
+    "Space",
+    "Fire. Open a region's list, go in, start a room"
+   ],
+   [
+    "F1, Select",
+    "SELECT: back to the map"
+   ],
+   [
+    "F2, Reset",
+    "RESET: the room from the start"
+   ]
+  ]
+ },
+ {
+  "id": "hands-on-ca-lab",
+  "name": "Hands-on CA Lab",
+  "line": "Cellular automata: small rules that every cell follows at once. Weave Rule 30, follow Langton's ant, set a forest alight.",
+  "page": "https://hands-on-ca.retroverse.studio/",
+  "manual": "manuals/hands-on-ca-lab.html",
+  "rom": "https://hands-on-ca.retroverse.studio/downloads/hands-on-ca-lab.bin",
+  "type": "bankswitch_3E",
+  "genre": [
+   "lab",
+   "life"
+  ],
+  "players": "1",
+  "tags": "learning education teaching cellular automaton Conway Rule 30 Langton's ant sandpile Brian's Brain Wireworld forest fire music maze box label one player 1 player single player solo manual instructions to print printable ",
+  "keys": [
+   [
+    "↑ ↓ ← →",
+    "The stick. Choose a room, move a room's cursor"
+   ],
+   [
+    "Space",
+    "Fire. Go into a room, start it, and what the room says"
+   ],
+   [
+    "F1, Select",
+    "SELECT: back to the menu"
+   ],
+   [
+    "F2, Reset",
+    "RESET: the room's next board, or the room from the start"
+   ]
+  ]
+ },
+ {
+  "id": "dot-and-dash",
+  "name": "Dot & Dash",
+  "line": "A courier game seen from above. Drive the van round a town of four rooms, collect a parcel and deliver it before the clock runs out, then do it again with less time.",
+  "page": "https://dot-and-dash.retroverse.studio/",
+  "manual": "https://dot-and-dash.retroverse.studio/manual.html",
+  "rom": "https://dot-and-dash.retroverse.studio/dot-and-dash.bin",
+  "genre": [
+   "arcade"
+  ],
+  "players": "1",
+  "tags": "courier delivery parcels van driving car top down overhead town traffic timer clock night day 8K box labels one player 1 player single player solo early release early build manual instructions to print printable ",
+  "keys": [
+   [
+    "← → ↑ ↓",
+    "Drive. On the title, left and right choose Easy, Normal or Hard"
+   ],
+   [
+    "Space",
+    "Fire: start a game. Held while driving, the map"
+   ],
+   [
+    "F2, Reset",
+    "Back to the title"
+   ]
+  ]
+ },
+ {
+  "id": "spell-caster",
+  "name": "Spell Caster",
+  "line": "A wizard duel you play out loud. Say the counter spell before the timer runs out.",
+  "page": "https://heystella.retroverse.studio/play/",
+  "manual": "manuals/spell-caster.html",
+  "rom": "https://heystella.retroverse.studio/play/spell-caster.bin",
+  "genre": [
+   "arcade"
+  ],
+  "players": "1",
+  "tags": "voice speech speak talking microphone wizard magic spells duel Hey Stella one player 1 player single player solo ",
+  "keys": [
+   [
+    "Hold Space",
+    "On the title, start a duel with the joystick"
+   ],
+   [
+    "← →",
+    "Choose a spell. The rune beside your wizard shows it"
+   ],
+   [
+    "Space",
+    "Cast it"
+   ],
+   [
+    "F2, Reset",
+    "Back to the title"
+   ]
+  ]
+ },
+ {
+  "id": "numeron",
+  "name": "NUMERON",
+  "line": "A numerology toy. Drop a coin, and a tin fortune teller adds up your birth date, your name, or you and a friend.",
+  "page": "https://numeron-2600.retroverse.studio/",
+  "manual": "https://numeron-2600.retroverse.studio/manual.html",
+  "rom": "https://numeron-2600.retroverse.studio/numeron.bin",
+  "type": "bankswitch_3E",
+  "genre": [
+   "arcade"
+  ],
+  "players": "1 2",
+  "tags": "numerology numbers fortune teller telling machine penny arcade carnival fairground birthday birth date name life path tarot planets match friend compatibility party toy robot 32K 3E box labels one or two players 1 player 2 players manual instructions to print printable ",
+  "keys": [
+   [
+    "↑ ↓",
+    "Change the date, choose from a menu, turn a page"
+   ],
+   [
+    "← →",
+    "Move between day, month and year, or between cards"
+   ],
+   [
+    "Space",
+    "Go on, or take the choice"
+   ],
+   [
+    "Hold Space",
+    "For a second: go back"
+   ],
+   [
+    "F2, Reset",
+    "Back to the date"
+   ]
+  ]
+ },
+ {
+  "id": "keepers-arcade",
+  "name": "Keepers: Arcade",
+  "line": "A video arcade, 1981 to 1983. Buy machines, empty the coin boxes, fix what breaks, and pay the rent for three years while the crowds come and then go.",
+  "page": "https://keepers.retroverse.studio/arcade/",
+  "manual": "https://keepers.retroverse.studio/arcade/manual.html",
+  "rom": "https://keepers.retroverse.studio/arcade/arcade.bin",
+  "genre": [
+   "management"
+  ],
+  "players": "1",
+  "tags": "Keepers series simulation sim tycoon business video arcade machines coins rent 1981 1983 crash Superchip one player 1 player single player solo early release early build manual instructions ",
+  "keys": [
+   [
+    "← →",
+    "Walk along the aisle"
+   ],
+   [
+    "↑ ↓ at an aisle's end",
+    "Go to the next aisle"
+   ],
+   [
+    "Space under a machine",
+    "Empty its coin box, or fix it if it is broken"
+   ],
+   [
+    "↓ under a place",
+    "Open the shop if the place is empty, or maintenance if a machine stands there"
+   ],
+   [
+    "On those screens",
+    "↑ ↓ choose a line, Space does it, ← → turn the catalogue's pages"
+   ],
+   [
+    "On the title",
+    "↑ ↓ choose level or sound, ← → change it, Space starts"
+   ]
+  ]
+ },
+ {
+  "id": "keepers-junction",
+  "name": "Keepers: Junction",
+  "line": "A country railway, 1890 to 1899. Turn the trains round, choose what each track carries, open new tracks on borrowed money, and keep running through the slump of '93.",
+  "page": "https://keepers.retroverse.studio/junction/",
+  "manual": "https://keepers.retroverse.studio/junction/manual.html",
+  "rom": "https://keepers.retroverse.studio/junction/line.bin",
+  "genre": [
+   "management"
+  ],
+  "players": "1",
+  "tags": "Keepers series simulation sim tycoon business railway trains tracks country line 1890s slump Superchip one player 1 player single player solo early release early build manual instructions ",
+  "keys": [
+   [
+    "↑ ↓ at the platform end",
+    "Walk to the next platform"
+   ],
+   [
+    "← →",
+    "Walk along the track"
+   ],
+   [
+    "Space at a platform",
+    "Turn round the train standing there"
+   ],
+   [
+    "Space out on the track",
+    "Mend the broken-down engine or the washout beside you"
+   ],
+   [
+    "← at the platform end",
+    "Open the office for that track"
+   ],
+   [
+    "In the office",
+    "↑ ↓ choose a line, Space does it"
+   ],
+   [
+    "On the title",
+    "↑ ↓ choose level or sound, ← → change it, Space starts"
+   ]
+  ]
+ },
+ {
+  "id": "keepers-paddock",
+  "name": "Keepers: Paddock",
+  "line": "A dinosaur park, 1925 to 1934. Visitors pay to see the animals.",
+  "page": "https://keepers.retroverse.studio/paddock/",
+  "manual": "https://keepers.retroverse.studio/paddock/manual.html",
+  "rom": "https://keepers.retroverse.studio/paddock/park.bin",
+  "genre": [
+   "management"
+  ],
+  "players": "1",
+  "tags": "Keepers series simulation sim tycoon business dinosaur park zoo animals pens fence visitors 1920s 1930s Superchip one player 1 player single player solo early release early build manual instructions ",
+  "keys": [
+   [
+    "← →",
+    "Walk along the pen"
+   ],
+   [
+    "↑ ↓ at either end of a pen",
+    "Walk to the next pen"
+   ],
+   [
+    "Space at a gate, on the left",
+    "Feed the animal"
+   ],
+   [
+    "Space at a fence, on the right",
+    "Mend the fence, or dart a loose animal beside you"
+   ],
+   [
+    "← pressed afresh at a gate",
+    "Open that pen's page (a key held from the walk does not)"
+   ],
+   [
+    "On a page",
+    "↑ ↓ choose a line, Space does it"
+   ],
+   [
+    "On the title",
+    "↑ ↓ choose level or sound, ← → change it, Space starts"
+   ]
+  ]
+ },
+ {
+  "id": "keepers-roadside",
+  "name": "Keepers: Roadside",
+  "line": "A highway town, 1950 to 1959. Build along both sides of the road, serve each car before it drives on, and still be open when the bypass takes the traffic.",
+  "page": "https://keepers.retroverse.studio/roadside/",
+  "manual": "https://keepers.retroverse.studio/roadside/manual.html",
+  "rom": "https://keepers.retroverse.studio/roadside/road.bin",
+  "genre": [
+   "management"
+  ],
+  "players": "1",
+  "tags": "Keepers series simulation sim tycoon business highway town diner motel cars road bypass 1950s Superchip one player 1 player single player solo early release early build manual instructions ",
+  "keys": [
+   [
+    "← →",
+    "Walk along the roadside"
+   ],
+   [
+    "↑ on the near side, ↓ on the far side",
+    "Cross the road"
+   ],
+   [
+    "Space with a car beside you",
+    "Serve it"
+   ],
+   [
+    "Space with no car there",
+    "Restock the building you stand at"
+   ],
+   [
+    "↓ on the near side, ↑ on the far side, pressed afresh",
+    "Open the page of the lot you stand at (a key held from crossing does not)"
+   ],
+   [
+    "On a page",
+    "↑ ↓ choose a line, Space does it"
+   ],
+   [
+    "On the title",
+    "↑ ↓ choose level or sound, ← → change it, Space starts"
+   ]
+  ]
+ },
+ {
+  "id": "keepers-island",
+  "name": "Keepers: Island",
+  "line": "An island settlement, 1720 to 1729. Gather the harvest by hand before it spoils, build houses for the people who come, and get through drought and storms.",
+  "page": "https://keepers.retroverse.studio/island/",
+  "manual": "https://keepers.retroverse.studio/island/manual.html",
+  "rom": "https://keepers.retroverse.studio/island/island.bin",
+  "genre": [
+   "management"
+  ],
+  "players": "1",
+  "tags": "Keepers series simulation sim tycoon business island settlement colony farms harvest houses boats storm drought 1720s Superchip one player 1 player single player solo early release early build manual instructions ",
+  "keys": [
+   [
+    "← → ↑ ↓",
+    "Walk to the next square"
+   ],
+   [
+    "Space at something broken",
+    "Mend it"
+   ],
+   [
+    "Space at a farm, boat or workshop that is ready",
+    "Gather what it has made"
+   ],
+   [
+    "Space pressed afresh, with no work waiting",
+    "Open the square's page"
+   ],
+   [
+    "On a page",
+    "↑ ↓ choose a line, Space does it"
+   ],
+   [
+    "On the title",
+    "↑ ↓ choose level or sound, ← → change it, Space starts"
+   ]
+  ]
+ },
+ {
+  "id": "keepers-airfield",
+  "name": "Keepers: Airfield",
+  "line": "A country airstrip, 1946 to 1955. Fuel and mend the planes that land, mow the runway, and build hangars and a longer strip before the flying falls away.",
+  "page": "https://keepers.retroverse.studio/airfield/",
+  "manual": "https://keepers.retroverse.studio/airfield/manual.html",
+  "rom": "https://keepers.retroverse.studio/airfield/field.bin",
+  "genre": [
+   "management"
+  ],
+  "players": "1",
+  "tags": "Keepers series simulation sim tycoon business airstrip airport planes hangars runway fuel 1940s 1950s Superchip one player 1 player single player solo early release early build manual instructions ",
+  "keys": [
+   [
+    "← →",
+    "Walk along"
+   ],
+   [
+    "↑ ↓",
+    "Walk out to the runway, and back to the apron"
+   ],
+   [
+    "Space below a plane",
+    "Mend it if it came in with trouble, or fuel it"
+   ],
+   [
+    "Space on the runway",
+    "Mow"
+   ],
+   [
+    "Space pressed afresh, with no work waiting",
+    "Open the shed"
+   ],
+   [
+    "On a page",
+    "↑ ↓ choose a line, Space does it"
+   ],
+   [
+    "On the title",
+    "↑ ↓ choose level or sound, ← → change it, Space starts"
+   ]
+  ]
+ },
+ {
+  "id": "lot-and-block",
+  "name": "Lot & Block",
+  "line": "A city builder. Lay roads, mark lots and build a power station on empty land, and people build the town if you give them a reason.",
+  "page": "https://lot-and-block.retroverse.studio/",
+  "manual": "https://lot-and-block.retroverse.studio/manual.html",
+  "rom": "https://lot-and-block.retroverse.studio/lot-and-block.bin",
+  "type": "bankswitch_3E",
+  "genre": [
+   "building",
+   "management"
+  ],
+  "players": "1",
+  "tags": "city builder town planning simulation sim roads lots power tax services fire flood 3D printer tiles box label 32K one or two joysticks second joystick one player 1 player single player solo early release early build manual instructions to print printable ",
+  "keys": [
+   [
+    "← → ↑ ↓",
+    "Move the cursor a lot at a time. Off an edge of the screen is the next block. On the title, up and down pick a line, left and right change it"
+   ],
+   [
+    "Space",
+    "Fire: start, and use the tool named at the bottom left. Held with left or right, it chooses the tool"
+   ],
+   [
+    "F1, Select",
+    "The next tool"
+   ],
+   [
+    "F2, Reset",
+    "Held for two seconds: back to the title. The office's NEW TOWN line does the same"
+   ],
+   [
+    "J L I B",
+    "A second stick, if you like: J and L choose the tool, I opens the town office, B the survey map. Never needed"
+   ]
+  ]
+ },
+ {
+  "id": "stake-and-claim",
+  "name": "Stake & Claim",
+  "line": "A small turn-based strategy game. Two realms start in opposite corners of one land and grow towards each other: explore, claim, build and attack, one action a turn, against a rival that plans.",
+  "page": "https://stake-and-claim.retroverse.studio/",
+  "manual": "https://stake-and-claim.retroverse.studio/how-to-play.html",
+  "rom": "https://stake-and-claim.retroverse.studio/stake-and-claim.bin",
+  "type": "bankswitch_3E",
+  "genre": [
+   "strategy"
+  ],
+  "players": "1 2",
+  "tags": "turn-based 4X explore expand claim build attack realms land territory fog of war computer rival versus hot seat pass the joystick board game 3D printer 32K 3E one or two players 1 player 2 players two-player multiplayer early release early build manual instructions to print printable board game tabletop ",
+  "keys": [
+   [
+    "← → ↑ ↓",
+    "On the title and the settings, up and down choose a line. In the game, move the cursor from square to square"
+   ],
+   [
+    "Space",
+    "Fire. On the title, start the game or open the settings. In the game, a tap does the action the white marker is under"
+   ],
+   [
+    "Space held, left or right",
+    "In the game, moves the marker along the menu. In the settings, changes the chosen line"
+   ],
+   [
+    "End of the turn",
+    "The > at the right of the menu. It takes two taps: the first makes the marker blink, and moving the cursor takes it back"
+   ],
+   [
+    "When the game is over",
+    "Fire shows a report card: what each realm did, and one thing to try next time. Push the stick for its next page"
+   ],
+   [
+    "F1, Select",
+    "On the title, the settings and back"
+   ],
+   [
+    "F2, Reset",
+    "Back to the title"
+   ]
+  ]
+ },
+ {
+  "id": "county-seat",
+  "name": "County Seat",
+  "line": "Two rival towns grow towards each other on one screen, in real time. You command nobody: you choose what is built, and the border does the fighting.",
+  "page": "https://county-seat.retroverse.studio/",
+  "manual": "https://county-seat.retroverse.studio/manual.html",
+  "rom": "https://county-seat.retroverse.studio/county-seat.bin",
+  "type": "bankswitch_3E",
+  "genre": [
+   "strategy",
+   "building"
+  ],
+  "players": "1 2",
+  "tags": "RTS real-time towns houses shops works lots territory border computer rival versus five minutes report card marks turning point replay slide show learn board game comic box labels 3E one or two players 1 player 2 players two-player multiplayer early release early build manual instructions to print printable board game tabletop ",
+  "keys": [
+   [
+    "← → ↑ ↓",
+    "On the title, up and down choose a line, left and right change it. In the game, move your cursor a lot at a time"
+   ],
+   [
+    "Space",
+    "Fire. On the title, start the game. In the game, mark the lot for the tool your pointer is on"
+   ],
+   [
+    "Space held, left or right",
+    "Choose the tool: house, shop, works, hall"
+   ],
+   [
+    "Second player",
+    "I J K L to move and B to fire"
+   ],
+   [
+    "F1, Select",
+    "Back to the title"
+   ],
+   [
+    "F2, Reset",
+    "The same game again"
+   ]
+  ]
+ }
+]

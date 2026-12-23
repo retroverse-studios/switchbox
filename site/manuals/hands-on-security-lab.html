@@ -1,0 +1,425 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>hands-on-security-lab: the manual</title><link rel="stylesheet" href="manual.css"><main><h1 id="hands-on-security-lab-the-manual">Hands-on Security Lab: the
+manual</h1>
+<p>Five ideas about keeping things safe from people who are trying to
+get at them, each one a room you can play with in a couple of minutes,
+on an Atari 2600. Every number on the screen is worked out by the
+console itself, while you watch.</p>
+<h2 id="what-security-is">What security is</h2>
+<p>Safety is about accidents. Security is about opponents. A bridge has
+to stand up to wind, and the wind does not study the bridge and come
+back on Tuesday with a better idea. An attacker does. That one
+difference is why security is its own subject, and why so much of it is
+surprising.</p>
+<p>Five ideas run through the rooms.</p>
+<p><strong>There is no "secure", only "secure enough, for now".</strong>
+Every defence has holes. The useful questions are how long it holds,
+what it costs, and whether anybody notices in time. Bruce Schneier's
+line for it is that security is a process, not a product.</p>
+<p><strong>What is being protected comes in three kinds.</strong>
+Keeping a secret secret is confidentiality. Keeping a record from being
+changed is integrity. Keeping a service running is availability. The
+three letters, C, I and A, are on the gauges in Defence in Depth, and an
+attack may hurt any of them.</p>
+<p><strong>The attacker chooses where to push.</strong> The defender has
+to cover everything; the attacker needs one way in. So you learn
+security by taking the attacker's chair: where is the gap, what was
+forgotten, which rule is never reached?</p>
+<p><strong>Big numbers are not the same as safety.</strong> A cipher
+with 403 septillion keys falls to somebody counting letters. A password
+that would take a century to guess falls in a minute if the site kept it
+carelessly. The strength of a thing is the cost of the cheapest attack
+on it, not the dearest.</p>
+<p><strong>Most of it is trade-offs between people, not sums.</strong>
+An alarm that goes off all day is an alarm nobody reads. A rule nobody
+understands is a rule nobody dares remove. Many of the famous failures
+were of this kind: the warning was there, in a queue too long to
+read.</p>
+<p>None of these rooms teaches how to break into anything. They show why
+defences are shaped the way they are.</p>
+<p>Hands-on means what it means in a museum: push the stick and see what
+happens.</p>
+<p>There is no processor in the cartridge. The console's own 6507,
+running at 1.19 MHz with 128 bytes of memory of its own, does every sum:
+every password guess, every letter counted, every division. The
+cartridge is 128K, in the format called 3E, which homebrew programmers
+built from Tigervision's bank switching of 1982.</p>
+<h2 id="getting-started">Getting started</h2>
+<p><strong>What you need.</strong> Any one of:</p>
+<ul>
+<li>An Atari 2600 or 7800 with a flash cartridge that runs the 3E
+format, such as an UnoCart, a PlusCart or a Harmony. Copy
+<code>hands-on-security-lab.bin</code> to it and choose it.</li>
+<li>Stella, the emulator, with the cartridge type set to 3E.</li>
+<li>A web browser: <a
+href="https://hands-on-security.retroverse.studio/" target="_blank" rel="noopener">hands-on-security.retroverse.studio</a>.</li>
+</ul>
+<p>A joystick in the left port is all it needs.</p>
+<p><strong>The menu.</strong> The cartridge opens on a list of its
+rooms.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>On the menu</th>
+<th>In a room</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Joystick</td>
+<td>Up, down: choose a room</td>
+<td>The room's knobs</td>
+</tr>
+<tr>
+<td>Fire</td>
+<td>Go into the room</td>
+<td>What the room's help page says</td>
+</tr>
+<tr>
+<td>Select</td>
+<td></td>
+<td>Back to the menu</td>
+</tr>
+<tr>
+<td>Reset</td>
+<td></td>
+<td>The room from the start</td>
+</tr>
+</tbody>
+</table>
+<p><strong>In every room.</strong> A room opens on a help page saying
+what it is and how to drive it. Fire starts it. Select always comes back
+to the menu.</p>
+<h2 id="the-rooms">The rooms</h2>
+<h3 id="1-defence-in-depth">1. Defence in Depth</h3>
+<p><em>You stopped nobody. You made them slow.</em></p>
+<p>Three walls stand between an attacker and a vault: physical,
+administrative and technical. Each wall has gaps. You have sixteen
+controls, guards and policies and firewalls among them, and each plugs
+one gap in its own kind of wall. Then the attacker comes, and a clock at
+the top starts: the time until somebody notices.</p>
+<p>Move with the stick. Fire on an open gap offers a control; left and
+right go through the others, and fire places it. Fire on a plugged gap
+takes the control out. Fire on the attacker, above the first wall,
+launches the attack. Reset builds new walls.</p>
+<p><strong>Try this.</strong> Press fire on a fresh board. The attacker
+drops straight through three walls in under a second. Now plug gaps
+until the ones left open are far apart, one wall from the next, and
+launch again. The attacker has to run sideways to find each next gap,
+the clock burns down, and they are caught. Then plug every gap in one
+wall. Nearly always that holds; now and then a control fails and they
+are through anyway.</p>
+<p><strong>What to take away.</strong> The walls did not stop the
+attack. They made it take longer than detection takes. Gaps that line up
+are a door, however many walls there are.</p>
+<p><em>Its story.</em> The phrase is a soldier's: do not hold one line,
+give ground slowly through several. Engineers took it up for nuclear
+power stations, and security people after them. The picture of holes
+lining up is James Reason's, a psychologist who studied accidents. In
+1990 he described a disaster as a failure of several layers of defence
+at once; later in the decade the layers were drawn as slices of Swiss
+cheese, each with holes, and the name stuck. This room is level 1 of
+three; in the others the controls will cost money.</p>
+<h3 id="2-crack-time">2. Crack Time</h3>
+<p><em>How long a password lasts is mostly not your decision.</em></p>
+<p>Choose a word of up to five letters, and how the site keeps it: as
+plain TEXT, as a HASH, or hashed SLOW. Press fire and the console
+becomes the attacker. It tries A, B, C and on through every word,
+hashing each guess and comparing it with what the site kept.</p>
+<p>Left and right choose a letter or KEPT AS; up and down change it.
+Fire starts and pauses the search.</p>
+<p><strong>Try this.</strong> Search for CAT kept as HASH: found in 8
+seconds. Change KEPT AS to SLOW and search again. Same word, same
+console, and the speed falls from 230 guesses a second to 9. The worst
+case for three letters goes from 78 seconds to 33 minutes. Then add a
+letter, and another: 46 minutes, then 28 hours.</p>
+<p><strong>What to take away.</strong> You choose the word. The site
+chooses how it is kept, and you never see that choice. It matters as
+much as a letter does. Kept as plain text, there is nothing to crack at
+all: whoever steals the list has every password.</p>
+<p><em>Its story.</em> A hash is a sum that is easy to do forwards and
+hard to undo, so a site can check your password without keeping it.
+Roger Needham, at Cambridge, is credited with using one for passwords in
+the 1960s. In 1979 Robert Morris and Ken Thompson, who looked after Unix
+at Bell Labs, wrote down what they had learned from attacking their own
+system: people choose bad passwords, so make each guess slow on purpose,
+and add a little random salt so that one guess cannot be tried against
+everybody at once. Sites that skipped the lesson are still found out. In
+2009 a games company called RockYou lost 32 million passwords it had
+kept as plain text, and that list has been the attackers' first
+dictionary ever since. The hash in this room, FNV, is a quick one made
+for looking things up, chosen because a 6507 can do it. No real site
+should keep passwords with it.</p>
+<h3 id="3-rule-order">3. Rule Order</h3>
+<p><em>A rule's place decides what it does, and whether it does
+anything.</em></p>
+<p>A firewall stands between networks and decides which traffic passes.
+Its rules are a list. It reads from the top and stops at the first rule
+that fits. Here are six rules and five kinds of traffic, with what each
+gets and what it should get.</p>
+<p>Up and down move the marker. Hold fire and push up or down to carry
+the marked rule a place.</p>
+<p><strong>Try this.</strong> Look at the start: three rules have a dash
+where their number should be. No traffic ever reaches them, because a
+leftover rule that accepts ANYTHING sits above them. Nothing warned
+anybody. Carry that rule to the bottom: five of five right. Then carry
+ANY TO INSIDE to the top and watch four rules go dead at once.</p>
+<p><strong>What to take away.</strong> Of the 720 orders these six rules
+can be in, 60 get all five right. And no order at all reaches every
+rule: a list can do the right thing and still hold a rule that does
+nothing.</p>
+<p><em>Its story.</em> The first firewalls were built at the end of the
+1980s, when the internet stopped being a place where everybody knew
+everybody. Bill Cheswick and Steve Bellovin of Bell Labs wrote the book
+that taught a generation to build them, in 1994. The lists grew. In 2004
+Avishai Wool looked closely at the rule lists of 37 real companies'
+firewalls and found mistakes in every one, and more mistakes the more
+complicated the list. Rules that can never be reached have a name,
+shadowed rules, and tools now hunt for them.</p>
+<h3 id="4-detection-dial">4. Detection Dial</h3>
+<p><em>No threshold gives you both every attack and a queue somebody can
+read.</em></p>
+<p>Ten thousand events crossed the network today. Three were an attack.
+A detector has given every event a score, and you choose the score above
+which somebody is alerted. The bars show how many events had each score;
+three pins mark the attacks.</p>
+<p>Left and right move the threshold. Up and down change the detector:
+BASIC, GOOD, BEST. Fire jumps between three thresholds worth seeing.</p>
+<p><strong>Try this.</strong> Press fire to catch all three attacks. The
+good detector raises 3,659 alerts to do it: one real one in every 1,220,
+and 30.5 analysts to read them. Press fire again for a queue one analyst
+can read. Two of the three attacks walk past. Now push up for the best
+detector. Catching all three still costs 733 alerts.</p>
+<p><strong>What to take away.</strong> When the thing you are looking
+for is rare, nearly every alarm is false, even from a very good
+detector. A better detector moves the number. It does not remove it. The
+threshold is a decision about how many people you can pay to read
+alerts.</p>
+<p><em>Its story.</em> The same sum was first done for radar in the
+Second World War: is that blip an aeroplane or a flock of birds, and
+what does each kind of mistake cost? Dorothy Denning described how a
+computer might watch for intruders in 1986. In 1999 Stefan Axelsson
+showed why it is so hard: the base rate. If one event in thousands is an
+attack, a detector that is right 99 times in 100 still buries the attack
+under false alarms. It has happened in public. When a large American
+shop lost forty million card numbers in 2013, its detectors had raised
+the alarm, and the alarm was one of too many.</p>
+<h3 id="5-the-cipher-bureau">5. The Cipher Bureau</h3>
+<p><em>A huge number of keys does not make a cipher safe.</em></p>
+<p>A message, and under it a bar for each of its twelve commonest
+letters. Fire swaps every letter of the alphabet for another: the top
+line turns to nonsense, and the console counts the letters afresh. There
+are 403 septillion ways to do the swapping.</p>
+<p>Fire scrambles again. Reset puts the message back.</p>
+<p><strong>Try this.</strong> Press fire, and again, and again. The
+letters under the bars change every time. The bars do not move. Under
+every scramble the tallest bar is still E and the next still T, whatever
+they have been dressed as.</p>
+<p><strong>What to take away.</strong> Nobody has to try the keys. The
+message keeps the habits of the language it was written in, and counting
+finds them. A cipher is as strong as the cleverest attack on it, not as
+the number on the tin.</p>
+<p><em>Its story.</em> Al-Kindi, a scholar in Baghdad in the ninth
+century, wrote down the method: count the letters in the secret message,
+count them in ordinary writing, and match the commonest to the
+commonest. It broke every cipher of this kind for a thousand years. It
+cost Mary, Queen of Scots, her head: in 1586 Thomas Phelippes read the
+letters in which she agreed to a plot against Elizabeth, and she was
+executed the next year. Edgar Allan Poe built a story on it, <em>The
+Gold-Bug</em>, in 1843, and Sherlock Holmes reads a cipher of dancing
+stick men the same way. This room is one exhibit of six in the toy it
+comes from; the other five are not built.</p>
+<h2 id="the-same-ideas-in-other-cartridges">The same ideas in other
+cartridges</h2>
+<table>
+<thead>
+<tr>
+<th>Here</th>
+<th>Elsewhere</th>
+<th>What links them</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Detection Dial</td>
+<td>Threshold dial, in <a
+href="https://hands-on-ai.retroverse.studio/" target="_blank" rel="noopener">Hands-on AI Lab</a></td>
+<td>The same trade-off, for a fault detector: the best headline figure
+ships most of the faults</td>
+</tr>
+<tr>
+<td>Detection Dial</td>
+<td>Biased coin, in Hands-on AI Lab</td>
+<td>How evidence should change a belief, which is where the base rate
+comes from</td>
+</tr>
+<tr>
+<td>Crack Time</td>
+<td>Cloakroom, in <a
+href="https://hands-on-algorithms.retroverse.studio/" target="_blank" rel="noopener">Hands-on
+Algorithms Lab</a></td>
+<td>A hash again, used there to find a coat's peg at once</td>
+</tr>
+<tr>
+<td>The Cipher Bureau</td>
+<td>Squeeze the picture, in Hands-on Algorithms Lab</td>
+<td>Both work because real messages are not random</td>
+</tr>
+<tr>
+<td>The Cipher Bureau</td>
+<td>Nearly English, in Hands-on AI Lab</td>
+<td>Counting which letters English uses, there to write with instead of
+to read</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://hands-on-ca.retroverse.studio/" target="_blank" rel="noopener">Hands-on CA Lab</a>
+is the fourth of the set: small rules that every cell follows at
+once.</p>
+<h2 id="a-walk-through-the-history">A walk through the history</h2>
+<table>
+<thead>
+<tr>
+<th>Year</th>
+<th>What happened</th>
+<th>Room</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9th century</td>
+<td>Al-Kindi, in Baghdad, describes breaking a cipher by counting
+letters</td>
+<td>The Cipher Bureau</td>
+</tr>
+<tr>
+<td>1586</td>
+<td>Mary, Queen of Scots, is undone by a broken cipher</td>
+<td>The Cipher Bureau</td>
+</tr>
+<tr>
+<td>1843</td>
+<td>Edgar Allan Poe's <em>The Gold-Bug</em></td>
+<td>The Cipher Bureau</td>
+</tr>
+<tr>
+<td>The 1940s</td>
+<td>Radar operators and the sums of hits and false alarms</td>
+<td>Detection Dial</td>
+</tr>
+<tr>
+<td>The 1960s</td>
+<td>Roger Needham, at Cambridge, is credited with keeping passwords as
+hashes</td>
+<td>Crack Time</td>
+</tr>
+<tr>
+<td>1979</td>
+<td>Robert Morris and Ken Thompson write up Unix's passwords: slow
+hashing and salt</td>
+<td>Crack Time</td>
+</tr>
+<tr>
+<td>1986</td>
+<td>Dorothy Denning describes a system for detecting intruders</td>
+<td>Detection Dial</td>
+</tr>
+<tr>
+<td>Late 1980s</td>
+<td>The first firewalls</td>
+<td>Rule Order</td>
+</tr>
+<tr>
+<td>1990</td>
+<td>James Reason's layers of defence, later drawn as Swiss cheese</td>
+<td>Defence in Depth</td>
+</tr>
+<tr>
+<td>1994</td>
+<td>Bill Cheswick and Steve Bellovin's book on firewalls</td>
+<td>Rule Order</td>
+</tr>
+<tr>
+<td>1999</td>
+<td>Stefan Axelsson on the base rate and intrusion detection</td>
+<td>Detection Dial</td>
+</tr>
+<tr>
+<td>2004</td>
+<td>Avishai Wool counts the mistakes in real firewalls</td>
+<td>Rule Order</td>
+</tr>
+<tr>
+<td>2009</td>
+<td>32 million plain-text passwords are stolen from RockYou</td>
+<td>Crack Time</td>
+</tr>
+</tbody>
+</table>
+<p>The dates and stories in this manual were checked on the web on
+2026-12-14. If one is wrong, please say so. The numbers in each room's
+<em>Try this</em> are the cartridge's own. <code>docs/sources.md</code>
+says where both come from.</p>
+<h2 id="where-to-go-next">Where to go next</h2>
+<ul>
+<li><em><strong>The Code Book</strong></em>, by Simon Singh (1999), is
+the story of ciphers from Mary, Queen of Scots, to the internet, and
+needs no mathematics.</li>
+<li><em><strong>Secrets and Lies</strong></em>, by Bruce Schneier
+(2000), is where "a process, not a product" comes from.</li>
+<li><em><strong>The Cuckoo's Egg</strong></em>, by Clifford Stoll
+(1989), is a true story of noticing an intruder from a 75-cent error in
+the accounts.</li>
+<li><strong>The security toys</strong> these rooms come from run in a
+browser and go further: <a
+href="https://securitytoys.borck.education/" target="_blank" rel="noopener">securitytoys.borck.education</a>.</li>
+</ul>
+<h2 id="for-teachers">For teachers</h2>
+<ul>
+<li><strong>Two minutes a room</strong> is the aim: the help page, one
+push, and the <em>Try this</em> above. Ask the class to guess first: how
+long for CAT, how many alerts to catch all three, how many of 720 orders
+work. The guesses are the lesson.</li>
+<li><strong>Take the attacker's chair, then the defender's.</strong>
+Every room can be argued from both.</li>
+<li><strong>Good questions for after.</strong> Crack Time: who should be
+blamed when a short password is cracked? Detection Dial: would you
+rather miss one attack or read 3,659 alerts? Rule Order: how would you
+find a rule that is never reached, in a list of a thousand?</li>
+<li><strong>Away from the screen.</strong> The Cipher Bureau works with
+a page of any book and a tally. Rule Order works with six cards on a
+desk.</li>
+<li><strong>Every number is the console's.</strong> Each room was
+checked against a Python model of the same idea, exactly, and the models
+are in the repository's <code>sims/</code> folder.</li>
+</ul>
+<h2 id="about-this-cartridge">About this cartridge</h2>
+<p>Hands-on Security Lab is a RetroVerse Studios project by Michael
+Borck, who has watched the Atari 2600 scene for a long time and makes
+things with AI. He is not one of its experts. The experts are the people
+who worked out how to program this console and who share what they know.
+The rooms are 2600 versions of security toys he made for his
+students.</p>
+<p>The cartridge's code, the programs that check it, this manual and the
+web page were made with generative AI models, under his direction. He
+checks the work by playing it: in Stella, in the browser, and from a
+cartridge on a real console. He does not review the code line by line;
+automated checks do that job, comparing every room with the same idea
+written in Python. The full account is in the repository: <a
+href="https://github.com/retroverse-studios/hands-on-security-lab/blob/main/AI-USE.md" target="_blank" rel="noopener">AI-USE.md</a>.</p>
+<p>The ideas belong to the people named in this manual. The cartridge
+depends on the work of the homebrew scene: the 3E format, the assembler
+dasm, the emulator Stella. The browser player is Stellerator, from
+6502.ts, by Christian Speckner.</p>
+<p>Mistakes may remain. If you find one, please open an issue or send a
+pull request: <a
+href="https://github.com/retroverse-studios/hands-on-security-lab/issues" target="_blank" rel="noopener"><span>https://github.com/retroverse-studios/hands-on-security-lab/issues</span></a>.</p>
+<p>More from RetroVerse Studios: <a
+href="https://2600.retroverse.studio/" target="_blank" rel="noopener">2600.retroverse.studio</a>, <a
+href="https://worlds.retroverse.studio/" target="_blank" rel="noopener">worlds.retroverse.studio</a>,
+and the book <a
+href="https://michael-borck.github.io/design-the-game-direct-ai/" target="_blank" rel="noopener"><em>Design
+the Game, Direct the AI</em></a>.</p>
+<p>Atari is a trademark of its owner, which has no connection with this
+project.</p>
+</main></html>

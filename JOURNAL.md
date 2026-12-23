@@ -1,0 +1,49 @@
+# Journal
+
+What was asked, what came back, what was turned down and why, in the order it happened. Newest at the bottom. "The model" is the generative AI model in the session. Times are in Perth.
+
+The idea came up while working on [The All-Day Picture House](https://github.com/retroverse-studios/picture-house), and its journal has the start of the conversation.
+
+## 2026-12-23, early morning: one front door
+
+**Asked.** Michael had a radio station, a picture house and a shelf of games, each with a site of its own. He wondered about renaming them to match, and then about one site called Switchbox that looks like a switch box and changes between the three, with a short quiz that picks a game for your mood. Was there some way to tie them all together?
+
+**Decided.** The three stay projects of their own, and Switchbox is a fourth: the front door. Michael described it as a picture of a television with the games or the picture house in it and a radio on top, where turning on the radio turns the television off.
+
+**Came back.** A flat page: a drawn television, a radio, a switch with three positions, and three questions that led to one game. The picture house and the station already published what it needed, so nothing about them had to change.
+
+## 2026-12-23, morning: a living room
+
+**Asked.** To make it a 1970s living room, with the console in front of the television and its switches working, a case of cartridges to look through, and a way to use a ROM of your own that turns into a cartridge with its name on. The radio should have a screen with the sound wave and the song. The television should have a guide. Michael liked the three questions, but not every time. He liked 3D too, and saw the trouble with it: walk round the room and you can no longer see the screen.
+
+**Came back.** A 3D room where you stay on the couch. The view glides between a few fixed places, so the screen is square on whenever you watch it. The real emulator plays on the television's glass, and the picture lights the room. The quiz became moods to choose from on the shelf, and a button that rummages and picks a cartridge for you.
+
+**Found on the way.** Every game's site already lets other pages read its ROM, so the room holds no copies. The Deep Six became six cartridges and Stella's Evolution two, which makes 33 on the shelf. The radio can say which show comes next but not which song, because the station picks songs as it goes.
+
+**The model's mistakes.** The first wallpaper was louder than the television. The first description of some Deep Six games was a guess, and was replaced with the words from their own pages. Several large cartridges were first run as the wrong type, until each game's page was read for the right one. The label pictures were 33 separate files, which was too many at once for the small server used in testing, so they are one file now.
+
+## Something to read
+
+**Asked.** Playing, watching and listening happen in the room, and leaving it should take a second step. Michael confirmed that, and asked whether a newspaper was worth having: news, weather and sport from the towns in the games, as though they were real, so that no real person or place is used. And perhaps a magazine about the tools for making your own Atari things, and the book.
+
+**Came back.** *The Daily Switch* and *Fire Button*, leaning beside the television. The newspaper's people, towns and prices come from the games' manuals and from Switchbox Radio's scripts. Some of its quotes and small events were made up for it by the model. Both names are the model's suggestions. Links that leave the page have an arrow.
+
+## Polish
+
+**Asked.** Michael tried it and liked the lamp, the volume knob, the dial and the switch box on the table. He asked for curtains that close, a manual on the table when a cartridge goes in, the story behind the film or the song, a joystick you can push, hold and let go of so that it wobbles, and a way to see the keys while playing.
+
+**Came back.** All of those. The manuals are the games' own pages, opened beside the television, so that the game can still be seen. Nine that exist only as text files in their repos are made into pages here. Rail Ghost, Cloudbase and Agar have no manual, so their booklet has the controls. The film stories come from the picture house's guide, and the songs' notes and words from [Third Voice](https://third-voice.retroverse.studio/). The keys light up as you press them.
+
+**Changed.** Clicking the television during a game used to sit you back on the couch. People click there to start playing, so now it does nothing.
+
+## Channels
+
+**Asked.** For a way to choose among the picture house's five screens. Michael suggested the channel dial, with channel 2/3 for games, numbers round it so that it is plain what it does, and a TV guide that is a channel guide too. Was there a guide on the table?
+
+**Came back.** There was not, and now there is. Channels 4 to 8 are two-tone, blocks, edges, colour cells and MovieCart: the same film at the same moment, so you can turn the dial and compare. The dial, a row of buttons and the number keys all do it.
+
+**The model's mistake.** The new row of buttons pushed the film's title off the page on a phone. A picture of the page at that size showed it.
+
+**Into git.** Until here the project was a folder of files. Michael asked for it to be put under git, with this journal, written from the conversation. The first commit holds everything above.
+
+**Next.** Put it online at switchbox.retroverse.studio. Try it in Safari and on a real phone. Later, perhaps, a week's guide with set times, and the radio's made-up advertisements and news on the television.

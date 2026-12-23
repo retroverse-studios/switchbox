@@ -1,0 +1,582 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>phosphor-deep: the manual</title><link rel="stylesheet" href="manual.css"><main><h1 id="phosphor-deep">Phosphor Deep</h1>
+<p>A roguelike for the Atari 2600. One player.</p>
+<p>This manual is for prototype 9, the first with the world map.</p>
+<h2 id="1-the-phosphor">1. The Phosphor</h2>
+<p>Long ago something fell out of the sky and buried itself under the
+Ember Waste. It is still down there. The people who live near the pit
+call it the Phosphor.</p>
+<p>It is a stone, as far as anyone can tell, and it burns without
+burning out. Its light seeps up through the rock. Near the surface the
+walls glow a faint green, the colour of an old terminal. Further down
+the glow turns amber, and in the deepest places it is red. The light
+does something to whatever lives in it. Rats grow bold. The dead stop
+staying dead.</p>
+<p>When it fell, splinters of it scattered across the land. Six of them
+lie at the bottom of six dungeons, each guarded by something that has
+slept in its light too long. A dragon sleeps on the Phosphor itself.</p>
+<p>Bring back four shards and their light will show you the way into the
+Deep. Take the Phosphor, and every corpse between you and the daylight
+will get up and come for it.</p>
+<h2 id="2-what-you-need">2. What you need</h2>
+<ul>
+<li><strong>An Atari 2600</strong> and a cartridge that can load a ROM
+file, such as a Harmony. If it asks for the cartridge type, the answer
+is <strong>3E</strong>.</li>
+<li><strong>Or the Stella emulator</strong>, on any computer. If the
+picture is wrong, set the type to 3E in Stella's game properties.</li>
+<li><strong>Or a web browser.</strong> The game's page, <a
+href="https://phosphor-deep.retroverse.studio/" target="_blank" rel="noopener">https://phosphor-deep.retroverse.studio</a>,
+plays it with nothing to install.</li>
+</ul>
+<p>One joystick. The game also uses the console's switches, all of them
+optional (section 15).</p>
+<p>The cartridge holds 32K of program and 10K of memory in 1K banks: one
+for the picture and one for each floor of a dungeon, so a floor stays as
+you left it. There is no processor in the cartridge. The console's own
+6507 does everything.</p>
+<h2 id="3-the-title">3. The title</h2>
+<p>Push the stick up and down to choose, and press the button.</p>
+<table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NEW ADVENTURE</td>
+<td>A new hero on the world map, nothing conquered yet</td>
+</tr>
+<tr>
+<td>CONTINUE</td>
+<td>Type in a password and carry on where you left off (section 12)</td>
+</tr>
+<tr>
+<td>OPTIONS</td>
+<td>The settings (section 14)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-the-world-map">4. The world map</h2>
+<p>The map is a chart of the land, drawn in dots. From west to east: the
+sea, the Green Vale with its woods, the Amber Hills, the jagged Ember
+Waste with its fire mountain, and far beyond it a pit with light rising
+out of it. That pit is the Phosphor Deep.</p>
+<p>Each dungeon has its own mark on the chart. The one you have chosen
+blinks. Push the stick right or down for the next dungeon along the
+road, left or up for the one before. Press the button to go in.</p>
+<p>Four lines under the chart tell you about the dungeon you have
+chosen:</p>
+<pre><code>THE GREEN VALE
+THE OLD BARROW
+4 FLOORS. FIRE TO ENTER.
+HP12/12 $0000 )3 [1  *0</code></pre>
+<p>The first is the region, the second the dungeon. The third says how
+many floors it has, or CONQUERED. SHARD TAKEN. if you have been to the
+bottom already, or for the Deep, SEALED. BRING 4 SHARDS. until you have
+them. The last line is your hero: hit points now and at most, gold,
+attack <code>)</code>, defence <code>[</code>, and how many shards you
+carry <code>*</code>.</p>
+<p>A conquered dungeon gets a small flag over its mark. You cannot go
+into it again, but pressing the button on it shows its password.</p>
+<h2 id="5-in-a-dungeon">5. In a dungeon</h2>
+<p>The screen is 13 lines of 24 characters, like a small terminal.</p>
+<pre><code>YOU FIND 10 GOLD PIECES.       the message
+ ------
+ |....+###                     the map: 11 lines
+ |.@..|  #
+ --+---
+   ...
+HP12/12 $0010 )3 [1 DL 1       the status line</code></pre>
+<p>The status line is the same as the map's, except that the last part,
+<code>DL</code>, is the floor you are on.</p>
+<p>Each floor is dark when you arrive. You see the room you are in and
+nothing else. Walk through a door and the next room appears whole. In a
+corridor you see only the eight squares around you, but everything you
+have seen stays on the map.</p>
+<p>What lies in a room shows only while you are in there with it: gold,
+potions, swords, armour and monsters. Step out into a corridor and the
+room keeps its walls on your map, but not what was in it.</p>
+<h2 id="6-moving">6. Moving</h2>
+<p>Push the stick and the <code>@</code> takes one step. Hold it and the
+<code>@</code> keeps walking (the speed is in OPTIONS). Push on a slant
+to step diagonally.</p>
+<p>You cannot step diagonally into or out of a doorway. Neither can the
+monsters. Walking into a wall does nothing, costs no time, and makes a
+dull thud.</p>
+<p>Phosphor Deep is turn by turn, as Rogue was. Nothing moves until you
+do. Each step, each blow and each wait is one turn, and after it every
+monster that is awake takes a turn of its own.</p>
+<p>To wait a turn without moving, press the button anywhere except on
+stairs.</p>
+<h2 id="7-what-you-see">7. What you see</h2>
+<table>
+<thead>
+<tr>
+<th>Character</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@</code></td>
+<td>You</td>
+</tr>
+<tr>
+<td><code>.</code></td>
+<td>Floor</td>
+</tr>
+<tr>
+<td><code>#</code></td>
+<td>Corridor</td>
+</tr>
+<tr>
+<td><code>-</code> <code>|</code></td>
+<td>Walls</td>
+</tr>
+<tr>
+<td><code>+</code></td>
+<td>A door</td>
+</tr>
+<tr>
+<td><code>&gt;</code></td>
+<td>Stairs down</td>
+</tr>
+<tr>
+<td><code>&lt;</code></td>
+<td>Stairs up, where you came in. On the first floor, the way out</td>
+</tr>
+<tr>
+<td><code>$</code></td>
+<td>Gold, ten pieces a pile</td>
+</tr>
+<tr>
+<td><code>!</code></td>
+<td>A potion</td>
+</tr>
+<tr>
+<td><code>)</code></td>
+<td>A sword</td>
+</tr>
+<tr>
+<td><code>[</code></td>
+<td>Armour</td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>A shard, or the Phosphor itself</td>
+</tr>
+<tr>
+<td>A capital letter</td>
+<td>A monster (section 13)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-fighting">8. Fighting</h2>
+<p>Walk into a monster to hit it. There are no misses.</p>
+<p>Damage is the attacker's attack less the defender's defence, plus
+nothing, one or two by luck, and never less than one. You start with
+attack 3 and defence 1. A rat has attack 1, so with defence 1 it hits
+you for 1 to 2. An orc has defence 1, so you hit it for 2 to 4.</p>
+<p>A monster sleeps until it sees you: when you walk into its room, or
+come next to it. Then it wakes and comes for you, one step for each of
+yours, straight towards you. It steps on the slant if it can, else
+across, else up or down. It does not find its way round walls, so a
+monster can get stuck behind one. Next to you, it attacks. A monster you
+hit wakes at once.</p>
+<p>Killing a dungeon's guardian makes you tougher. Your most hit points
+go up, and your hit points with them: by 3 for the vale's guardians, 4
+for the hills', 5 for the Waste's. Ordinary monsters give you nothing
+but the way past them, and the risen dead (section 10) give you nothing
+at all.</p>
+<p>You get a hit point back every 8 turns, up to your most. Resting is a
+fine idea, in an empty room with the door far off.</p>
+<h2 id="9-things-to-pick-up">9. Things to pick up</h2>
+<p>Step on a thing to take it. It is used at once.</p>
+<ul>
+<li><strong>Gold</strong> <code>$</code> is ten pieces, and the gold you
+carry is your score.</li>
+<li><strong>A potion</strong> <code>!</code> puts your hit points back
+to their most.</li>
+<li><strong>A sword</strong> <code>)</code> adds one to your
+attack.</li>
+<li><strong>Armour</strong> <code>[</code> adds one to your
+defence.</li>
+</ul>
+<p>Attack and defence go up to 9 each. Swords and armour are rare, so
+take every one you see. Most of your strength comes from the shards
+(section 10).</p>
+<h2 id="10-the-bottom-and-the-way-back">10. The bottom, and the way
+back</h2>
+<p>Stand on the <code>&gt;</code> and press the button to go down a
+floor. You keep your wounds and your gold.</p>
+<p>The last floor of a dungeon has no stairs down. Its prize lies there
+instead, a shard <code>*</code>, and on the shard sleeps the dungeon's
+guardian. Wake it and fight it, then step on the shard. It is worth a
+hundred gold, and its light gets into you: your attack and your defence
+each go up by one.</p>
+<p>Now climb. Every floor has stairs up <code>&lt;</code> where you
+first came onto it. With the shard in your hand, the button on
+<code>&lt;</code> takes you up. Each floor is exactly as you left it,
+and you come in on its stairs down. Without the shard the stairs up do
+nothing but tell you it is still below.</p>
+<p>The shard does not want to leave. As you climb into each floor,
+everything on it wakes, and the dead rise in its empty rooms to take the
+shard back. In the Green Vale they are ghosts, and weak. In the Amber
+Hills they are ghouls. In the Ember Waste the dead are zombies. They are
+worth no hit points, so there is nothing to gain from fighting them but
+your life.</p>
+<p>On the first floor the <code>&lt;</code> says DAYLIGHT! FIRE TO
+LEAVE.</p>
+<h2 id="11-home-again">11. Home again</h2>
+<p>Out of a dungeon with its shard, you are back on the map. The road
+home heals you to your most hit points. The dungeon gets its flag. Under
+the chart, where its floors were, you see its password.</p>
+<pre><code>PASSWORD: 93E5 ZSZR</code></pre>
+<p>Write it down. Section 19 has room for it.</p>
+<h2 id="12-passwords">12. Passwords</h2>
+<p>A password is eight letters and digits. It holds the dungeons you
+have conquered, your most hit points, your attack and defence, and your
+gold. It never uses I, O, 0 or 1, so there is nothing to mix up.</p>
+<p>To use one, choose CONTINUE on the title.</p>
+<pre><code>WHAT IS THE PASSWORD?
+
+  PASSWORD: AAAA AAAA
+            ^</code></pre>
+<p>Push the stick up or down to change the letter over the
+<code>^</code>. Hold it and the letters run. Push right or left for the
+next letter or the one before. When the password is right, press the
+button. You are on the map again with the hero it holds, full of hit
+points, and its dungeons conquered.</p>
+<p>A wrong password says THAT IS NO PASSWORD. Check it letter by letter.
+One wrong letter makes it a different password, and almost every
+different password is no password at all.</p>
+<p>There is no password for the Phosphor Deep. Section 16 explains
+why.</p>
+<h2 id="13-the-dungeons-and-what-lives-in-them">13. The dungeons and
+what lives in them</h2>
+<table>
+<thead>
+<tr>
+<th>Region</th>
+<th>Dungeon</th>
+<th>Floors</th>
+<th>At the bottom</th>
+<th>On the way back</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The Green Vale</td>
+<td>The Old Barrow</td>
+<td>4</td>
+<td>The rat king</td>
+<td>Ghosts</td>
+</tr>
+<tr>
+<td>The Green Vale</td>
+<td>The Sunken Well</td>
+<td>4</td>
+<td>The serpent</td>
+<td>Ghosts</td>
+</tr>
+<tr>
+<td>The Amber Hills</td>
+<td>The Copper Mine</td>
+<td>5</td>
+<td>The chieftain</td>
+<td>Ghouls</td>
+</tr>
+<tr>
+<td>The Amber Hills</td>
+<td>The Goblin Warren</td>
+<td>5</td>
+<td>The warlord</td>
+<td>Ghouls</td>
+</tr>
+<tr>
+<td>The Ember Waste</td>
+<td>The Ash Crypt</td>
+<td>6</td>
+<td>The lich</td>
+<td>Zombies</td>
+</tr>
+<tr>
+<td>The Ember Waste</td>
+<td>The Black Keep</td>
+<td>6</td>
+<td>The troll</td>
+<td>Zombies</td>
+</tr>
+<tr>
+<td>Far beyond the Waste</td>
+<td>The Phosphor Deep</td>
+<td>9</td>
+<td>The dragon, and the Phosphor</td>
+<td>Wraiths</td>
+</tr>
+</tbody>
+</table>
+<p>The six lesser dungeons are the same place every time you go in. The
+rooms, the corridors, where everything lies and where each monster
+sleeps are all fixed, so you can learn them. How a fight goes still
+depends on luck. The road on the chart runs through them in order of how
+hard they are, and the order is a good one to follow, though nothing
+makes you.</p>
+<p>The monsters, in the order you will meet them:</p>
+<table>
+<thead>
+<tr>
+<th>Letter</th>
+<th>Monster</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>R</code></td>
+<td>Rat</td>
+<td>The vale is full of them. Weak alone</td>
+</tr>
+<tr>
+<td><code>K</code></td>
+<td>Kobold</td>
+<td>A little tougher than a rat, and as common</td>
+</tr>
+<tr>
+<td><code>S</code></td>
+<td>Snake</td>
+<td>Hits harder than its size</td>
+</tr>
+<tr>
+<td><code>O</code></td>
+<td>Orc</td>
+<td>Ten hit points of trouble</td>
+</tr>
+<tr>
+<td><code>Z</code></td>
+<td>Zombie</td>
+<td>Slow to kill, and it hits back hard</td>
+</tr>
+<tr>
+<td><code>B</code></td>
+<td>Bugbear</td>
+<td>The Waste's brute. Twenty hit points</td>
+</tr>
+<tr>
+<td><code>H</code></td>
+<td>Hellhound</td>
+<td>Fast to bite and hard to hurt. The Waste and the Deep</td>
+</tr>
+<tr>
+<td><code>G</code></td>
+<td>Ghost</td>
+<td>The vale's dead. Only on the way back</td>
+</tr>
+<tr>
+<td><code>U</code></td>
+<td>Ghoul</td>
+<td>The hills' dead. Only on the way back</td>
+</tr>
+<tr>
+<td><code>W</code></td>
+<td>Wraith</td>
+<td>The Deep's dead. Only on the way back, and they hit very hard</td>
+</tr>
+<tr>
+<td><code>D</code></td>
+<td>Dragon</td>
+<td>Asleep on the stairs down of the Deep's eighth floor</td>
+</tr>
+</tbody>
+</table>
+<p>Each guardian has the letter of its kind, so the rat king is an
+<code>R</code> and the chieftain a <code>K</code>. The message line says
+which it is: THE RAT KING HITS YOU. The lich is an <code>L</code> and
+the troll a <code>T</code>.</p>
+<h2 id="14-options">14. Options</h2>
+<p>Choose OPTIONS on the title. Up and down choose a setting, left and
+right change it. Fire goes back to the title. The cartridge keeps your
+choices until the power goes off.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DISPLAY</td>
+<td>SCANLINES: the whole screen every frame, a terminal's scanlines
+across it. FLICKER: half the screen a frame, solid dots, best on a
+glowing tube</td>
+</tr>
+<tr>
+<td>SOUND</td>
+<td>ON or OFF</td>
+</tr>
+<tr>
+<td>PHOSPHOR</td>
+<td>BY DEPTH: each region in its own colour, and the Deep from green to
+amber to red as you go down. Or always GREEN, AMBER or WHITE</td>
+</tr>
+<tr>
+<td>WALK</td>
+<td>How fast a held stick walks: NORMAL, FAST or SLOW</td>
+</tr>
+<tr>
+<td>MONSTERS</td>
+<td>LEFT SWITCH: the left difficulty switch decides. NORMAL, or HARD:
+every monster hits one point harder</td>
+</tr>
+<tr>
+<td>HEALING</td>
+<td>RIGHT SWITCH: the right difficulty switch decides. NORMAL, a hit
+point every 8 turns, or SLOW, every 16</td>
+</tr>
+</tbody>
+</table>
+<h2 id="15-the-console">15. The console</h2>
+<table>
+<thead>
+<tr>
+<th>Switch</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RESET</td>
+<td>A new adventure, from nothing. Everything not saved in a password is
+lost</td>
+</tr>
+<tr>
+<td>SELECT</td>
+<td>Back to the title. The adventure is lost the same way</td>
+</tr>
+<tr>
+<td>Colour, B/W</td>
+<td>B/W pauses the game. Back to colour and it goes on</td>
+</tr>
+<tr>
+<td>Left difficulty</td>
+<td>A: monsters hit one point harder (unless OPTIONS says
+otherwise)</td>
+</tr>
+<tr>
+<td>Right difficulty</td>
+<td>A: you heal half as fast (unless OPTIONS says otherwise)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="16-the-phosphor-deep">16. The Phosphor Deep</h2>
+<p>With four shards the Deep opens. Its mark on the chart is the
+pit.</p>
+<p>The Deep is not like the others. It has nine floors, and they are new
+every time you go in, laid out afresh as you reach them. The deeper you
+go, the hotter the glow: green on the first floors, amber in the middle,
+red near the bottom. The monsters get worse as the light does.</p>
+<p>On the eighth floor the dragon sleeps on the stairs down. There is no
+way past it.</p>
+<p>On the ninth lies the Phosphor. It is worth a thousand gold, and the
+moment you touch it the Deep knows. Every floor you climb into wakes,
+and wraiths rise in its empty rooms, and a wraith hits harder than
+anything but the dragon. This is where the extra shards earn their keep.
+Each shard you carry beyond the four that opened the Deep holds back the
+dead, and fewer wraiths rise.</p>
+<p>Climb out of the first floor with the Phosphor and the game is won.
+There is no password after that, because there is nothing left to do but
+tell someone.</p>
+<h2 id="17-death">17. Death</h2>
+<p>At 0 hit points you die, wherever you are, and there is no saving it.
+A tombstone shows how deep you got, how much gold you died with, and
+what killed you. Press the button and a new adventure begins, with
+nothing conquered. That is what the passwords are for.</p>
+<h2 id="18-hints">18. Hints</h2>
+<ul>
+<li>Rest before you go down. A floor's first room can hold
+anything.</li>
+<li>Fight in doorways. Nothing can reach you on the slant there, so two
+monsters at most can hit you, one from each side.</li>
+<li>A monster that has not seen you is asleep. You do not have to wake
+everything on a floor.</li>
+<li>Take the shards in the order the road goes. Each one makes you
+stronger, and the vale's two make you strong enough for the hills.</li>
+<li>Before you take a shard, think about the way back. Every floor above
+you will be awake.</li>
+<li>Two more shards make the Deep's climb gentler. The two hardest
+dungeons are worth it.</li>
+</ul>
+<h2 id="19-passwords">19. Passwords</h2>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Dungeons conquered</th>
+<th>Password</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="20-acknowledgements">20. Acknowledgements</h2>
+<p>Phosphor Deep owes nearly everything to two older games.</p>
+<p><strong>Rogue</strong>, by Michael Toy and Glenn Wichman, with Ken
+Arnold, written around 1980 on Unix terminals. The screen is Rogue's:
+rooms of dots walled in dashes and bars, corridors of hashes, a
+<code>&gt;</code> to go further down. So are the lit rooms and the dark
+corridors, the rule about doorways, one life and the tombstone at the
+end of it. So is the shape of the whole game. In Rogue you go down for
+the Amulet of Yendor and then carry it back up through every floor you
+came down.</p>
+<p><strong>NetHack</strong>, by the NetHack DevTeam, first released in
+1987 and still played today. It grew out of Hack, which Jay Fenlason
+wrote in 1982 with Kenny Woodland, Mike Thome and Jon Payne, and which
+Andries Brouwer took much further. Two ideas here come from NetHack. A
+monster shares a letter with its kind, so a rat king is still an
+<code>R</code>. And the way home with the prize is harder than the way
+down: once you hold NetHack's Amulet, the Wizard of Yendor will not stay
+dead. Here it is the dead of every floor who will not.</p>
+<p>The world map is drawn the way maps were drawn in the front of
+fantasy novels, Tolkien's above all.</p>
+<p>Phosphor Deep is a tribute. Neither Rogue's authors nor the NetHack
+DevTeam have any connection with it.</p>
+<p>The picture, the font and the cartridge's frame come from RetroVerse
+Studios' Atari lab kit, the same base as Still Life. The code is under
+the MIT licence; this manual is under CC BY-NC-SA 4.0.</p>
+<p>A Retroverse Studios project by Michael Borck. The code, the tools
+that check it and the documents, this manual among them, were written
+with generative AI under his direction.</p>
+</main></html>
