@@ -20,11 +20,11 @@ Everything in the room can also be used from the buttons below it, with a mouse,
 ## Change it
 
     npm install
-    npm run games    # reads the games from ../2600/index.html, and makes games.json, films.json, labels.jpg and manuals/ in site/
+    npm run games    # reads the games from ../2600/index.html, and makes games.json, labels.jpg and manuals/ in site/
     npm run testcard # assembles testcard/ with dasm, checks its picture, and puts both in site/
     npm run build    # puts src/ into site/app.js and site/emulator-worker.js
 
-A new game on RetroVerse 2600's page also needs a line in `tools/games.mjs`, to say where its ROM is, and one for its manual or controls if its own page has neither. The film stories come from `../picture-house/guide-notes.json`. The tool needs ImageMagick and pandoc. `npm run games` names any that are missing.
+A new game on RetroVerse 2600's page also needs a line in `tools/games.mjs`, to say where its ROM is, and one for its manual or controls if its own page has neither. The film stories come from the picture house, at `/stories.json`. The tool needs ImageMagick and pandoc. `npm run games` names any that are missing.
 
 | File | What it is |
 | --- | --- |

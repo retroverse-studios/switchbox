@@ -79,3 +79,5 @@ The idea came up while working on [The All-Day Picture House](https://github.com
 **Asked.** Michael wanted a plain "load your own" cartridge on the shelf, so that people find it without looking below. He also asked for the original film as another channel.
 
 **Came back.** The first cartridge on the shelf is blank, with a handwritten sticker, and opens the file chooser. Channel 10 plays the film itself, as ordinary video from the picture house, at the same moment as the 2600 channels. Where there is no video, as with the coming attractions, it shows the MovieCart screen.
+
+**The guide on the table.** It now opens on what is on, with the channels below, and fills in even when the television has not been on. The film stories come from the picture house, so they are kept in one place.

@@ -80,5 +80,4 @@ for (const [, head, body] of page.matchAll(/<a class="game"([^>]*)>([\s\S]*?)<\/
   }
 }
 await Promise.all(carts.map(async (c) => { c.keys = await controls(c, c.page); }));
-const notes = JSON.parse(fs.readFileSync(at('picture-house/guide-notes.json'), 'utf8')); fs.writeFileSync(new URL('../site/films.json', import.meta.url), JSON.stringify(Object.fromEntries(Object.entries(notes).map(([id, { stills, ...n }]) => [id, n])), null, 1) + '\n');
 fs.writeFileSync(new URL('../site/games.json', import.meta.url), JSON.stringify(carts, null, 1) + '\n'); execFileSync('magick', ['montage', ...carts.map((c) => art + c.id + '.png'), '-geometry', '360x270+0+0', '-tile', '6x', '-quality', '82', decodeURI(new URL('../site/labels.jpg', import.meta.url).pathname)]); fs.rmSync(art, { recursive: true }); console.log(carts.length + ' cartridges'); if (missing.length) { console.log('Not in the list in this file: ' + missing.join(', ')); process.exitCode = 1; }

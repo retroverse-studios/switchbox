@@ -26,6 +26,8 @@ function get(path) {
 const reel = (f, n) => get(`/reels/${sharp()}/${f.id}.reel?from=${n - (n % PART)}&v=${version}`), track = (f) => get(`/reels/sound/${f.id}.snd?v=${version}`);
 export const full = (f) => f.title + (f.year && !f.guide ? `, ${f.year}` : '');
 export function on() { if (!house) return null; const o = whatsOn(house, now()), f = house.films[o.film]; return { film: f, next: house.films[o.next], picture: o.picture, left: (f.pictures - o.picture) / house.rate, show: house.sessions[o.session].name }; }
+// The story of each film, which the picture house keeps. Asked for again when the programme changes
+let told = null, toldFor = null; export async function stories() { if (!told || toldFor !== version) { const v = version, r = await fetch(HOUSE + '/stories.json', { cache: 'no-store' }); if (!r.ok) throw new Error('stories ' + r.status); told = await r.json(); toldFor = v; } return told; }
 // The guide: what is on now, and what follows, with the times.
 export function guide(many = 14) {
   if (!house) return []; const list = []; let ms = now();
