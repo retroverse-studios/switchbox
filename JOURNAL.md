@@ -46,4 +46,12 @@ The idea came up while working on [The All-Day Picture House](https://github.com
 
 **Into git.** Until here the project was a folder of files. Michael asked for it to be put under git, with this journal, written from the conversation. The first commit holds everything above.
 
+## The picture
+
+**Asked.** For a rolling bar, the kind you see when a camera films a television, and a noisy picture, both as options. For NTSC, PAL and SECAM for the games. And whether a full screen would work.
+
+**Came back.** All four. Full screen brings the television's glass up to fill the height of the window, so it keeps its curve and its lines. A Picture panel holds the rest, and the page remembers the choices. Both effects start switched off.
+
+**The model's mistakes.** On PAL and SECAM the top of the title was cut off, because the emulator waits longer for the picture to start than our NTSC games do. They now start sooner. The noise was so strong that it hid the film, and was cut by about half.
+
 **Next.** Put it online at switchbox.retroverse.studio. Try it in Safari and on a real phone. Later, perhaps, a week's guide with set times, and the radio's made-up advertisements and news on the television.

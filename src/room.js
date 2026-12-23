@@ -6,6 +6,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)'), V = (x, y, z) => ne
 export const VIEWS = {
   couch: { at: V(0.26, 0.93, 0), wide: 3.6, high: 2.12, from: V(0, 0.2, 1), tall: { at: V(0, 0.95, 0), wide: 1.5, high: 1.9 } },
   tv: { at: V(-0.07, 0.905, 0.1), wide: 1.0, high: 0.8, from: V(0, 0, 1), still: true, tall: { at: V(-0.09, 0.905, 0.1), wide: 0.86, high: 0.7 } },
+  full: { at: V(-0.1, 0.905, 0.06), wide: 0.75, high: 0.59, from: V(0, 0, 1), still: true },
   radio: { at: V(-0.04, 1.44, 0.05), wide: 0.95, high: 0.52, from: V(0, 0.05, 1) },
   shelf: { at: V(1.7, 1.12, -0.3), wide: 1.42, high: 1.56, from: V(-0.06, 0.02, 1) },
   console: { at: V(0, 0.6, 0.75), wide: 1.25, high: 0.95, from: V(0, 0.55, 1), tall: { wide: 0.95 } },
@@ -38,11 +39,14 @@ export function makeRoom(stage, glass, dial, channels) {
   const about = (act, name, r, x, y, z, to) => { const [c, p] = canvas(64, 64); p.fillStyle = '#ffd891'; p.beginPath(); p.arc(32, 32, 31, 0, 7); p.fill(); p.fillStyle = '#241006'; p.font = 'italic 800 50px Georgia, serif'; p.textAlign = 'center'; p.textBaseline = 'middle'; p.fillText('i', 30, 34); const o = mesh(new THREE.CircleGeometry(r, 32), new THREE.MeshBasicMaterial({ map: texture(c), transparent: true }), x, y, z, to); o.castShadow = false; touch(act, name, r * 2.6, r * 2.6, 0.03, x, y, z, to); }; about('info:tv', 'About what is on', 0.03, 0.425, -0.27, 0.262, tv);
   const face = new THREE.PlaneGeometry(0.76, 0.6, 32, 24), fp = face.attributes.position; for (let i = 0; i < fp.count; i++) { const x = fp.getX(i) / 0.38, y = fp.getY(i) / 0.3; fp.setZ(i, 0.022 * (1 - (x * x + y * y) / 2)); }
   const picture = texture(glass); picture.generateMipmaps = false; picture.minFilter = THREE.LinearFilter;
-  const tube = new THREE.ShaderMaterial({ uniforms: { map: { value: picture }, power: { value: 0 }, snow: { value: 0 }, time: { value: 0 } }, vertexShader: 'varying vec2 at; void main(){ at=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: `
-    uniform sampler2D map; uniform float power, snow, time; varying vec2 at; float grit(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }
+  const tube = new THREE.ShaderMaterial({ uniforms: { map: { value: picture }, power: { value: 0 }, snow: { value: 0 }, time: { value: 0 }, bar: { value: 0 }, noise: { value: 0 } }, vertexShader: 'varying vec2 at; void main(){ at=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: `
+    uniform sampler2D map; uniform float power, snow, time, bar, noise; varying vec2 at; float grit(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }
     void main(){ vec2 c=at*2.-1.; vec2 q=abs(c); float edge=1.-smoothstep(.93,1.,pow(pow(q.x,7.)+pow(q.y,7.),1./7.));
       float tall=smoothstep(.35,1.,power), wide=smoothstep(0.,.4,power); vec2 p=vec2(c.x/max(wide,.004), c.y/max(tall,.008)); vec3 col=vec3(0.);
-      if(power>.001 && abs(p.x)<1. && abs(p.y)<1.){ col=texture2D(map,p*.5+.5).rgb; col=mix(col,vec3(1.),(1.-tall)*.85); float n=grit(floor(at*vec2(220.,170.))+floor(time*24.)); col=mix(col,vec3(n*n*.7),snow); }
+      if(power>.001 && abs(p.x)<1. && abs(p.y)<1.){ vec2 uv=p*.5+.5; float beat=floor(time*24.), tear=smoothstep(.06,0.,abs(fract(at.y*.9+time*.21)-.5));
+        uv.x+=noise*((grit(vec2(floor(at.y*240.),beat))-.5)*.007+tear*.014*sin(at.y*90.+time*31.)); col=texture2D(map,uv).rgb;
+        col=mix(col,col*.72+texture2D(map,uv-vec2(.022,0.)).rgb*.3,noise); col=mix(col,vec3(grit(floor(at*vec2(320.,240.))+beat*1.7)),noise*.11); col=mix(col,vec3(1.),(1.-tall)*.85); float n=grit(floor(at*vec2(220.,170.))+floor(time*24.)); col=mix(col,vec3(n*n*.7),snow); }
+      float roll=fract(at.y+time*.11); col*=1.-bar*.5*smoothstep(0.,.1,roll)*(1.-smoothstep(.26,.4,roll)); col+=bar*.05*smoothstep(.03,0.,abs(roll-.42))*step(.99,tall);
       col*=1.-.13*(1.-smoothstep(.12,.3,fwidth(at.y)*240.))*(.5-.5*sin(at.y*480.*3.1416)); col*=1.-.32*dot(c,c)*.5; vec3 g=vec3(.012,.014,.013)+.05*smoothstep(.7,0.,length(c-vec2(-.55,.62)));
       gl_FragColor=vec4((col*1.25+g)*edge,1.);
       #include <colorspace_fragment>
@@ -119,7 +123,7 @@ export function makeRoom(stage, glass, dial, channels) {
   const near01 = (v, to, k) => v + (to - v) * Math.min(1, k);
   renderer.setAnimationLoop((ms) => {
     const dt = Math.min(0.1, (ms - last) / 1000); last = ms; for (const f of live) f(dt);
-    state.power = calm.matches ? state.wanted : state.wanted > state.power ? Math.min(1, state.power + dt * 2.2) : Math.max(0, state.power - dt * 2.4); state.snow = Math.max(0, state.snow - dt * 1.6); tube.uniforms.power.value = state.power; tube.uniforms.snow.value = calm.matches ? 0 : Math.min(1, state.snow); tube.uniforms.time.value = (ms / 1000) % 100;
+    state.power = calm.matches ? state.wanted : state.wanted > state.power ? Math.min(1, state.power + dt * 2.2) : Math.max(0, state.power - dt * 2.4); state.snow = Math.max(0, state.snow - dt * 1.6); tube.uniforms.power.value = state.power; tube.uniforms.snow.value = calm.matches ? 0 : Math.min(1, state.snow); tube.uniforms.time.value = (ms / 1000) % 100; tube.uniforms.bar.value = near01(tube.uniforms.bar.value, state.bar ? 1 : 0, dt * 4); tube.uniforms.noise.value = near01(tube.uniforms.noise.value, state.noise ? 1 : 0, dt * 4);
     if (state.power > 0) picture.needsUpdate = true; strip.needsUpdate = true;
     if (ms - sampled > 90 && state.power > 0) { sampled = ms; small.drawImage(glass, 0, 0, 4, 3); const d = small.getImageData(0, 0, 4, 3).data; let r = 0, g = 0, b = 0; for (let i = 0; i < 48; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; } tint.setRGB(r / 3060, g / 3060, b / 3060, THREE.SRGBColorSpace); sum = Math.max(tint.r, tint.g, tint.b); if (sum > 0.001) tint.multiplyScalar(1 / sum); }
     shine.lerp(tint, Math.min(1, dt * 5)); glow.color.copy(shine); glow.intensity = near01(glow.intensity, state.power * (0.35 + Math.sqrt(sum) * (state.night ? 4.6 : 3)), dt * 5);
