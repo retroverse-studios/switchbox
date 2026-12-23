@@ -214,6 +214,6 @@ function open() {
   new ResizeObserver(() => { room.foot($('bar').offsetHeight); document.body.style.setProperty('--foot', $('bar').offsetHeight + 'px'); }).observe($('bar')); window.switchbox = { room, play, get lights() { return lights; }, state: () => ({ on, view: room.view, inserted: inserted?.id, held: held?.id, starting, trouble, loud, full, lights: lights?.state(), standard, powered, volume, shelf, sound: radio.loudness(), radio: radio.playing() }) };
 
   // ---- Come in
-  const want = location.hash.slice(1), [first, id] = want.split('/'); if (first === 'tv' && id && tv.CHANNELS.some((c) => c.look === id)) tv.setLook(id); mix(); turn(['radio', 'games'].includes(first) ? first : 'tv', false);
+  const want = location.hash.slice(1).replace('tv/moviecart', 'tv/fine-cells'), [first, id] = want.split('/'); if (first === 'tv' && id && tv.CHANNELS.some((c) => c.look === id)) tv.setLook(id); mix(); turn(['radio', 'games'].includes(first) ? first : 'tv', false);
   fetch('games.json').then((r) => r.json()).then((all) => { carts = all.map((c, at) => ({ ...c, at })); [BLANK, ...carts].forEach((c) => room.addCart(c)); list(); const sheet = new Image(); sheet.onload = () => room.dress(sheet); sheet.src = 'labels.jpg'; if (first === 'play' && carts.some((c) => c.id === id)) take(id); }).catch((e) => { console.warn(e); $('names').dataset.none = 'The shelf would not load.'; });
 }

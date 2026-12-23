@@ -85,3 +85,7 @@ The idea came up while working on [The All-Day Picture House](https://github.com
 ## 2026-12-23, the trailer
 
 Made with Trailerwright by recording the room. It shows songs only on the radio, because the hosts are not ready. The trailer is a link in the help panel, to the page of trailers on the 2600 site.
+
+## 2026-12-23, channel 8
+
+Channel 8 is now called Fine cells. The look is our own program, inspired by MovieCart, and none of MovieCart's code is in it, so Michael asked for a different name. The picture house's page now has the same channel numbers as the dial here.

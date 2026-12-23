@@ -3,12 +3,12 @@ import { SCREENS, SOUND_RATE, pairAt, whatsOn } from './reel.js';
 import { PALETTE } from './palette.js';
 import { follower } from './follow.js';
 export const HOUSE = 'https://picture-house.retroverse.studio';
-// The dial. The console was on 2 or 3; the others show the same film at the same moment, each on a different screen.
-export const CHANNELS = [{ n: 3, label: '2/3', name: 'Games' }, { n: 4, look: 'two-tone', name: 'Two-tone' }, { n: 5, look: 'blocks', name: 'Blocks' }, { n: 6, look: 'edges', name: 'Edges' }, { n: 7, look: 'colour-cells', name: 'Colour cells' }, { n: 8, look: 'moviecart', name: 'MovieCart' }, { n: 9, look: 'test-card', name: 'Test card' }, { n: 10, look: 'film', name: 'Original' }];
+// The dial. The picture house's page gives the same numbers (`channel` in its programme.json). The console was on 2 or 3; the others show the same film at the same moment, each on a different screen.
+export const CHANNELS = [{ n: 3, label: '2/3', name: 'Games' }, { n: 4, look: 'two-tone', name: 'Two-tone' }, { n: 5, look: 'blocks', name: 'Blocks' }, { n: 6, look: 'edges', name: 'Edges' }, { n: 7, look: 'colour-cells', name: 'Colour cells' }, { n: 8, look: 'fine-cells', name: 'Fine cells' }, { n: 9, look: 'test-card', name: 'Test card' }, { n: 10, look: 'film', name: 'Original' }];
 // The test card's picture is made by running its cartridge: see tools/testcard.mjs.
 const card = new Image(); card.src = 'testcard.png'; export const isCard = () => LOOK === 'test-card';
-// Channel 10 is the film itself, as ordinary video. Where the picture house has none, it shows the MovieCart screen
-const tape = follower(), filmed = (f) => LOOK === 'film' && !!f?.original, sharp = () => (LOOK === 'film' ? 'moviecart' : LOOK); let loudness = 0;
+// Channel 10 is the film itself, as ordinary video. Where the picture house has none, it shows Fine cells
+const tape = follower(), filmed = (f) => LOOK === 'film' && !!f?.original, sharp = () => (LOOK === 'film' ? 'fine-cells' : LOOK); let loudness = 0;
 const follow = () => { const o = on(); if (!o || !filmed(o.film)) { tape.stop(); return false; } return tape.keep(`${HOUSE}/originals/${o.film.id}.mp4?v=${version}`, (o.picture + (((now() % 86400000) / 1000) * house.rate) % 1) / house.rate, loudness); };
 export const original = (watching, loud) => { loudness = loud; if (watching) follow(); else tape.stop(); };
 let LOOK = 'two-tone'; export const setLook = (l) => { LOOK = l; }, look = () => LOOK, describe = (l) => (l === 'test-card') ? 'Colour bars, greys and a circle, for setting up your television. Drawn by an Atari 2600.' : l === 'film' ? 'The film itself, as it was made, at the same moment as the other channels.' : house?.screens?.find((x) => x.id === l)?.about ?? '';

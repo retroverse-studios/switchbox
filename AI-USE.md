@@ -28,7 +28,7 @@ The paintings on some of the cartridge labels are from the games' own boxes. Eac
 
 - [6502.ts](https://github.com/6502ts/6502.ts), the emulator in the console, by Christian Speckner and contributors.
 - [three.js](https://threejs.org/), which draws the room, by its authors.
-- [MovieCart](https://github.com/lodefmode/moviecart), by Lodef Mode, whose kind of picture channel 8 shows.
+- [MovieCart](https://github.com/lodefmode/moviecart), by Lodef Mode, which inspired Fine cells on channel 8. None of its code is used.
 - The films, which are by the people named in the TV guide.
 - The Atari 2600, and what its scene has worked out and shared about it.
 
