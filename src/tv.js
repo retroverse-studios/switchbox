@@ -1,20 +1,20 @@
 // Switchbox TV: the picture house's programme, by the picture house's own clock, painted on the glass.
-import { SCREENS, SOUND_RATE, pairAt, whatsOn } from './reel.js';
+import { SCREENS, SOUND_RATE, mixAt, seer, whatsOn } from './reel.js';
 import { PALETTE } from './palette.js';
 import { follower } from './follow.js';
 export const HOUSE = 'https://picture-house.retroverse.studio';
 // The dial. The picture house's page gives the same numbers (`channel` in its programme.json). The console was on 2 or 3; the others show the same film at the same moment, each on a different screen.
-export const CHANNELS = [{ n: 3, label: '2/3', name: 'Games' }, { n: 4, look: 'two-tone', name: 'Two-tone' }, { n: 5, look: 'blocks', name: 'Blocks' }, { n: 6, look: 'edges', name: 'Edges' }, { n: 7, look: 'colour-cells', name: 'Colour cells' }, { n: 8, look: 'fine-cells', name: 'Fine cells' }, { n: 9, look: 'test-card', name: 'Test card' }, { n: 10, look: 'film', name: 'Original' }];
+export const CHANNELS = [{ n: 3, label: '2/3', name: 'Games' }, { n: 4, look: 'two-tone', name: 'Two-tone' }, { n: 5, look: 'four-own', name: 'Four-tone' }, { n: 6, look: 'fine-cells', name: 'Fine cells' }, { n: 7, look: 'fine-four', name: 'Fine cells, four tones' }, { n: 8, look: 'test-card', name: 'Test card' }, { n: 9, look: 'film', name: 'Original' }];
 // The test card's picture is made by running its cartridge: see tools/testcard.mjs.
 const card = new Image(); card.src = 'testcard.png'; export const isCard = () => LOOK === 'test-card';
-// Channel 10 is the film itself, as ordinary video. Where the picture house has none, it shows Fine cells
-const tape = follower(), filmed = (f) => LOOK === 'film' && !!f?.original, sharp = () => (LOOK === 'film' ? 'fine-cells' : LOOK); let loudness = 0;
-// Fine cells was called MovieCart. A picture house that still has the old name gets asked for that
-const theirs = (l) => (l === 'fine-cells' && house?.screens?.length && !house.screens.some((x) => x.id === l) ? 'moviecart' : l);
+// The last channel is the film itself, as ordinary video. Where the picture house has none, it shows Fine cells
+const tape = follower(), filmed = (f) => LOOK === 'film' && !!f?.original, sharp = () => ours(LOOK === 'film' ? 'fine-cells' : LOOK); let loudness = 0;
+// A picture house that has not caught up yet: a four-tone channel shows the screen it grew from, and Fine cells goes by its old name, MovieCart
+const has = (l) => !house?.screens?.length || house.screens.some((x) => x.id === l), BEFORE = { 'four-own': 'two-tone', 'fine-four': 'fine-cells' }, ours = (l) => (has(l) ? l : BEFORE[l] ?? l), theirs = (l) => (l === 'fine-cells' && !has(l) ? 'moviecart' : l);
 const follow = () => { const o = on(); if (!o || !filmed(o.film)) { tape.stop(); return false; } return tape.keep(`${HOUSE}/originals/${o.film.id}.mp4?v=${version}`, (o.picture + (((now() % 86400000) / 1000) * house.rate) % 1) / house.rate, loudness); };
 export const original = (watching, loud) => { loudness = loud; if (watching) follow(); else tape.stop(); };
-let LOOK = 'two-tone'; export const setLook = (l) => { LOOK = l; }, look = () => LOOK, describe = (l) => (l === 'test-card') ? 'Colour bars, greys and a circle, for setting up your television. Drawn by an Atari 2600.' : l === 'film' ? 'The film itself, as it was made, at the same moment as the other channels.' : house?.screens?.find((x) => x.id === theirs(l))?.about ?? '';
-const CARD = 4, PART = 240, light = (v) => (v / 255) ** 2.2, mixed = [], seen = (pair) => (mixed[pair] ??= PALETTE[pair >> 7].map((v, c) => Math.round(255 * ((light(v) + light(PALETTE[pair & 127][c])) / 2) ** (1 / 2.2))));
+let LOOK = 'two-tone'; export const setLook = (l) => { LOOK = l; }, look = () => LOOK, describe = (l) => (l === 'test-card') ? 'Colour bars, greys and a circle, for setting up your television. Drawn by an Atari 2600.' : l === 'film' ? 'The film itself, as it was made, at the same moment as the other channels.' : house?.screens?.find((x) => x.id === theirs(ours(l)))?.about ?? '';
+const CARD = 4, PART = 240, seen = seer(PALETTE);
 let house = null, ahead = 0, playing = null, version = null, shown = '', image = null; const files = new Map(), film = document.createElement('canvas'), pen = film.getContext('2d'), waves = new Map();
 export const now = () => Date.now() + ahead;
 export async function tune() {
@@ -38,7 +38,7 @@ export function guide(many = 14) {
 export function paint(ctx, w, h) {
   if (isCard()) { if (!card.complete || !card.naturalWidth) return false; ctx.imageSmoothingEnabled = false; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, w, h); ctx.drawImage(card, 0, h * 0.045, w, h * 0.91); return true; }
   const o = on(), s = SCREENS[sharp()]; if (!o) return false; if (filmed(o.film)) { if (!follow()) return false; ctx.imageSmoothingEnabled = true; ctx.drawImage(tape.video, 0, 0, w, h); shown = ''; return true; } const data = reel(o.film, o.picture), soon = o.picture + 8 * house.rate; if (soon < o.film.pictures) reel(o.film, soon); else reel(o.next, 0);
-  const key = LOOK + o.film.id + ':' + o.picture; if (data && key !== shown) { shown = key; if (!image || film.width !== s.wide || film.height !== s.lines) { film.width = s.wide; film.height = s.lines; image = pen.createImageData(s.wide, s.lines); } for (let y = 0, i = 0; y < s.lines; y++) for (let x = 0; x < s.wide; x++, i += 4) { const c = seen(pairAt(s, data, (o.picture % PART) * s.size, x, y)); image.data[i] = c[0]; image.data[i + 1] = c[1]; image.data[i + 2] = c[2]; image.data[i + 3] = 255; } pen.putImageData(image, 0, 0); }
+  const key = LOOK + o.film.id + ':' + o.picture; if (data && key !== shown) { shown = key; if (!image || film.width !== s.wide || film.height !== s.lines) { film.width = s.wide; film.height = s.lines; image = pen.createImageData(s.wide, s.lines); } for (let y = 0, i = 0; y < s.lines; y++) for (let x = 0; x < s.wide; x++, i += 4) { const c = seen(mixAt(s, data, (o.picture % PART) * s.size, x, y)); image.data[i] = c[0]; image.data[i + 1] = c[1]; image.data[i + 2] = c[2]; image.data[i + 3] = 255; } pen.putImageData(image, 0, 0); }
   if (!shown) return false; ctx.imageSmoothingEnabled = false; ctx.drawImage(film, 0, 0, w, h); return true;
 }
 export function hush() { if (playing) { playing.node.stop(); playing = null; } }

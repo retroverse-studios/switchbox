@@ -103,3 +103,7 @@ Channel 8 is now called Fine cells. The look is our own program, inspired by Mov
 **The model's mistakes.** The code that keeps the ROMs had the same name as an older function, and the shelf stayed empty until a test showed it. In a browser that refuses to store anything, the page raised an error as well as its message.
 
 **Changed.** The Newspaper, Magazine and About buttons sat over the name of the shelf. Michael asked for them to go in the bar, under the volume. On a phone they stay at the top, where they cover nothing.
+
+**Asked.** After comparing the looks in Film to Atari, Michael chose the four he thinks best for the picture house, and wanted the same here: two that an ordinary cartridge can show, and two that need a MovieCart's kind of hardware. He also asked for a black and white picture.
+
+**Came back.** Channels 4 to 7 are Two-tone, Four-tone, Fine cells, and Fine cells with four tones. Blocks, Edges and Colour cells are gone, so the test card is now channel 8 and the original film channel 9. The Picture button has Black and white, for the films and the games, and the light the television throws into the room turns grey with it. If the picture house has not been updated yet, the four-tone channels show the plainer screen they grew from.
