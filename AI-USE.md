@@ -24,6 +24,10 @@ The paintings on some of the cartridge labels are from the games' own boxes. Eac
 - Tried it as it was made, and said what to change.
 - Decided that the radio, the television and the games stay projects of their own.
 
+## The song
+
+*One at a Time*, the song on this project's page, is one to listen to. Generative AI models wrote its words, from the project's README, and made its music and singing. Michael Borck picked it by ear from three takes. [How the song was made](https://third-voice.retroverse.studio/making-of.html) is told in the Third Voice project, which keeps our songs.
+
 ## What AI did not make
 
 - [6502.ts](https://github.com/6502ts/6502.ts), the emulator in the console, by Christian Speckner and contributors.

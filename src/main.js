@@ -19,7 +19,7 @@ function open() {
 
   // ---- Sound. A browser allows it only after a click or a key.
   function wake() { if (!audio) { audio = new AudioContext(); out = { tv: audio.createGain(), radio: audio.createGain() }; const soft = audio.createBiquadFilter(); soft.frequency.value = 5000; out.tv.connect(soft).connect(audio.destination); out.radio.connect(audio.destination); mix(); } audio.resume(); }
-  const level = () => (panel === 'trailer' ? 0 : volume);      // the room is quiet while its trailer plays
+  const level = () => (panel === 'trailer' || panel === 'tune' ? 0 : volume);      // the room is quiet while its trailer or its song plays
   function mix() { room.state.volume = volume; if (out) { out.tv.gain.value = loud ? level() * 0.6 : 0; out.radio.gain.value = level(); } play.volume(level() * 0.7); }
   // The test card's tone: a square wave at the pitch the console makes, 3579545 / 114 / 32
   let tone = null; function hum(want) { if (want && !tone) { wake(); const o = audio.createOscillator(), g = audio.createGain(); o.type = 'square'; o.frequency.value = 3579545 / 114 / 32; g.gain.value = 0.08; o.connect(g).connect(out.radio); o.start(); tone = o; } else if (!want && tone) { tone.stop(); tone = null; } }
@@ -195,7 +195,7 @@ function open() {
   pad.addEventListener('pointerdown', (e) => { e.preventDefault(); e.target.releasePointerCapture?.(e.pointerId); thumb(e, under(e)); }); pad.addEventListener('pointermove', (e) => { if (thumbs.has(e.pointerId)) { const k = under(e); if (k) thumb(e, k); } }); for (const t of ['pointerup', 'pointercancel']) addEventListener(t, (e) => thumbs.has(e.pointerId) && thumb(e, null)); pad.addEventListener('contextmenu', (e) => e.preventDefault());
 
   // ---- The panel: the guide, the station, and about
-  function shut() { if (!panel) return; if (paused) play.resume(); paused = false; if (panel === 'trailer') { $('panel-body').querySelector('video')?.pause(); $('panel-body').replaceChildren(); } panel = null; mix(); room.side(0); $('panel').className = ''; $('panel').hidden = true; draw(); }
+  function shut() { if (!panel) return; if (paused) play.resume(); paused = false; if (panel === 'trailer' || panel === 'tune') { $('panel-body').querySelector('video, audio')?.pause(); $('panel-body').replaceChildren(); } panel = null; mix(); room.side(0); $('panel').className = ''; $('panel').hidden = true; draw(); }
   const sheetRows = () => Math.ceil(games.length / 6); let papers = null, paused = false, shownInfo = ''; const reading = (n) => n === 'paper' || n === 'magazine', wide = (n) => reading(n) || n === 'trailer', words2 = new Map(), docked = (n) => innerWidth > 1000 && !wide(n), current = () => held ?? inserted;
   const subject = () => (on === 'radio' ? 'song:' + radio.news?.now?.title : tv.isCard() ? 'card' : 'film:' + tv.on()?.film.id);
   function toggle(name) { if (panel === name) return shut(); if (panel) shut(); if (name === 'info' && on === 'games') name = current()?.manual ? 'manual' : 'controls'; panel = name; if (name === 'tv' && !tv.on()) tune('tv').then(() => panel === 'tv' && fill()); $('panel').className = wide(name) ? 'read ' + name : name; room.side(docked(name) ? (name === 'manual' ? 560 : 430) : 0); if (!docked(name) && on === 'games' && inserted && powered) { paused = true; play.pause(); } $('panel').hidden = false; fill(); if (docked(name) && on === 'games' && inserted && !shelf && name === 'controls') stage.focus({ preventScroll: true }); else $('panel-name').focus({ preventScroll: true }); $('panel').scrollTop = 0; draw(); }
@@ -209,6 +209,7 @@ function open() {
     if (panel === 'controls') { const c = current(); title('Controls'); b.replaceChildren(...board(c)); }
     if (panel === 'tidy') { title('Tidy the shelves'); const f = document.activeElement?.dataset?.f; b.replaceChildren(...tidy()); if (f) [...b.querySelectorAll('[data-f]')].find((e) => e.dataset.f === f)?.focus({ preventScroll: true }); }
     if (panel === 'trailer') { title('The trailer'); watch(b); mix(); }
+    if (panel === 'tune') { title('One at a Time'); sing(b); mix(); }
     if (panel === 'help') { title('About Switchbox'); b.replaceChildren($('help-text').content.cloneNode(true)); }
     if (panel === 'tv') { title('TV guide'); let show = ''; const chans = make('ul', '', { className: 'chans' }, ...tv.CHANNELS.map((c) => { const b = button('', () => channel(c.n)); b.append(make('b', c.label ?? String(c.n)), make('span', c.name)); b.setAttribute('aria-pressed', c.n === room.state.channel && on !== 'radio'); return make('li', '', {}, b, make('p', c.look ? tv.describe(c.look) : 'The console. Put a cartridge in and play.')); })); const rows = tv.guide().flatMap((x, i) => { const head = x.show !== show ? [make('li', x.show, { className: 'show' })] : []; show = x.show; return [...head, row(i ? clock(x.starts) : 'Now', tv.full(x.film), x.film.by ?? '', safe(x.film.page) ? [link('Watch the original', x.film.page)] : [], i ? '' : 'live')]; }); const none = !rows.length && [make('p', trouble || 'Fetching the programme…')]; const channels = [make('h3', 'Channels'), make('p', 'Channels 4 to 7 show the same film at the same moment, on four different screens. An ordinary cartridge can show the first two, and the others need special hardware. Channel 8 is a test card. Channel 9 is the original film, at that same moment.'), chans]; b.replaceChildren(make('h3', 'What’s on'), make('p', 'Switchbox TV, showing The All-Day Picture House. Times are yours.'), ...(none || [make('ol', '', { className: 'list' }, ...rows)]), ...channels, make('p', '', {}, link('The whole programme, and four ways to see it', tv.HOUSE))); }
     if (panel === 'radio') {
@@ -255,7 +256,12 @@ function open() {
     const v = make('video', '', { controls: true, playsInline: true, poster: 'trailer/switchbox.jpg', src: 'trailer/switchbox.mp4', volume, onended: shut }); v.append(make('track', '', { kind: 'captions', src: 'trailer/switchbox.vtt', srclang: 'en', label: 'English' }));
     const all = make('a', 'All the trailers', { href: 'https://2600.retroverse.studio/trailers.html', target: '_blank', rel: 'noopener' }); b.replaceChildren(v, make('p', 'The room was recorded in this page. The song is Pole Ten, by Third Voice. The song, the music and the voice were made with generative AI models. ', { className: 'small' }, all)); v.play().catch(() => {});
   }
-  for (const k of ['paper', 'magazine', 'trailer']) $(k).onclick = () => toggle(k); $('help').onclick = () => toggle('help'); $('panel').querySelector('.shut').onclick = shut;
+  // The room's own song, by Third Voice
+  function sing(b) {
+    const a = make('audio', '', { controls: true, src: 'song/one-at-a-time.mp3', volume, onended: shut }), out2 = (text, href) => make('a', text, { href, target: '_blank', rel: 'noopener' });
+    b.replaceChildren(make('p', 'The room’s own song: the radio, the television and the console, one at a time.'), a, make('p', '', { className: 'links' }, make('a', 'Download the MP3', { href: 'song/one-at-a-time.mp3', download: '' }), out2('The words', 'https://third-voice.retroverse.studio/lyrics-switchbox.html'), out2('More songs', 'https://third-voice.retroverse.studio/workshop.html')), make('p', 'The words, the music and the singing were made with generative AI models. It is free to share, under CC BY-NC-SA 4.0.', { className: 'note' })); a.play().catch(() => {});
+  }
+  for (const k of ['paper', 'magazine', 'trailer', 'tune']) $(k).onclick = () => toggle(k); $('help').onclick = () => toggle('help'); $('panel').querySelector('.shut').onclick = shut;
 
   // ---- Clicks in the room
   room.act((act, down) => {
