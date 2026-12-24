@@ -115,3 +115,7 @@ Channel 8 is now called Fine cells. The look is our own program, inspired by Mov
 **The model's mistake.** Michael saw Lullabies, Bush Songs and Classics with no picture on their labels. All the pictures are in one sheet, and his browser had kept the old one, which was a row shorter. The address of the sheet now changes with the list of cartridges.
 
 **Pick & Mix** is on the shelf: an early build, with five of its games. The second player's button is B here. The test cartridges of Twenty-Seven Fields and Mind the Walls are there too, as Michael said they are in a good enough state.
+
+**Asked.** The trailer could only be reached from a link in About. Michael asked for a button for it in the bar, under About, with the link kept.
+
+**Came back.** **Watch trailer** plays it over the room. The radio, the television or the game goes quiet while it plays, and comes back when it ends or is closed.

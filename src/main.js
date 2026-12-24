@@ -19,10 +19,11 @@ function open() {
 
   // ---- Sound. A browser allows it only after a click or a key.
   function wake() { if (!audio) { audio = new AudioContext(); out = { tv: audio.createGain(), radio: audio.createGain() }; const soft = audio.createBiquadFilter(); soft.frequency.value = 5000; out.tv.connect(soft).connect(audio.destination); out.radio.connect(audio.destination); mix(); } audio.resume(); }
-  function mix() { room.state.volume = volume; if (out) { out.tv.gain.value = loud ? volume * 0.6 : 0; out.radio.gain.value = volume; } play.volume(volume * 0.7); }
+  const level = () => (panel === 'trailer' ? 0 : volume);      // the room is quiet while its trailer plays
+  function mix() { room.state.volume = volume; if (out) { out.tv.gain.value = loud ? level() * 0.6 : 0; out.radio.gain.value = level(); } play.volume(level() * 0.7); }
   // The test card's tone: a square wave at the pitch the console makes, 3579545 / 114 / 32
   let tone = null; function hum(want) { if (want && !tone) { wake(); const o = audio.createOscillator(), g = audio.createGain(); o.type = 'square'; o.frequency.value = 3579545 / 114 / 32; g.gain.value = 0.08; o.connect(g).connect(out.radio); o.start(); tone = o; } else if (!want && tone) { tone.stop(); tone = null; } }
-  setInterval(() => { if (tone && !(on === 'tv' && tv.isCard() && powered)) { hum(false); draw(); } if (on === 'tv' && loud && powered && !tv.isCard()) tv.listen(audio, out?.tv); else tv.hush(); tv.original(on === 'tv' && powered, loud ? volume * 0.6 : 0); }, 200);
+  setInterval(() => { if (tone && !(on === 'tv' && tv.isCard() && powered)) { hum(false); draw(); } if (on === 'tv' && loud && powered && !tv.isCard()) tv.listen(audio, out?.tv); else tv.hush(); tv.original(on === 'tv' && powered, loud ? level() * 0.6 : 0); }, 200);
 
   // ---- The bar: what is on, and what you can do about it
   function say(title, about, things) {
@@ -194,10 +195,10 @@ function open() {
   pad.addEventListener('pointerdown', (e) => { e.preventDefault(); e.target.releasePointerCapture?.(e.pointerId); thumb(e, under(e)); }); pad.addEventListener('pointermove', (e) => { if (thumbs.has(e.pointerId)) { const k = under(e); if (k) thumb(e, k); } }); for (const t of ['pointerup', 'pointercancel']) addEventListener(t, (e) => thumbs.has(e.pointerId) && thumb(e, null)); pad.addEventListener('contextmenu', (e) => e.preventDefault());
 
   // ---- The panel: the guide, the station, and about
-  function shut() { if (!panel) return; if (paused) play.resume(); paused = false; panel = null; room.side(0); $('panel').className = ''; $('panel').hidden = true; draw(); }
-  const sheetRows = () => Math.ceil(games.length / 6); let papers = null, paused = false, shownInfo = ''; const reading = (n) => n === 'paper' || n === 'magazine', words2 = new Map(), docked = (n) => innerWidth > 1000 && !reading(n), current = () => held ?? inserted;
+  function shut() { if (!panel) return; if (paused) play.resume(); paused = false; if (panel === 'trailer') { $('panel-body').querySelector('video')?.pause(); $('panel-body').replaceChildren(); } panel = null; mix(); room.side(0); $('panel').className = ''; $('panel').hidden = true; draw(); }
+  const sheetRows = () => Math.ceil(games.length / 6); let papers = null, paused = false, shownInfo = ''; const reading = (n) => n === 'paper' || n === 'magazine', wide = (n) => reading(n) || n === 'trailer', words2 = new Map(), docked = (n) => innerWidth > 1000 && !wide(n), current = () => held ?? inserted;
   const subject = () => (on === 'radio' ? 'song:' + radio.news?.now?.title : tv.isCard() ? 'card' : 'film:' + tv.on()?.film.id);
-  function toggle(name) { if (panel === name) return shut(); if (panel) shut(); if (name === 'info' && on === 'games') name = current()?.manual ? 'manual' : 'controls'; panel = name; if (name === 'tv' && !tv.on()) tune('tv').then(() => panel === 'tv' && fill()); $('panel').className = reading(name) ? 'read ' + name : name; room.side(docked(name) ? (name === 'manual' ? 560 : 430) : 0); if (!docked(name) && on === 'games' && inserted && powered) { paused = true; play.pause(); } $('panel').hidden = false; fill(); if (docked(name) && on === 'games' && inserted && !shelf && name === 'controls') stage.focus({ preventScroll: true }); else $('panel-name').focus({ preventScroll: true }); $('panel').scrollTop = 0; draw(); }
+  function toggle(name) { if (panel === name) return shut(); if (panel) shut(); if (name === 'info' && on === 'games') name = current()?.manual ? 'manual' : 'controls'; panel = name; if (name === 'tv' && !tv.on()) tune('tv').then(() => panel === 'tv' && fill()); $('panel').className = wide(name) ? 'read ' + name : name; room.side(docked(name) ? (name === 'manual' ? 560 : 430) : 0); if (!docked(name) && on === 'games' && inserted && powered) { paused = true; play.pause(); } $('panel').hidden = false; fill(); if (docked(name) && on === 'games' && inserted && !shelf && name === 'controls') stage.focus({ preventScroll: true }); else $('panel-name').focus({ preventScroll: true }); $('panel').scrollTop = 0; draw(); }
   const row = (time, title, about, links = [], cls = '') => make('li', '', { className: cls }, make('time', time), make('div', '', {}, make('b', title), ...(about ? [make('p', about)] : []), ...(links.length ? [make('p', '', { className: 'links' }, ...links)] : [])));
   function fill() {
     const b = $('panel-body'), title = (t) => ($('panel-name').textContent = t);
@@ -207,6 +208,7 @@ function open() {
     if (panel === 'manual') { const c = current(); if (!c?.manual) return shut(); title(c.name); const f = make('iframe', '', { src: c.manual, title: `${c.name}: the manual`, sandbox: 'allow-popups' + (c.manual.startsWith('https:') ? ' allow-scripts allow-same-origin' : '') }); b.replaceChildren(f); }
     if (panel === 'controls') { const c = current(); title('Controls'); b.replaceChildren(...board(c)); }
     if (panel === 'tidy') { title('Tidy the shelves'); const f = document.activeElement?.dataset?.f; b.replaceChildren(...tidy()); if (f) [...b.querySelectorAll('[data-f]')].find((e) => e.dataset.f === f)?.focus({ preventScroll: true }); }
+    if (panel === 'trailer') { title('The trailer'); watch(b); mix(); }
     if (panel === 'help') { title('About Switchbox'); b.replaceChildren($('help-text').content.cloneNode(true)); }
     if (panel === 'tv') { title('TV guide'); let show = ''; const chans = make('ul', '', { className: 'chans' }, ...tv.CHANNELS.map((c) => { const b = button('', () => channel(c.n)); b.append(make('b', c.label ?? String(c.n)), make('span', c.name)); b.setAttribute('aria-pressed', c.n === room.state.channel && on !== 'radio'); return make('li', '', {}, b, make('p', c.look ? tv.describe(c.look) : 'The console. Put a cartridge in and play.')); })); const rows = tv.guide().flatMap((x, i) => { const head = x.show !== show ? [make('li', x.show, { className: 'show' })] : []; show = x.show; return [...head, row(i ? clock(x.starts) : 'Now', tv.full(x.film), x.film.by ?? '', safe(x.film.page) ? [link('Watch the original', x.film.page)] : [], i ? '' : 'live')]; }); const none = !rows.length && [make('p', trouble || 'Fetching the programme…')]; const channels = [make('h3', 'Channels'), make('p', 'Channels 4 to 7 show the same film at the same moment, on four different screens. An ordinary cartridge can show the first two, and the others need special hardware. Channel 8 is a test card. Channel 9 is the original film, at that same moment.'), chans]; b.replaceChildren(make('h3', 'What’s on'), make('p', 'Switchbox TV, showing The All-Day Picture House. Times are yours.'), ...(none || [make('ol', '', { className: 'list' }, ...rows)]), ...channels, make('p', '', {}, link('The whole programme, and four ways to see it', tv.HOUSE))); }
     if (panel === 'radio') {
@@ -249,7 +251,11 @@ function open() {
     const ad = (s) => make('aside', '', { className: 'ad' }, make('h3', s.title), make('p', s.text), foot(s)); const items = p.stories.map(story); (p.ads ?? []).forEach((s, i) => items.splice(2 + i * 2 + i, 0, ad(s)));
     b.replaceChildren(make('p', [p.line, p.issue, p.price].filter(Boolean).join('  ·  '), { className: 'mast' }), make('div', '', { className: 'pages' }, ...items), make('p', p.small, { className: 'small' }));
   }
-  for (const k of ['paper', 'magazine']) $(k).onclick = () => toggle(k); $('help').onclick = () => toggle('help'); $('panel').querySelector('.shut').onclick = shut;
+  function watch(b) {
+    const v = make('video', '', { controls: true, playsInline: true, poster: 'trailer/switchbox.jpg', src: 'trailer/switchbox.mp4', volume, onended: shut }); v.append(make('track', '', { kind: 'captions', src: 'trailer/switchbox.vtt', srclang: 'en', label: 'English' }));
+    const all = make('a', 'All the trailers', { href: 'https://2600.retroverse.studio/trailers.html', target: '_blank', rel: 'noopener' }); b.replaceChildren(v, make('p', 'The room was recorded in this page. The song is Pole Ten, by Third Voice. The song, the music and the voice were made with generative AI models. ', { className: 'small' }, all)); v.play().catch(() => {});
+  }
+  for (const k of ['paper', 'magazine', 'trailer']) $(k).onclick = () => toggle(k); $('help').onclick = () => toggle('help'); $('panel').querySelector('.shut').onclick = shut;
 
   // ---- Clicks in the room
   room.act((act, down) => {
