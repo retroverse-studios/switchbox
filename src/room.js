@@ -4,7 +4,7 @@ import { booklet, canvas, cover, drawerFront, label, plaque, listings, ring, rug
 const calm = matchMedia('(prefers-reduced-motion: reduce)'), V = (x, y, z) => new THREE.Vector3(x, y, z), ease = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
 // Where you can look from. at: the middle of what you see. wide, high: what must fit in the window. from: which way you stand.
 export const VIEWS = {
-  couch: { at: V(0.26, 0.93, 0), wide: 3.6, high: 2.12, from: V(0, 0.2, 1), tall: { at: V(0, 0.95, 0), wide: 1.5, high: 1.9 } },
+  couch: { at: V(0.26, 0.93, 0), wide: 4.3, high: 2.12, from: V(0, 0.2, 1), tall: { at: V(0, 0.95, 0), wide: 1.5, high: 1.9 } },
   tv: { at: V(-0.07, 0.905, 0.1), wide: 1.0, high: 0.8, from: V(0, 0, 1), still: true, tall: { at: V(-0.09, 0.905, 0.1), wide: 0.86, high: 0.7 } },
   full: { at: V(-0.1, 0.905, 0.06), wide: 0.75, high: 0.59, from: V(0, 0, 1), still: true },
   radio: { at: V(-0.04, 1.44, 0.05), wide: 0.95, high: 0.52, from: V(0, 0.05, 1) },

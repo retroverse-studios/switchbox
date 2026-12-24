@@ -121,3 +121,7 @@ Channel 8 is now called Fine cells. The look is our own program, inspired by Mov
 **Came back.** **Watch trailer** plays it over the room. The radio, the television or the game goes quiet while it plays, and comes back when it ends or is closed.
 
 **The room's own song.** *One at a Time* is seventies soft rock about a room where the radio, the television and the console take turns. Michael picked it from three takes. **Hear the song**, beside **Watch trailer**, plays it over the room, which goes quiet until it ends or is closed. The words, music and singing were made with generative AI models, for [Third Voice](https://third-voice.retroverse.studio/).
+
+**Asked.** Michael wanted a way to hide the part below the room, so that the room is all there is.
+
+**Came back.** **Hide the bar**, a tab on the bar's top edge, or the H key. The room fills the window, and everything in it still works. The tab fades when the mouse is still and comes back when it moves. Each visit starts with the bar showing.

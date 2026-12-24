@@ -10,7 +10,7 @@ A living room from about 1977, in the browser. The radio, the television and the
 - **The picture:** full screen, black and white, a rolling bar, a noisy signal, and NTSC, PAL or SECAM for the games.
 - **Something to read:** *The Daily Switch*, a newspaper of made-up news, weather, sport and ads from the towns in the games, and *Fire Button*, a magazine about the tools for making your own Atari 2600 things. The words of both are in `site/papers.json`.
 
-Everything in the room can also be used from the buttons below it, with a mouse, a keyboard or a finger.
+Everything in the room can also be used from the buttons below it, with a mouse, a keyboard or a finger. **Hide the bar**, or the H key, folds those buttons away and leaves only the room.
 
 ## Run it
 
