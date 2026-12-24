@@ -16,5 +16,5 @@ Asked for by Michael on 2026-12-23.
 
 ## The shelves
 
-- [ ] Pick & Mix, when its site has a ROM. Cut & Fill and Long Haul, when they leave "On the way" on RetroVerse 2600's page. Each needs a line in `tools/games.mjs`.
-- [ ] Perhaps: drawers for the Deep Six and Keepers too, when the first shelf gets crowded. It holds 48.
+- [ ] Pick & Mix, when its site has a ROM. It needs a line in `tools/games.mjs`.
+- [x] Drawers for the Deep Six, the Hands-on Labs and Keepers.

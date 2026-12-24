@@ -6,9 +6,10 @@ import os from 'node:os';
 import { execFileSync } from 'node:child_process';
 const at = (p) => new URL('../../' + p, import.meta.url), page = fs.readFileSync(at('2600/index.html'), 'utf8');
 const text = (s) => (s ?? '').replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/&rsquo;|&#39;/g, "'").replace(/\s+/g, ' ').trim();
-const D = 'https://deep-six.retroverse.studio/', K = 'https://keepers.retroverse.studio/', S = 'https://stellasevolution.retroverse.studio/downloads/', dive = (id, n, name, line) => ({ id, name, line, rom: `${D}${id}/${id}.bin`, page: `${D}${id}/`, art: `deep-six/games/${n}-${id}/art/box-front.png` });
-const keep = (id, bin) => ({ id: 'keepers-' + id, rom: `${K}${id}/${bin}.bin` });
-// One entry for each game on the page: its cartridges. `art` is a picture in the game's own project; without it, the page's screenshot is used.
+const D = 'https://deep-six.retroverse.studio/', K = 'https://keepers.retroverse.studio/', S = 'https://stellasevolution.retroverse.studio/downloads/', dive = (id, n, name, line) => ({ id, name, line, set: 'deep-six', rom: `${D}${id}/${id}.bin`, page: `${D}${id}/`, art: `deep-six/games/${n}-${id}/art/box-front.png` });
+const keep = (id, bin) => ({ id: 'keepers-' + id, set: 'keepers', rom: `${K}${id}/${bin}.bin` });
+// One entry for each game on the page: its cartridges. `set` puts a cartridge in a drawer with the others of its set; the drawers' names are in src/shelves.js.
+// A game that is still "on the way" is left out unless it has an entry here. `art` is a picture in the game's own project; without it, the page's screenshot is used.
 const CARTS = {
   'Last Spur': [{ id: 'last-spur', rom: 'last-spur.bin' }],
   'Dot & Dash: The Open World': [{ id: 'dot-and-dash-open-world', rom: 'open-world.bin', page: 'https://dot-and-dash.retroverse.studio/' }],
@@ -22,18 +23,23 @@ const CARTS = {
   'Still Life': [{ id: 'still-life', rom: 'downloads/still-life-v1.1-rc1.bin' }],
   'B3/S23': [{ id: 'b3s23', rom: 'downloads/b3s23-v1.1-rc6.bin', art: 'b3s23/docs/img/box-front.jpg' }],
   Agar: [{ id: 'agar', rom: 'downloads/agar-v0.5.bin' }],
-  'Hands-on AI Lab': [{ id: 'hands-on-ai-lab', rom: 'downloads/hands-on-ai-lab.bin' }],
-  'Hands-on Security Lab': [{ id: 'hands-on-security-lab', rom: 'downloads/hands-on-security-lab.bin' }],
-  'Hands-on Algorithms Lab': [{ id: 'hands-on-algorithms-lab', rom: 'downloads/hands-on-algorithms-lab.bin' }],
-  'Hands-on CA Lab': [{ id: 'hands-on-ca-lab', rom: 'downloads/hands-on-ca-lab.bin', art: 'hands-on-ca-lab/print/hands-on-ca-lab-label.png' }],
+  'Hands-on AI Lab': [{ id: 'hands-on-ai-lab', set: 'labs', rom: 'downloads/hands-on-ai-lab.bin' }],
+  'Hands-on Security Lab': [{ id: 'hands-on-security-lab', set: 'labs', rom: 'downloads/hands-on-security-lab.bin' }],
+  'Hands-on Algorithms Lab': [{ id: 'hands-on-algorithms-lab', set: 'labs', rom: 'downloads/hands-on-algorithms-lab.bin' }],
+  'Hands-on CA Lab': [{ id: 'hands-on-ca-lab', set: 'labs', rom: 'downloads/hands-on-ca-lab.bin', art: 'hands-on-ca-lab/print/hands-on-ca-lab-label.png' }],
   'Spell Caster': [{ id: 'spell-caster', rom: 'spell-caster.bin' }],
   NUMERON: [{ id: 'numeron', rom: 'numeron.bin', art: 'numeron-2600/site/print/label-front-small.jpg' }],
   ASTRON: [{ id: 'astron', rom: 'astron.bin', art: 'astron-2600/site/print/label-front-small.jpg' }],
   Arcade: [keep('arcade', 'arcade')], Junction: [keep('junction', 'line')], Paddock: [keep('paddock', 'park')], Roadside: [keep('roadside', 'road')], Island: [keep('island', 'island')], Airfield: [keep('airfield', 'field')],
   'Lot & Block': [{ id: 'lot-and-block', rom: 'lot-and-block.bin', art: 'lot-and-block/site/print/label-front-small.jpg' }],
   'Stake & Claim': [{ id: 'stake-and-claim', rom: 'stake-and-claim.bin', art: 'stake-and-claim/art/hero-7.png' }],
+  Mawkin: [{ id: 'mawkin', rom: 'mawkin.bin', art: 'mawkin/site/print/label-front-small.jpg' }],
+  'Long Haul': [{ id: 'long-haul', rom: 'long-haul.bin', line: 'Cross a large universe at the speed of ships: plot a course, trade, and watch the news age as it travels. Unfinished, with no story yet.' }],
+  'Cut & Fill': [{ id: 'cut-and-fill', rom: 'tide-test.bin', line: 'Goats, cubes and a rising sea. Dig at low tide, hold at high tide, and keep the water off the grass. Unfinished: this is the tide test.' }],
   'County Seat': [{ id: 'county-seat', rom: 'county-seat.bin', art: 'county-seat/site/print/label-front-small.jpg' }],
 };
+// Games with a cartridge of their own that are not on RetroVerse 2600's page yet. `shot` is a screenshot in the game's project.
+const EXTRA = [{ id: 'collateral', name: 'Collateral', line: 'You owe the bank for the ship. Trade between the ports, and pay off the loan. Unfinished, with no story yet.', page: 'https://collateral.retroverse.studio/', rom: 'https://collateral.retroverse.studio/downloads/collateral.bin', shot: 'collateral/assets/title.png', genre: ['strategy'], players: '1', tags: 'space ship trader trading bank loan turn-based captain ports cargo 128K 3E one player 1 player single player solo unfinished' }];
 // Two Voices is a set of cartridges with one page, not a game on RetroVerse 2600's page. `set` puts them in one drawer. The songs come from the project's README, so that a search finds them.
 const T = 'https://two-voices.retroverse.studio/', VOLUMES = [['christmas', 'Christmas'], ['sea-shanties', 'Sea Shanties'], ['birthday-party', 'Party Songs', 'party-songs'], ['nursery-rhymes', 'Nursery Rhymes', 'nursery'], ['marching', 'Marching'], ['music-hall', 'Music Hall'], ['around-the-world', 'Around the World'], ['campfire', 'Campfire'], ['hymns', 'Hymns'], ['originals', 'Originals'], ['lullabies', 'Lullabies'], ['bush-songs', 'Bush Songs'], ['classics', 'Classics']];
 const SONGS = [...fs.readFileSync(at('two-voices/README.md'), 'utf8').matchAll(/^\| \*\*(.+?)\*\*(?: \((.+?)\))? \| (.+?) \| 32K \|$/gm)].map((m) => ({ names: [m[1], m[2]], songs: m[3] }));
@@ -41,7 +47,7 @@ const SONGS = [...fs.readFileSync(at('two-voices/README.md'), 'utf8').matchAll(/
 const cut = (wide, down) => (w) => [`-crop`, `${Math.round(w * wide)}x${Math.round(w * wide * 0.75)}+${Math.round((w * (1 - wide)) / 2)}+${Math.round(w * down)}`, '+repage'], width = (f) => +execFileSync('magick', ['identify', '-format', '%w', f]);
 const crop = (p) => (/^two-voices/.test(p) ? cut(1, 0.2) : /box-front/.test(p) ? cut(0.76, 0.52) : /label-front|many-worlds/.test(p) ? cut(0.76, 0.42) : cut(0.74, 0.25))(width(decodeURI(at(p).pathname)));
 // Manuals: an address on the web, or a file in the game's project that becomes a page in site/manuals. A game with neither has its controls only.
-const WEB = { 'dot-and-dash-open-world': 'handbook-2.html', 'stake-and-claim': 'how-to-play.html', 'stella-was-alone': 'https://stellasevolution.retroverse.studio/games/01-stella-was-alone/manual/manual.html', 'stella-was-together': 'https://stellasevolution.retroverse.studio/games/02-stella-was-together/manual/manual.html' }, NONE = new Set(['rail-ghost', 'cloudbase', 'agar']);
+const WEB = { 'dot-and-dash-open-world': 'handbook-2.html', 'stake-and-claim': 'how-to-play.html', 'stella-was-alone': 'https://stellasevolution.retroverse.studio/games/01-stella-was-alone/manual/manual.html', 'stella-was-together': 'https://stellasevolution.retroverse.studio/games/02-stella-was-together/manual/manual.html' }, NONE = new Set(['rail-ghost', 'cloudbase', 'agar', 'long-haul', 'cut-and-fill', 'collateral']);
 const FILES = { 'phosphor-deep': 'phosphor-deep/MANUAL.md', 'still-life': 'still-life/MANUAL.md', b3s23: 'b3s23/games/04-b3s23-hires/MANUAL.md', 'hands-on-ai-lab': 'hands-on-ai-lab/MANUAL.md', 'hands-on-security-lab': 'hands-on-security-lab/MANUAL.md', 'hands-on-algorithms-lab': 'hands-on-algorithms-lab/MANUAL.md', 'hands-on-ca-lab': 'hands-on-ca-lab/MANUAL.md', 'please-go-on': 'please-go-on/docs/manual.md', 'spell-caster': 'hey-stella/rom/spell-caster/README.md' };
 function manual(c, page) {
   if (NONE.has(c.id)) return undefined; if (!FILES[c.id]) return new URL(WEB[c.id] ?? 'manual.html', page.replace(/[?#].*$/, '')).href;
@@ -51,11 +57,13 @@ function manual(c, page) {
 }
 // Controls: the table on the game's own page, or these, from its manual.
 const LAB = [['↑ ↓', 'Choose a room'], ['Space', 'Go in, and start it. The bottom line says what else it does'], ['← → ↑ ↓', 'Move, or turn the room\'s knobs'], ['SELECT', 'Back to the menu'], ['RESET', 'The room from the start']];
-const STICK = (t) => t.map(([k, v]) => [{ 'Up, down': '↑ ↓', 'Left, right': '← →', Fire: 'Space', 'Hold fire': 'Hold Space' }[k] ?? k, v]);
+const STICK = (t) => t.map(([k, v]) => [{ 'Up, down': '↑ ↓', 'Left, right': '← →', Up: '↑', Down: '↓', Fire: 'Space', 'Hold fire': 'Hold Space' }[k] ?? k, v]);
 const KEYS = {
   'last-spur': (t) => t.map(([k, v]) => (/^RESET/.test(k) ? ['RESET', 'Return to the title'] : [k, v])),
   'wake-diver': (t) => t.filter(([k]) => k !== 'M').map(([k, v]) => [{ L: 'Colour switch', C: 'Left switch', P: 'Right switch' }[k] ?? k, v.replace(/: the (Colour\/B&W|left difficulty|right difficulty) switch/, '')]),
   'two-voices': [['← →', 'Choose SING, PLAY or LISTEN. On a start screen, change the line'], ['↑ ↓', 'Choose a line'], ['Space', 'Go on, or start the song. In PLAY, catch the note'], ['Hold Space', 'Two seconds: go back'], ['SELECT', 'The next song'], ['RESET', 'Back to the title']],
+  'long-haul': (t) => t.filter(([k]) => k !== 'M'), collateral: (t) => t.filter(([k]) => k !== 'P').map(([k, v]) => [k, v.replace(/^SELECT, on/, 'On').replace(/^RESET: back/, 'Back')]), mawkin: STICK,
+  'cut-and-fill': [['← → ↑ ↓', 'Move the cursor'], ['Space', 'Dig, or put a cube down'], ['Space with ← →', 'Choose: PICK, EARTH, STONE, or LET SEA IN'], ['Space with ↑ ↓', 'Turn the view a quarter'], ['SELECT', 'Turn the view too'], ['On LET SEA IN', 'Press Space when you are ready. There is no clock']],
   numeron: STICK, astron: STICK,
   'phosphor-deep': [['← → ↑ ↓', 'Walk, or choose a line'], ['Space', 'Act: go in, take, or choose'], ['SELECT', 'Back to the title. The adventure is lost'], ['RESET', 'A new adventure. Everything not saved in a password is lost'], ['Left switch', 'A: monsters hit harder'], ['Right switch', 'A: you heal half as fast']],
   'many-worlds': [['← →', 'Turn through the worlds, or pick an answer'], ['Space', 'Play this world, or commit this answer'], ['SELECT', 'Leave a run']],
@@ -67,25 +75,26 @@ const KEYS = {
   'spell-caster': [['Hold Space', 'On the title, start a duel with the joystick'], ['← →', 'Choose a spell. The rune beside your wizard shows it'], ['Space', 'Cast it'], ['RESET', 'Back to the title']],
 };
 async function controls(c, page) {
-  const own = KEYS[c.set ?? c.id]; if (Array.isArray(own)) return own.map(([k, v]) => [name(k), v]);
+  const own = KEYS[c.id] ?? KEYS[c.set]; if (Array.isArray(own)) return own.map(([k, v]) => [name(k), v]);
   const b = await (await fetch(page.replace(/[?#].*$/, ''))).text(), tables = [...b.matchAll(/<table class="controls[^>]*>([\s\S]*?)<\/table>/g)].map((m) => [...m[1].matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].map((r) => [...r[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((d) => plain(d[1]))).filter((r) => r.length === 2));
   let t = c.id === 'dot-and-dash-open-world' ? tables[1] : c.id === 'agar' ? tables.slice(0, 2).flat() : tables[0]; if (!t) { missing.push(c.id + ': controls'); return []; } if (own) t = own(t); return t.filter(([, v]) => v !== 'Full screen').map(([k, v]) => [name(k), v]);
 }
 const plain = (s) => text(s.replace(/&larr;/g, '←').replace(/&rarr;/g, '→').replace(/&uarr;/g, '↑').replace(/&darr;/g, '↓').replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&deg;/g, '°').replace(/&nbsp;/g, ' ')), name = (k) => k.replace(/^(SELECT|Shift\+Space)$/, 'F1, Select').replace(/^(RESET|Shift\+Enter)$/, 'F2, Reset').replace(/^Arrows$/, '← → ↑ ↓');
 // These are type 3E, as their own pages say. The emulator works out the others for itself.
-const BIG = new Set(['last-spur', 'wake-diver', 'phosphor-deep', 'please-go-on', 'many-worlds', 'still-life', 'agar', 'hands-on-ai-lab', 'hands-on-security-lab', 'hands-on-algorithms-lab', 'hands-on-ca-lab', 'numeron', 'astron', 'lot-and-block', 'stake-and-claim', 'county-seat']), carts = [], missing = [], art = fs.mkdtempSync(os.tmpdir() + '/labels-') + '/';
+const BIG = new Set(['last-spur', 'wake-diver', 'phosphor-deep', 'please-go-on', 'many-worlds', 'still-life', 'agar', 'hands-on-ai-lab', 'hands-on-security-lab', 'hands-on-algorithms-lab', 'hands-on-ca-lab', 'numeron', 'astron', 'lot-and-block', 'stake-and-claim', 'county-seat', 'mawkin', 'long-haul', 'cut-and-fill', 'collateral']), carts = [], missing = [], art = fs.mkdtempSync(os.tmpdir() + '/labels-') + '/';
 const picture = (c, from) => execFileSync('magick', [decodeURI(from.pathname), ...(/hero/.test(c.art) ? [] : c.art ? crop(c.art) : ['-filter', 'point']), '-resize', c.art ? '360x270^' : '360x270!', '-gravity', 'center', '-extent', '360x270', '-strip', art + c.id + '.png']);
-for (const [, head, body] of page.matchAll(/<a class="game"([^>]*)>([\s\S]*?)<\/a>/g)) {
+for (const [, head, body] of page.matchAll(/<a class="game(?: soon)?"([^>]*)>([\s\S]*?)<\/a>/g)) {
   const a = (n) => text(head.match(new RegExp(`\\b${n}="([^"]*)"`))?.[1]), pic = body.match(/<img[^>]*src="([^"]+)"/)?.[1], name = text(body.match(/class="game-name">([\s\S]*?)<\/span>/)?.[1]), url = a('href');
-  if (!name || !pic || !['now', 'early'].includes(a('data-status')) || /patcher|title-cart/.test(url)) continue;
+  if (!name || !pic || !(['now', 'early'].includes(a('data-status')) || CARTS[name]) || /patcher|title-cart/.test(url)) continue;
   if (!CARTS[name]) { missing.push(name); continue; }
   const line = text(body.match(/class="game-line">([\s\S]*?)<\/span>\s*$/)?.[1] ?? body.match(/class="game-line">([\s\S]*?)<\/span>/)?.[1]), short = line.match(/^.*?[.!?](?= [A-Z]|$)(?: .*?[.!?](?= [A-Z]|$))?/)?.[0] ?? line;
   for (const c of CARTS[name]) {
     const from = c.art ? at(c.art) : at('2600/' + pic); if (!fs.existsSync(from)) missing.push(name + ': ' + from.pathname);
     picture(c, from);
-    carts.push({ id: c.id, name: c.name ?? (/keepers\./.test(url) ? 'Keepers: ' + name : name), line: c.line ?? short, page: c.page ?? url, manual: manual(c, c.page ?? url), rom: new URL(c.rom, url).href, type: BIG.has(c.id) ? 'bankswitch_3E' : undefined, genre: a('data-genre').split(' '), players: c.players ?? a('data-players'), tags: a('data-tags') + ' ' + (c.name ? name : '') });
+    carts.push({ id: c.id, name: c.name ?? (c.set === 'keepers' ? 'Keepers: ' + name : name), short: c.set === 'keepers' ? name : undefined, set: c.set, line: c.line ?? short, page: c.page ?? url, manual: manual(c, c.page ?? url), rom: new URL(c.rom, url).href, type: BIG.has(c.id) ? 'bankswitch_3E' : undefined, genre: a('data-genre').split(' '), players: c.players ?? a('data-players'), tags: a('data-tags') + ' ' + (c.name ? name : '') });
   }
 }
+for (const { shot, ...c } of EXTRA) { if (!fs.existsSync(at(shot))) missing.push(c.name + ': ' + shot); picture(c, at(shot)); carts.push({ ...c, type: BIG.has(c.id) ? 'bankswitch_3E' : undefined }); }
 for (const [id, name, tab = id] of VOLUMES) {
   const v = SONGS.find((x) => x.names.includes(name)), c = { id: 'two-voices-' + id, name: 'Two Voices: ' + name, short: name, set: 'two-voices', art: `two-voices/art/${id}.png` }; if (!v) { missing.push(c.name + ': songs'); continue; } if (!fs.existsSync(at(c.art))) missing.push(c.name + ': ' + c.art); picture(c, at(c.art));
   const songs = v.songs.replace(/^(New songs written for Two Voices|To play along with, no words): /, ''), few = songs.split(/[,;] (?:to play along with, no words: )?/).slice(0, 3).join(', '); carts.push({ id: c.id, name: c.name, short: c.short, set: c.set, line: `Sing along, play along or listen: ${few} and more.`, page: T + '#' + tab, manual: T + 'manual.html', rom: `${T}two-voices-${id}.bin`, genre: ['music'], players: '1', tags: `Two Voices song songs singalong sing karaoke music tune words lyrics 32K one player 1 player ${v.names.filter(Boolean).join(' ')} ${songs}` });

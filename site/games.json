@@ -75,6 +75,7 @@
  {
   "id": "soundings",
   "name": "Soundings",
+  "set": "deep-six",
   "line": "Take a submarine down a trench you can only see by sonar, to a hatch in the sea floor.",
   "page": "https://deep-six.retroverse.studio/soundings/",
   "manual": "https://deep-six.retroverse.studio/soundings/manual.html",
@@ -111,6 +112,7 @@
  {
   "id": "downclimb",
   "name": "Downclimb",
+  "set": "deep-six",
   "line": "Climb down a shaft under the sea floor for the shovel the diggers left, hanging ropes as you go, then climb back out.",
   "page": "https://deep-six.retroverse.studio/downclimb/",
   "manual": "https://deep-six.retroverse.studio/downclimb/manual.html",
@@ -147,6 +149,7 @@
  {
   "id": "undercut",
   "name": "Undercut",
+  "set": "deep-six",
   "line": "Dig a thousand rows down through earth that keeps every tunnel you cut, with boulders over your head and the roof creeping down.",
   "page": "https://deep-six.retroverse.studio/undercut/",
   "manual": "https://deep-six.retroverse.studio/undercut/manual.html",
@@ -175,6 +178,7 @@
  {
   "id": "piton",
   "name": "Piton",
+  "set": "deep-six",
   "line": "Cross a ring of 255 chambers on a rope, with no jump button.",
   "page": "https://deep-six.retroverse.studio/piton/",
   "manual": "https://deep-six.retroverse.studio/piton/manual.html",
@@ -215,6 +219,7 @@
  {
   "id": "rail-ghost",
   "name": "Rail Ghost",
+  "set": "deep-six",
   "line": "Ride a mine cart through the dark with a lantern burning down and a ghost cart closing in.",
   "page": "https://deep-six.retroverse.studio/rail-ghost/",
   "rom": "https://deep-six.retroverse.studio/rail-ghost/railghost.bin",
@@ -246,6 +251,7 @@
  {
   "id": "cloudbase",
   "name": "Cloudbase",
+  "set": "deep-six",
   "line": "Climb out of a gorge under a paraglider, finding rising air you cannot see by the sound of a variometer.",
   "page": "https://deep-six.retroverse.studio/cloudbase/",
   "rom": "https://deep-six.retroverse.studio/cloudbase/cloudbase.bin",
@@ -439,6 +445,46 @@
   ]
  },
  {
+  "id": "mawkin",
+  "name": "Mawkin",
+  "line": "A frightening game in the first person. Hold the button and your eyes are open: you can see it, and it can't move.",
+  "page": "https://mawkin.retroverse.studio/",
+  "manual": "https://mawkin.retroverse.studio/manual.html",
+  "rom": "https://mawkin.retroverse.studio/mawkin.bin",
+  "type": "bankswitch_3E",
+  "genre": [
+   "adventure"
+  ],
+  "players": "1",
+  "tags": "horror scary frightening ghost monster haunted scarecrow scarecrows field farm farmhouse mist fog night dark key pockets first person sound recorded audio listen headphones blink eyes stealth 128K 3E box labels one player 1 player single player solo early release early build manual instructions to print printable ",
+  "keys": [
+   [
+    "Hold Space",
+    "Eyes open, for about six seconds at most"
+   ],
+   [
+    "Let go",
+    "Eyes shut. Listen"
+   ],
+   [
+    "← →",
+    "Turn, with your eyes open"
+   ],
+   [
+    "↑",
+    "A step forward. Against a scarecrow, go through its pockets. At the door, go in if you have the key"
+   ],
+   [
+    "↓",
+    "A step back, still looking ahead"
+   ],
+   [
+    "F2, Reset",
+    "Back to the title"
+   ]
+  ]
+ },
+ {
   "id": "stella-was-alone",
   "name": "Stella Was Alone",
   "line": "Stella wakes alone, a red rectangle in a black room. She can walk and she can jump.",
@@ -618,6 +664,7 @@
  {
   "id": "hands-on-ai-lab",
   "name": "Hands-on AI Lab",
+  "set": "labs",
   "line": "Early AI ideas cut down to run on the console, with knobs to turn. Thirty-six rooms on six islands.",
   "page": "https://hands-on-ai.retroverse.studio/",
   "manual": "manuals/hands-on-ai-lab.html",
@@ -650,6 +697,7 @@
  {
   "id": "hands-on-security-lab",
   "name": "Hands-on Security Lab",
+  "set": "labs",
   "line": "Security ideas to play with. Watch the console crack your password, or order a firewall's rules.",
   "page": "https://hands-on-security.retroverse.studio/",
   "manual": "manuals/hands-on-security-lab.html",
@@ -686,6 +734,7 @@
  {
   "id": "hands-on-algorithms-lab",
   "name": "Hands-on Algorithms Lab",
+  "set": "labs",
   "line": "Everyday problems and the algorithms that solve them, from sorting a shelf to queueing at the shop. Fifteen rooms in four regions.",
   "page": "https://hands-on-algorithms.retroverse.studio/",
   "manual": "manuals/hands-on-algorithms-lab.html",
@@ -718,6 +767,7 @@
  {
   "id": "hands-on-ca-lab",
   "name": "Hands-on CA Lab",
+  "set": "labs",
   "line": "Cellular automata: small rules that every cell follows at once. Weave Rule 30, follow Langton's ant, set a forest alight.",
   "page": "https://hands-on-ca.retroverse.studio/",
   "manual": "manuals/hands-on-ca-lab.html",
@@ -818,7 +868,7 @@
    "arcade"
   ],
   "players": "1 2",
-  "tags": "numerology numbers fortune teller telling machine penny arcade carnival fairground birthday birth date name life path tarot planets match friend compatibility party toy robot 32K 3E box labels one or two players 1 player 2 players manual instructions to print printable ",
+  "tags": "numerology numbers fortune teller telling machine penny arcade carnival fairground birthday birth date name life path tarot planets match friend compatibility party toy robot 64K 3E QR code phone report box labels one or two players 1 player 2 players manual instructions to print printable ",
   "keys": [
    [
     "↑ ↓",
@@ -854,7 +904,7 @@
    "arcade"
   ],
   "players": "1 2",
-  "tags": "astrology zodiac star signs star sign horoscope birth chart natal wheel sun moon planets mercury venus mars jupiter saturn uranus neptune pluto stargazer telescope birthday birth date match friend compatibility synastry party toy 64K 3E one or two players 1 player 2 players early release early build ",
+  "tags": "astrology zodiac star signs star sign horoscope birth chart natal wheel sun moon planets mercury venus mars jupiter saturn uranus neptune pluto stargazer telescope birthday birth date match friend compatibility synastry party toy 64K 3E QR code phone report box labels one or two players 1 player 2 players manual instructions to print printable early release early build ",
   "keys": [
    [
     "↑ ↓",
@@ -881,6 +931,8 @@
  {
   "id": "keepers-arcade",
   "name": "Keepers: Arcade",
+  "short": "Arcade",
+  "set": "keepers",
   "line": "A video arcade, 1981 to 1983. Buy machines, empty the coin boxes, fix what breaks, and pay the rent for three years while the crowds come and then go.",
   "page": "https://keepers.retroverse.studio/arcade/",
   "manual": "https://keepers.retroverse.studio/arcade/manual.html",
@@ -920,6 +972,8 @@
  {
   "id": "keepers-junction",
   "name": "Keepers: Junction",
+  "short": "Junction",
+  "set": "keepers",
   "line": "A country railway, 1890 to 1899. Turn the trains round, choose what each track carries, open new tracks on borrowed money, and keep running through the slump of '93.",
   "page": "https://keepers.retroverse.studio/junction/",
   "manual": "https://keepers.retroverse.studio/junction/manual.html",
@@ -963,6 +1017,8 @@
  {
   "id": "keepers-paddock",
   "name": "Keepers: Paddock",
+  "short": "Paddock",
+  "set": "keepers",
   "line": "A dinosaur park, 1925 to 1934. Visitors pay to see the animals.",
   "page": "https://keepers.retroverse.studio/paddock/",
   "manual": "https://keepers.retroverse.studio/paddock/manual.html",
@@ -1006,6 +1062,8 @@
  {
   "id": "keepers-roadside",
   "name": "Keepers: Roadside",
+  "short": "Roadside",
+  "set": "keepers",
   "line": "A highway town, 1950 to 1959. Build along both sides of the road, serve each car before it drives on, and still be open when the bypass takes the traffic.",
   "page": "https://keepers.retroverse.studio/roadside/",
   "manual": "https://keepers.retroverse.studio/roadside/manual.html",
@@ -1049,6 +1107,8 @@
  {
   "id": "keepers-island",
   "name": "Keepers: Island",
+  "short": "Island",
+  "set": "keepers",
   "line": "An island settlement, 1720 to 1729. Gather the harvest by hand before it spoils, build houses for the people who come, and get through drought and storms.",
   "page": "https://keepers.retroverse.studio/island/",
   "manual": "https://keepers.retroverse.studio/island/manual.html",
@@ -1088,6 +1148,8 @@
  {
   "id": "keepers-airfield",
   "name": "Keepers: Airfield",
+  "short": "Airfield",
+  "set": "keepers",
   "line": "A country airstrip, 1946 to 1955. Fuel and mend the planes that land, mow the runway, and build hangars and a longer strip before the flying falls away.",
   "page": "https://keepers.retroverse.studio/airfield/",
   "manual": "https://keepers.retroverse.studio/airfield/manual.html",
@@ -1247,6 +1309,129 @@
    [
     "F2, Reset",
     "The same game again"
+   ]
+  ]
+ },
+ {
+  "id": "long-haul",
+  "name": "Long Haul",
+  "line": "Cross a large universe at the speed of ships: plot a course, trade, and watch the news age as it travels. Unfinished, with no story yet.",
+  "page": "https://long-haul.retroverse.studio/",
+  "rom": "https://long-haul.retroverse.studio/long-haul.bin",
+  "type": "bankswitch_3E",
+  "genre": [
+   "adventure",
+   "open-world"
+  ],
+  "players": "1",
+  "tags": "space trader trading ships universe galaxy open world science fiction sci-fi news 64K 3E SaveKey one player 1 player single player solo on the way coming soon unfinished ",
+  "keys": [
+   [
+    "F2, Reset",
+    "A new game, from the chart"
+   ],
+   [
+    "← → ↑ ↓",
+    "On the chart, move the cursor. In a quadrant, a port or orbit, step through the choices"
+   ],
+   [
+    "Space",
+    "Fire: jump, look, go into orbit, dock, trade"
+   ],
+   [
+    "F1, Select",
+    "Step the chart's overlays"
+   ],
+   [
+    "↑ ↓ in a port",
+    "How many. Fire does it, ← backs out"
+   ]
+  ]
+ },
+ {
+  "id": "cut-and-fill",
+  "name": "Cut & Fill",
+  "line": "Goats, cubes and a rising sea. Dig at low tide, hold at high tide, and keep the water off the grass. Unfinished: this is the tide test.",
+  "page": "https://cut-and-fill.retroverse.studio/play-tide.html",
+  "rom": "https://cut-and-fill.retroverse.studio/tide-test.bin",
+  "type": "bankswitch_3E",
+  "genre": [
+   "puzzle",
+   "building"
+  ],
+  "players": "1",
+  "tags": "goat goats goatherd cubes blocks isometric dig build sea tide water island world one player 1 player single player solo on the way coming soon unfinished ",
+  "keys": [
+   [
+    "← → ↑ ↓",
+    "Move the cursor"
+   ],
+   [
+    "Space",
+    "Dig, or put a cube down"
+   ],
+   [
+    "Space with ← →",
+    "Choose: PICK, EARTH, STONE, or LET SEA IN"
+   ],
+   [
+    "Space with ↑ ↓",
+    "Turn the view a quarter"
+   ],
+   [
+    "F1, Select",
+    "Turn the view too"
+   ],
+   [
+    "On LET SEA IN",
+    "Press Space when you are ready. There is no clock"
+   ]
+  ]
+ },
+ {
+  "id": "collateral",
+  "name": "Collateral",
+  "line": "You owe the bank for the ship. Trade between the ports, and pay off the loan. Unfinished, with no story yet.",
+  "page": "https://collateral.retroverse.studio/",
+  "rom": "https://collateral.retroverse.studio/downloads/collateral.bin",
+  "genre": [
+   "strategy"
+  ],
+  "players": "1",
+  "tags": "space ship trader trading bank loan turn-based captain ports cargo 128K 3E one player 1 player single player solo unfinished",
+  "type": "bankswitch_3E",
+  "keys": [
+   [
+    "↑ ↓",
+    "Choose on the title"
+   ],
+   [
+    "Space",
+    "Fire: set sail, change the level, or switch the picture"
+   ],
+   [
+    "← ↑ ↓ →",
+    "On the chart: move the cursor a sector"
+   ],
+   [
+    "Space",
+    "On the chart: fly to the cursor's sector, if it is next to the ship. On the ship's own sector: dock at a port, or wait a turn"
+   ],
+   [
+    "↑ ↓ ← →",
+    "In port: choose a line, and change its amount"
+   ],
+   [
+    "Space",
+    "In port: do it. LEAVE goes back to the chart"
+   ],
+   [
+    "F1, Select",
+    "On the chart: the next colouring. Danger, news age, market, lamps"
+   ],
+   [
+    "F2, Reset",
+    "Back to the title"
    ]
   ]
  },

@@ -1,7 +1,7 @@
 // Which cartridge is where: shelves, the drawers in them, and what is hidden. Plain data and plain functions, so node can test it.
 // A layout is { shelves: [{ id, name, items }], drawers: { id: { name, items } }, hidden: [] }. An item is a cartridge's id, or a drawer's.
 export const FIRST = 'retroverse', YOURS = 'yours', LIMIT = 47, DEEP = 48;   // a shelf holds 48, and the blank cartridge has the first place
-const SETS = { 'two-voices': 'Two Voices' }, setDrawer = (set) => 'drawer-' + set;
+const SETS = { 'two-voices': 'Two Voices', 'deep-six': 'The Deep Six', labs: 'Hands-on Labs', keepers: 'Keepers' }, setDrawer = (set) => 'drawer-' + set;
 export const isDrawer = (id) => id.startsWith('drawer-'), isOwn = (id) => id.startsWith('own-');
 const word = (v, or) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, 40) : or);
 const unused = (start, has) => { let n = 1; while (has(start + n)) n++; return start + n; };

@@ -107,3 +107,7 @@ Channel 8 is now called Fine cells. The look is our own program, inspired by Mov
 **Asked.** After comparing the looks in Film to Atari, Michael chose the four he thinks best for the picture house, and wanted the same here: two that an ordinary cartridge can show, and two that need a MovieCart's kind of hardware. He also asked for a black and white picture.
 
 **Came back.** Channels 4 to 7 are Two-tone, Four-tone, Fine cells, and Fine cells with four tones. Blocks, Edges and Colour cells are gone, so the test card is now channel 8 and the original film channel 9. The Picture button has Black and white, for the films and the games, and the light the television throws into the room turns grey with it. If the picture house has not been updated yet, the four-tone channels show the plainer screen they grew from.
+
+**Asked.** The first shelf was full, with more cartridges to come. Michael suggested a drawer each for the Deep Six and the Hands-on Labs, so that all our cartridges stay on one shelf, and asked what else was missing.
+
+**Came back.** Those two drawers, and one for Keepers. Mawkin, Collateral, Cut & Fill and Long Haul are on the shelf, and the last three say they are unfinished. Cut & Fill is its tide test, the newer of its two. Pick & Mix waits until its site has a cartridge. Shelves that people have already changed stay as they are, with the new cartridges added. **Start again** gives them the drawers.
