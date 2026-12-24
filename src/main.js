@@ -278,6 +278,7 @@ function open() {
   room.arrange({ name: 'RetroVerse', items: [BLANK], many: 1 });
   Promise.all([fetch('games.json').then((r) => r.json()).catch((e) => { console.warn(e); frozen = true; return []; }), store.load()]).then(([all, kept]) => {
     games = all.map((c, n) => ({ ...c, at: n })); carts = [...games, ...kept.roms.map(mineToo)]; const own = owned().map((c) => c.id); layout = kept.layout && !frozen ? S.settle(kept.layout, games, own) : S.fresh(games, own); opened(); lay(); if (frozen) { note('The shelf would not load. Your own cartridges are here.'); return; }
-    const sheet = new Image(); sheet.onload = () => room.dress(sheet); sheet.src = 'labels.jpg'; if (first === 'play' && games.some((c) => c.id === id)) take(id);
+    const sheet = new Image(); sheet.onload = () => room.dress(sheet); sheet.src = 'labels.jpg?' + [...all.map((c) => c.id).join()].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7).toString(36);   // a new list asks for its own sheet, never one the browser kept
+    if (first === 'play' && games.some((c) => c.id === id)) take(id);
   });
 }

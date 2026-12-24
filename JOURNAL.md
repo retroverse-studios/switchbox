@@ -111,3 +111,7 @@ Channel 8 is now called Fine cells. The look is our own program, inspired by Mov
 **Asked.** The first shelf was full, with more cartridges to come. Michael suggested a drawer each for the Deep Six and the Hands-on Labs, so that all our cartridges stay on one shelf, and asked what else was missing.
 
 **Came back.** Those two drawers, and one for Keepers. Mawkin, Collateral, Cut & Fill and Long Haul are on the shelf, and the last three say they are unfinished. Cut & Fill is its tide test, the newer of its two. Pick & Mix waits until its site has a cartridge. Shelves that people have already changed stay as they are, with the new cartridges added. **Start again** gives them the drawers.
+
+**The model's mistake.** Michael saw Lullabies, Bush Songs and Classics with no picture on their labels. All the pictures are in one sheet, and his browser had kept the old one, which was a row shorter. The address of the sheet now changes with the list of cartridges.
+
+**Pick & Mix** is on the shelf: an early build, with five of its games. The second player's button is B here. The test cartridges of Twenty-Seven Fields and Mind the Walls are there too, as Michael said they are in a good enough state.

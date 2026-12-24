@@ -826,6 +826,45 @@
   ]
  },
  {
+  "id": "pick-and-mix",
+  "name": "Pick & Mix",
+  "line": "A party game: five small games, with a podium after each. One player, or two: the second uses B. An early build.",
+  "page": "https://pick-and-mix.retroverse.studio/",
+  "manual": "https://pick-and-mix.retroverse.studio/manual.html",
+  "rom": "https://pick-and-mix.retroverse.studio/pick-and-mix.a26",
+  "genre": [
+   "arcade"
+  ],
+  "players": "1 2",
+  "tags": "party game mini-games minigames sweets lolly toffee jelly baby allsort podium medals board game friends family hot potato shoot-out duck shoot 16K F6 box labels one or two players 1 player 2 players two-player multiplayer early release early build manual instructions to print printable ",
+  "keys": [
+   [
+    "Space",
+    "Lolly, the left player: join in, and play"
+   ],
+   [
+    "B",
+    "Toffee, the right player: join in, and play"
+   ],
+   [
+    "← →",
+    "On the title, choose the games"
+   ],
+   [
+    "↑ ↓",
+    "On the title, easy, normal or hard"
+   ],
+   [
+    "F1, Select",
+    "On the title, the next choice of games"
+   ],
+   [
+    "F2, Reset",
+    "Back to the title"
+   ]
+  ]
+ },
+ {
   "id": "spell-caster",
   "name": "Spell Caster",
   "line": "A wizard duel you play out loud. Say the counter spell before the timer runs out.",
@@ -1345,6 +1384,64 @@
    [
     "↑ ↓ in a port",
     "How many. Fire does it, ← backs out"
+   ]
+  ]
+ },
+ {
+  "id": "twenty-seven-fields",
+  "name": "Twenty-Seven Fields",
+  "line": "A country to cross by tank, where the war starts again at every bell. A test, with nine places and one errand.",
+  "page": "https://twenty-seven-fields.retroverse.studio/#world",
+  "rom": "https://twenty-seven-fields.retroverse.studio/twenty-seven-fields.bin",
+  "genre": [
+   "adventure",
+   "open-world"
+  ],
+  "players": "1",
+  "tags": "Combat 1977 tank helicopter plane driving fields farms town country war story mystery wreck map bell errands 32K one player 1 player single player solo on the way coming soon unfinished ",
+  "keys": [
+   [
+    "← →",
+    "Turn"
+   ],
+   [
+    "↑ ↓",
+    "Drive, or back up"
+   ],
+   [
+    "Space",
+    "Fire, when the rival is there. When it is not, open or close the map"
+   ],
+   [
+    "F2, Reset",
+    "Start again"
+   ]
+  ]
+ },
+ {
+  "id": "mind-the-walls",
+  "name": "Mind the Walls",
+  "line": "A building where every room you leave is rebuilt behind you. A test, with nine rooms and no story yet.",
+  "page": "https://mind-the-walls.retroverse.studio/#world",
+  "rom": "https://mind-the-walls.retroverse.studio/nine-rooms.bin",
+  "genre": [
+   "adventure",
+   "open-world"
+  ],
+  "players": "1",
+  "tags": "robots building rooms walls maze host guest watchman lamp story mystery map voices speech one player 1 player single player solo on the way coming soon unfinished ",
+  "keys": [
+   [
+    "← → ↑ ↓",
+    "Walk"
+   ],
+   [
+    "Stand still",
+    "Beside a robot, for about five seconds: the room holds still"
+   ],
+   [
+    "F2, Reset",
+    "Start again"
    ]
   ]
  },

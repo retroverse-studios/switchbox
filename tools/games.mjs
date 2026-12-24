@@ -35,6 +35,9 @@ const CARTS = {
   'Stake & Claim': [{ id: 'stake-and-claim', rom: 'stake-and-claim.bin', art: 'stake-and-claim/art/hero-7.png' }],
   Mawkin: [{ id: 'mawkin', rom: 'mawkin.bin', art: 'mawkin/site/print/label-front-small.jpg' }],
   'Long Haul': [{ id: 'long-haul', rom: 'long-haul.bin', line: 'Cross a large universe at the speed of ships: plot a course, trade, and watch the news age as it travels. Unfinished, with no story yet.' }],
+  'Twenty-Seven Fields': [{ id: 'twenty-seven-fields', rom: 'twenty-seven-fields.bin', line: 'A country to cross by tank, where the war starts again at every bell. A test, with nine places and one errand.' }],
+  'Mind the Walls': [{ id: 'mind-the-walls', rom: 'nine-rooms.bin', line: 'A building where every room you leave is rebuilt behind you. A test, with nine rooms and no story yet.' }],
+  'Pick & Mix': [{ id: 'pick-and-mix', rom: 'pick-and-mix.a26', line: 'A party game: five small games, with a podium after each. One player, or two: the second uses B. An early build.', art: 'pick-and-mix/site/print/label-front-small.jpg' }],
   'Cut & Fill': [{ id: 'cut-and-fill', rom: 'tide-test.bin', line: 'Goats, cubes and a rising sea. Dig at low tide, hold at high tide, and keep the water off the grass. Unfinished: this is the tide test.' }],
   'County Seat': [{ id: 'county-seat', rom: 'county-seat.bin', art: 'county-seat/site/print/label-front-small.jpg' }],
 };
@@ -47,7 +50,7 @@ const SONGS = [...fs.readFileSync(at('two-voices/README.md'), 'utf8').matchAll(/
 const cut = (wide, down) => (w) => [`-crop`, `${Math.round(w * wide)}x${Math.round(w * wide * 0.75)}+${Math.round((w * (1 - wide)) / 2)}+${Math.round(w * down)}`, '+repage'], width = (f) => +execFileSync('magick', ['identify', '-format', '%w', f]);
 const crop = (p) => (/^two-voices/.test(p) ? cut(1, 0.2) : /box-front/.test(p) ? cut(0.76, 0.52) : /label-front|many-worlds/.test(p) ? cut(0.76, 0.42) : cut(0.74, 0.25))(width(decodeURI(at(p).pathname)));
 // Manuals: an address on the web, or a file in the game's project that becomes a page in site/manuals. A game with neither has its controls only.
-const WEB = { 'dot-and-dash-open-world': 'handbook-2.html', 'stake-and-claim': 'how-to-play.html', 'stella-was-alone': 'https://stellasevolution.retroverse.studio/games/01-stella-was-alone/manual/manual.html', 'stella-was-together': 'https://stellasevolution.retroverse.studio/games/02-stella-was-together/manual/manual.html' }, NONE = new Set(['rail-ghost', 'cloudbase', 'agar', 'long-haul', 'cut-and-fill', 'collateral']);
+const WEB = { 'dot-and-dash-open-world': 'handbook-2.html', 'stake-and-claim': 'how-to-play.html', 'stella-was-alone': 'https://stellasevolution.retroverse.studio/games/01-stella-was-alone/manual/manual.html', 'stella-was-together': 'https://stellasevolution.retroverse.studio/games/02-stella-was-together/manual/manual.html' }, NONE = new Set(['rail-ghost', 'cloudbase', 'agar', 'long-haul', 'cut-and-fill', 'collateral', 'twenty-seven-fields', 'mind-the-walls']);
 const FILES = { 'phosphor-deep': 'phosphor-deep/MANUAL.md', 'still-life': 'still-life/MANUAL.md', b3s23: 'b3s23/games/04-b3s23-hires/MANUAL.md', 'hands-on-ai-lab': 'hands-on-ai-lab/MANUAL.md', 'hands-on-security-lab': 'hands-on-security-lab/MANUAL.md', 'hands-on-algorithms-lab': 'hands-on-algorithms-lab/MANUAL.md', 'hands-on-ca-lab': 'hands-on-ca-lab/MANUAL.md', 'please-go-on': 'please-go-on/docs/manual.md', 'spell-caster': 'hey-stella/rom/spell-caster/README.md' };
 function manual(c, page) {
   if (NONE.has(c.id)) return undefined; if (!FILES[c.id]) return new URL(WEB[c.id] ?? 'manual.html', page.replace(/[?#].*$/, '')).href;
@@ -64,6 +67,9 @@ const KEYS = {
   'two-voices': [['← →', 'Choose SING, PLAY or LISTEN. On a start screen, change the line'], ['↑ ↓', 'Choose a line'], ['Space', 'Go on, or start the song. In PLAY, catch the note'], ['Hold Space', 'Two seconds: go back'], ['SELECT', 'The next song'], ['RESET', 'Back to the title']],
   'long-haul': (t) => t.filter(([k]) => k !== 'M'), collateral: (t) => t.filter(([k]) => k !== 'P').map(([k, v]) => [k, v.replace(/^SELECT, on/, 'On').replace(/^RESET: back/, 'Back')]), mawkin: STICK,
   'cut-and-fill': [['← → ↑ ↓', 'Move the cursor'], ['Space', 'Dig, or put a cube down'], ['Space with ← →', 'Choose: PICK, EARTH, STONE, or LET SEA IN'], ['Space with ↑ ↓', 'Turn the view a quarter'], ['SELECT', 'Turn the view too'], ['On LET SEA IN', 'Press Space when you are ready. There is no clock']],
+  'twenty-seven-fields': [['← →', 'Turn'], ['↑ ↓', 'Drive, or back up'], ['Space', 'Fire, when the rival is there. When it is not, open or close the map'], ['RESET', 'Start again']],
+  'mind-the-walls': [['← → ↑ ↓', 'Walk'], ['Stand still', 'Beside a robot, for about five seconds: the room holds still'], ['RESET', 'Start again']],
+  'pick-and-mix': [['Space', 'Lolly, the left player: join in, and play'], ['B', 'Toffee, the right player: join in, and play'], ['← →', 'On the title, choose the games'], ['↑ ↓', 'On the title, easy, normal or hard'], ['SELECT', 'On the title, the next choice of games'], ['RESET', 'Back to the title']],
   numeron: STICK, astron: STICK,
   'phosphor-deep': [['← → ↑ ↓', 'Walk, or choose a line'], ['Space', 'Act: go in, take, or choose'], ['SELECT', 'Back to the title. The adventure is lost'], ['RESET', 'A new adventure. Everything not saved in a password is lost'], ['Left switch', 'A: monsters hit harder'], ['Right switch', 'A: you heal half as fast']],
   'many-worlds': [['← →', 'Turn through the worlds, or pick an answer'], ['Space', 'Play this world, or commit this answer'], ['SELECT', 'Leave a run']],

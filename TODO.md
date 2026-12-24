@@ -16,5 +16,5 @@ Asked for by Michael on 2026-12-23.
 
 ## The shelves
 
-- [ ] Pick & Mix, when its site has a ROM. It needs a line in `tools/games.mjs`.
+- [x] Pick & Mix.
 - [x] Drawers for the Deep Six, the Hands-on Labs and Keepers.
