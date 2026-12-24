@@ -1,6 +1,6 @@
 # Switchbox
 
-A living room from about 1977, in the browser. The radio, the television and the games console all work, one at a time, and a switch box chooses between them.
+A living room from about 1977, in the browser. The radio, the television and the games console all work, and a switch box chooses between them.
 
 - **Radio:** [Switchbox Radio](https://switchbox-radio.retroverse.studio/), live. The radio's screen shows the song and its sound wave. You can read the story and the words of a song, and go from it to its game.
 - **TV:** Switchbox TV, showing [The All-Day Picture House](https://picture-house.retroverse.studio/), with a channel dial, a TV guide, the story behind each film, and a link to the original. Channel 9 shows the original film. Channels 4 to 7 show the same film as four kinds of Atari 2600 screen: two-tone and four-tone, which an ordinary cartridge can show, and fine cells with two tones or four (inspired by [MovieCart](https://github.com/lodefmode/moviecart), by Lodef Mode, and needing special hardware like it). Channel 8 is a [test card](testcard/testcard.asm), a real cartridge that draws with every part of the console's picture chip. Channel 2/3 is the console.
@@ -11,6 +11,8 @@ A living room from about 1977, in the browser. The radio, the television and the
 - **Something to read:** *The Daily Switch*, a newspaper of made-up news, weather, sport and ads from the towns in the games, and *Fire Button*, a magazine about the tools for making your own Atari 2600 things. The words of both are in `site/papers.json`.
 
 Everything in the room can also be used from the buttons below it, with a mouse, a keyboard or a finger. **Hide the bar**, or the H key, folds those buttons away and leaves only the room.
+
+The radio can play on in the background while you play a game or watch a film. Tick **Radio in the background**, or press R. The radio and the television have a volume each, so either can be turned right down. When a song is about a game on the shelf, **Play** goes to its cartridge.
 
 ## Run it
 

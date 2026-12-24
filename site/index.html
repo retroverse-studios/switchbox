@@ -32,7 +32,7 @@
   </fieldset>
   <section id="now"><h2 id="title" aria-live="polite">Warming up&hellip;</h2><p id="about"></p></section>
   <div id="do"></div>
-  <div id="side"><label id="volume"><span>Volume</span><input type="range" min="0" max="100" value="70"></label><nav aria-label="To read and watch"><button type="button" id="paper">Newspaper</button><button type="button" id="magazine">Magazine</button><button type="button" id="help">About</button><button type="button" id="trailer">Watch trailer</button><button type="button" id="tune">Hear the song</button></nav></div>
+  <div id="side"><div id="mix"><label id="volume"><span>TV and games</span><input type="range" min="0" max="100" value="70"></label><label id="air"><span>Radio</span><input type="range" min="0" max="100" value="70"></label><label id="along"><input type="checkbox"><span>Radio in the background</span></label><button type="button" id="onair" hidden></button></div><nav aria-label="To read and watch"><button type="button" id="paper">Newspaper</button><button type="button" id="magazine">Magazine</button><button type="button" id="help">About</button><button type="button" id="trailer">Watch trailer</button><button type="button" id="tune">Hear the song</button></nav></div>
   <div id="channels" hidden role="group" aria-label="Channels"></div>
   <div id="switches" hidden role="group" aria-label="The console's switches"></div>
   <form id="finder" hidden role="search">
@@ -50,9 +50,9 @@
 </section>
 
 <template id="help-text">
-  <p>A living room from about 1977. The radio, the television and the console all work, one at a time. The switch chooses, as the little switch box behind an old television did. <a href="https://2600.retroverse.studio/trailers.html#switchbox">Watch the trailer</a></p>
+  <p>A living room from about 1977. The radio, the television and the console all work. The switch chooses between them, as the little switch box behind an old television did. <a href="https://2600.retroverse.studio/trailers.html#switchbox">Watch the trailer</a></p>
   <ul>
-    <li><b>Radio:</b> <a href="https://switchbox-radio.retroverse.studio/">Switchbox Radio</a> plays songs about our games all day. For your own player: <code>https://radio.retroverse.studio/live</code></li>
+    <li><b>Radio:</b> <a href="https://switchbox-radio.retroverse.studio/">Switchbox Radio</a> plays songs about our games all day. When a song is about a game on the shelf, <b>Play</b> takes you to its cartridge. Tick <b>Radio in the background</b>, or press <kbd>R</kbd>, to keep the radio on while you play or watch. The radio and the television then have a volume each. For your own player: <code>https://radio.retroverse.studio/live</code></li>
     <li><b>TV:</b> turn the dial on the television, or press 4 to 9. Channels 4 to 7 show the same film, each as a different kind of Atari 2600 screen. Channel 8 is a test card, channel 9 is the original film, and channel 2/3 is the console. Switchbox TV shows <a href="https://picture-house.retroverse.studio/">The All-Day Picture House</a>: old films, as an Atari 2600 would show them. In a terminal: <code>curl -N https://picture-house.retroverse.studio</code></li>
     <li><b>Games:</b> take a cartridge off a shelf, or drop in ROMs of your own. A drawer holds a set of cartridges. <b>Tidy</b> is where you name, move and hide them, add shelves and drawers, and save it all to a file. Each game has its own page, and <a href="https://2600.retroverse.studio/">RetroVerse 2600</a> lists them all.</li>
   </ul>
