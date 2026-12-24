@@ -101,3 +101,5 @@ Channel 8 is now called Fine cells. The look is our own program, inspired by Mov
 **Decided by the model.** Loading a file never deletes a ROM you have. Starting again keeps your ROMs too. A game added to the site later finds its own place on shelves you have already changed.
 
 **The model's mistakes.** The code that keeps the ROMs had the same name as an older function, and the shelf stayed empty until a test showed it. In a browser that refuses to store anything, the page raised an error as well as its message.
+
+**Changed.** The Newspaper, Magazine and About buttons sat over the name of the shelf. Michael asked for them to go in the bar, under the volume. On a phone they stay at the top, where they cover nothing.
