@@ -828,7 +828,7 @@
  {
   "id": "pick-and-mix",
   "name": "Pick & Mix",
-  "line": "A party game: five small games, with a podium after each. One player, or two: the second uses B. An early build.",
+  "line": "A party game: twelve small games, with a podium after each. One player, or two: the second uses B. An early build.",
   "page": "https://pick-and-mix.retroverse.studio/",
   "manual": "https://pick-and-mix.retroverse.studio/manual.html",
   "rom": "https://pick-and-mix.retroverse.studio/pick-and-mix.a26",
@@ -898,6 +898,7 @@
  {
   "id": "numeron",
   "name": "NUMERON",
+  "set": "fortune",
   "line": "A numerology toy. Drop a coin, and a tin fortune teller adds up your birth date, your name, or you and a friend.",
   "page": "https://numeron-2600.retroverse.studio/",
   "manual": "https://numeron-2600.retroverse.studio/manual.html",
@@ -934,6 +935,7 @@
  {
   "id": "astron",
   "name": "ASTRON",
+  "set": "fortune",
   "line": "An astrology toy. Enter a birth date and see where the Sun, the Moon and eight planets were that day.",
   "page": "https://astron-2600.retroverse.studio/",
   "manual": "https://astron-2600.retroverse.studio/manual.html",
@@ -964,6 +966,42 @@
    [
     "F2, Reset",
     "Back to the date"
+   ]
+  ]
+ },
+ {
+  "id": "arcanon",
+  "name": "ARCANON",
+  "set": "fortune",
+  "line": "A tarot toy. Think of a question, hold the button while the cards shuffle, then turn over one, three or five and read what each says there.",
+  "page": "https://arcanon-2600.retroverse.studio/",
+  "rom": "https://arcanon-2600.retroverse.studio/arcanon.bin",
+  "type": "bankswitch_3E",
+  "genre": [
+   "arcade"
+  ],
+  "players": "1",
+  "tags": "tarot cards deck pack major arcana reading spread fortune teller telling question yes or no shuffle fool death tower sun moon party toy 64K 3E one player 1 player single player solo early release early build ",
+  "keys": [
+   [
+    "← →",
+    "Choose a spread, then a card"
+   ],
+   [
+    "Hold Space",
+    "Shuffle, while you think of your question"
+   ],
+   [
+    "Space",
+    "Turn a card over, then read it"
+   ],
+   [
+    "↑ ↓",
+    "At the end, choose a card to look at again"
+   ],
+   [
+    "F2, Reset",
+    "Start again"
    ]
   ]
  },
@@ -1352,6 +1390,53 @@
   ]
  },
  {
+  "id": "collateral",
+  "name": "Collateral",
+  "line": "You owe the bank for the ship. Trade between the ports, and pay off the loan. Unfinished, with no story yet.",
+  "page": "https://collateral.retroverse.studio/",
+  "rom": "https://collateral.retroverse.studio/downloads/collateral.bin",
+  "type": "bankswitch_3E",
+  "genre": [
+   "strategy"
+  ],
+  "players": "1",
+  "tags": "space ship captain trader trading ports cargo jobs bank loan debt turn-based science fiction sci-fi 128K 3E one player 1 player single player solo early release early build unfinished ",
+  "keys": [
+   [
+    "↑ ↓",
+    "Choose on the title"
+   ],
+   [
+    "Space",
+    "Fire: set sail, change the level, or switch the picture"
+   ],
+   [
+    "← ↑ ↓ →",
+    "On the chart: move the cursor a sector"
+   ],
+   [
+    "Space",
+    "On the chart: fly to the cursor's sector, if it is next to the ship. On the ship's own sector: dock at a port, or wait a turn"
+   ],
+   [
+    "↑ ↓ ← →",
+    "In port: choose a line, and change its amount"
+   ],
+   [
+    "Space",
+    "In port: do it. LEAVE goes back to the chart"
+   ],
+   [
+    "F1, Select",
+    "On the chart: the next colouring. Danger, news age, market, lamps"
+   ],
+   [
+    "F2, Reset",
+    "Back to the title"
+   ]
+  ]
+ },
+ {
   "id": "long-haul",
   "name": "Long Haul",
   "line": "Cross a large universe at the speed of ships: plot a course, trade, and watch the news age as it travels. Unfinished, with no story yet.",
@@ -1482,53 +1567,6 @@
    [
     "On LET SEA IN",
     "Press Space when you are ready. There is no clock"
-   ]
-  ]
- },
- {
-  "id": "collateral",
-  "name": "Collateral",
-  "line": "You owe the bank for the ship. Trade between the ports, and pay off the loan. Unfinished, with no story yet.",
-  "page": "https://collateral.retroverse.studio/",
-  "rom": "https://collateral.retroverse.studio/downloads/collateral.bin",
-  "genre": [
-   "strategy"
-  ],
-  "players": "1",
-  "tags": "space ship trader trading bank loan turn-based captain ports cargo 128K 3E one player 1 player single player solo unfinished",
-  "type": "bankswitch_3E",
-  "keys": [
-   [
-    "↑ ↓",
-    "Choose on the title"
-   ],
-   [
-    "Space",
-    "Fire: set sail, change the level, or switch the picture"
-   ],
-   [
-    "← ↑ ↓ →",
-    "On the chart: move the cursor a sector"
-   ],
-   [
-    "Space",
-    "On the chart: fly to the cursor's sector, if it is next to the ship. On the ship's own sector: dock at a port, or wait a turn"
-   ],
-   [
-    "↑ ↓ ← →",
-    "In port: choose a line, and change its amount"
-   ],
-   [
-    "Space",
-    "In port: do it. LEAVE goes back to the chart"
-   ],
-   [
-    "F1, Select",
-    "On the chart: the next colouring. Danger, news age, market, lamps"
-   ],
-   [
-    "F2, Reset",
-    "Back to the title"
    ]
   ]
  },

@@ -129,3 +129,7 @@ Channel 8 is now called Fine cells. The look is our own program, inspired by Mov
 **Asked.** Michael wanted to go from a song on the radio to the game it is about, to have the radio on while he plays, and to set the radio and the television to different volumes.
 
 **Came back.** The way to the game was there already, as the last button in a long row, so it now comes second and stands out. **Radio in the background**, or the R key, keeps the radio on with a game or a film. Each has its own volume. The song's name in the bar opens its story, its words and its game. The radio in the room lights up and shows the song while it plays.
+
+**Asked.** ARCANON, the tarot toy, is the third of its kind after NUMERON and ASTRON. Michael suggested a drawer for the three, and named the series **The Fortune Machines**.
+
+**Came back.** That drawer, with ARCANON new to the shelf. Shelves that people have already changed keep NUMERON and ASTRON where they are. Pick & Mix's line now says twelve games.

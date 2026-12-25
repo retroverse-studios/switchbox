@@ -28,8 +28,9 @@ const CARTS = {
   'Hands-on Algorithms Lab': [{ id: 'hands-on-algorithms-lab', set: 'labs', rom: 'downloads/hands-on-algorithms-lab.bin' }],
   'Hands-on CA Lab': [{ id: 'hands-on-ca-lab', set: 'labs', rom: 'downloads/hands-on-ca-lab.bin', art: 'hands-on-ca-lab/print/hands-on-ca-lab-label.png' }],
   'Spell Caster': [{ id: 'spell-caster', rom: 'spell-caster.bin' }],
-  NUMERON: [{ id: 'numeron', rom: 'numeron.bin', art: 'numeron-2600/site/print/label-front-small.jpg' }],
-  ASTRON: [{ id: 'astron', rom: 'astron.bin', art: 'astron-2600/site/print/label-front-small.jpg' }],
+  NUMERON: [{ id: 'numeron', set: 'fortune', rom: 'numeron.bin', art: 'numeron-2600/site/print/label-front-small.jpg' }],
+  ASTRON: [{ id: 'astron', set: 'fortune', rom: 'astron.bin', art: 'astron-2600/site/print/label-front-small.jpg' }],
+  ARCANON: [{ id: 'arcanon', set: 'fortune', rom: 'arcanon.bin', art: 'arcanon-2600/site/assets/fool.jpg' }],
   Arcade: [keep('arcade', 'arcade')], Junction: [keep('junction', 'line')], Paddock: [keep('paddock', 'park')], Roadside: [keep('roadside', 'road')], Island: [keep('island', 'island')], Airfield: [keep('airfield', 'field')],
   'Lot & Block': [{ id: 'lot-and-block', rom: 'lot-and-block.bin', art: 'lot-and-block/site/print/label-front-small.jpg' }],
   'Stake & Claim': [{ id: 'stake-and-claim', rom: 'stake-and-claim.bin', art: 'stake-and-claim/art/hero-7.png' }],
@@ -37,12 +38,13 @@ const CARTS = {
   'Long Haul': [{ id: 'long-haul', rom: 'long-haul.bin', line: 'Cross a large universe at the speed of ships: plot a course, trade, and watch the news age as it travels. Unfinished, with no story yet.' }],
   'Twenty-Seven Fields': [{ id: 'twenty-seven-fields', rom: 'twenty-seven-fields.bin', line: 'A country to cross by tank, where the war starts again at every bell. A test, with nine places and one errand.' }],
   'Mind the Walls': [{ id: 'mind-the-walls', rom: 'nine-rooms.bin', line: 'A building where every room you leave is rebuilt behind you. A test, with nine rooms and no story yet.' }],
-  'Pick & Mix': [{ id: 'pick-and-mix', rom: 'pick-and-mix.a26', line: 'A party game: five small games, with a podium after each. One player, or two: the second uses B. An early build.', art: 'pick-and-mix/site/print/label-front-small.jpg' }],
+  'Pick & Mix': [{ id: 'pick-and-mix', rom: 'pick-and-mix.a26', line: 'A party game: twelve small games, with a podium after each. One player, or two: the second uses B. An early build.', art: 'pick-and-mix/site/print/label-front-small.jpg' }],
   'Cut & Fill': [{ id: 'cut-and-fill', rom: 'tide-test.bin', line: 'Goats, cubes and a rising sea. Dig at low tide, hold at high tide, and keep the water off the grass. Unfinished: this is the tide test.' }],
+  Collateral: [{ id: 'collateral', rom: 'downloads/collateral.bin', line: 'You owe the bank for the ship. Trade between the ports, and pay off the loan. Unfinished, with no story yet.' }],
   'County Seat': [{ id: 'county-seat', rom: 'county-seat.bin', art: 'county-seat/site/print/label-front-small.jpg' }],
 };
 // Games with a cartridge of their own that are not on RetroVerse 2600's page yet. `shot` is a screenshot in the game's project.
-const EXTRA = [{ id: 'collateral', name: 'Collateral', line: 'You owe the bank for the ship. Trade between the ports, and pay off the loan. Unfinished, with no story yet.', page: 'https://collateral.retroverse.studio/', rom: 'https://collateral.retroverse.studio/downloads/collateral.bin', shot: 'collateral/assets/title.png', genre: ['strategy'], players: '1', tags: 'space ship trader trading bank loan turn-based captain ports cargo 128K 3E one player 1 player single player solo unfinished' }];
+const EXTRA = [];
 // Two Voices is a set of cartridges with one page, not a game on RetroVerse 2600's page. `set` puts them in one drawer. The songs come from the project's README, so that a search finds them.
 const T = 'https://two-voices.retroverse.studio/', VOLUMES = [['christmas', 'Christmas'], ['sea-shanties', 'Sea Shanties'], ['birthday-party', 'Party Songs', 'party-songs'], ['nursery-rhymes', 'Nursery Rhymes', 'nursery'], ['marching', 'Marching'], ['music-hall', 'Music Hall'], ['around-the-world', 'Around the World'], ['campfire', 'Campfire'], ['hymns', 'Hymns'], ['originals', 'Originals'], ['lullabies', 'Lullabies'], ['bush-songs', 'Bush Songs'], ['classics', 'Classics']];
 const SONGS = [...fs.readFileSync(at('two-voices/README.md'), 'utf8').matchAll(/^\| \*\*(.+?)\*\*(?: \((.+?)\))? \| (.+?) \| 32K \|$/gm)].map((m) => ({ names: [m[1], m[2]], songs: m[3] }));
@@ -50,7 +52,7 @@ const SONGS = [...fs.readFileSync(at('two-voices/README.md'), 'utf8').matchAll(/
 const cut = (wide, down) => (w) => [`-crop`, `${Math.round(w * wide)}x${Math.round(w * wide * 0.75)}+${Math.round((w * (1 - wide)) / 2)}+${Math.round(w * down)}`, '+repage'], width = (f) => +execFileSync('magick', ['identify', '-format', '%w', f]);
 const crop = (p) => (/^two-voices/.test(p) ? cut(1, 0.2) : /box-front/.test(p) ? cut(0.76, 0.52) : /label-front|many-worlds/.test(p) ? cut(0.76, 0.42) : cut(0.74, 0.25))(width(decodeURI(at(p).pathname)));
 // Manuals: an address on the web, or a file in the game's project that becomes a page in site/manuals. A game with neither has its controls only.
-const WEB = { 'dot-and-dash-open-world': 'handbook-2.html', 'stake-and-claim': 'how-to-play.html', 'stella-was-alone': 'https://stellasevolution.retroverse.studio/games/01-stella-was-alone/manual/manual.html', 'stella-was-together': 'https://stellasevolution.retroverse.studio/games/02-stella-was-together/manual/manual.html' }, NONE = new Set(['rail-ghost', 'cloudbase', 'agar', 'long-haul', 'cut-and-fill', 'collateral', 'twenty-seven-fields', 'mind-the-walls']);
+const WEB = { 'dot-and-dash-open-world': 'handbook-2.html', 'stake-and-claim': 'how-to-play.html', 'stella-was-alone': 'https://stellasevolution.retroverse.studio/games/01-stella-was-alone/manual/manual.html', 'stella-was-together': 'https://stellasevolution.retroverse.studio/games/02-stella-was-together/manual/manual.html' }, NONE = new Set(['rail-ghost', 'cloudbase', 'agar', 'long-haul', 'cut-and-fill', 'collateral', 'twenty-seven-fields', 'mind-the-walls', 'arcanon']);
 const FILES = { 'phosphor-deep': 'phosphor-deep/MANUAL.md', 'still-life': 'still-life/MANUAL.md', b3s23: 'b3s23/games/04-b3s23-hires/MANUAL.md', 'hands-on-ai-lab': 'hands-on-ai-lab/MANUAL.md', 'hands-on-security-lab': 'hands-on-security-lab/MANUAL.md', 'hands-on-algorithms-lab': 'hands-on-algorithms-lab/MANUAL.md', 'hands-on-ca-lab': 'hands-on-ca-lab/MANUAL.md', 'please-go-on': 'please-go-on/docs/manual.md', 'spell-caster': 'hey-stella/rom/spell-caster/README.md' };
 function manual(c, page) {
   if (NONE.has(c.id)) return undefined; if (!FILES[c.id]) return new URL(WEB[c.id] ?? 'manual.html', page.replace(/[?#].*$/, '')).href;
@@ -70,7 +72,7 @@ const KEYS = {
   'twenty-seven-fields': [['← →', 'Turn'], ['↑ ↓', 'Drive, or back up'], ['Space', 'Fire, when the rival is there. When it is not, open or close the map'], ['RESET', 'Start again']],
   'mind-the-walls': [['← → ↑ ↓', 'Walk'], ['Stand still', 'Beside a robot, for about five seconds: the room holds still'], ['RESET', 'Start again']],
   'pick-and-mix': [['Space', 'Lolly, the left player: join in, and play'], ['B', 'Toffee, the right player: join in, and play'], ['← →', 'On the title, choose the games'], ['↑ ↓', 'On the title, easy, normal or hard'], ['SELECT', 'On the title, the next choice of games'], ['RESET', 'Back to the title']],
-  numeron: STICK, astron: STICK,
+  numeron: STICK, astron: STICK, arcanon: STICK,
   'phosphor-deep': [['← → ↑ ↓', 'Walk, or choose a line'], ['Space', 'Act: go in, take, or choose'], ['SELECT', 'Back to the title. The adventure is lost'], ['RESET', 'A new adventure. Everything not saved in a password is lost'], ['Left switch', 'A: monsters hit harder'], ['Right switch', 'A: you heal half as fast']],
   'many-worlds': [['← →', 'Turn through the worlds, or pick an answer'], ['Space', 'Play this world, or commit this answer'], ['SELECT', 'Leave a run']],
   'stella-was-alone': [['← →', 'Move the shape you control'], ['Space', 'Jump. On the title, start. On her thoughts, go on'], ['↓ with Space', 'Change shape, when there are two']],
@@ -87,8 +89,8 @@ async function controls(c, page) {
 }
 const plain = (s) => text(s.replace(/&larr;/g, '←').replace(/&rarr;/g, '→').replace(/&uarr;/g, '↑').replace(/&darr;/g, '↓').replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&deg;/g, '°').replace(/&nbsp;/g, ' ')), name = (k) => k.replace(/^(SELECT|Shift\+Space)$/, 'F1, Select').replace(/^(RESET|Shift\+Enter)$/, 'F2, Reset').replace(/^Arrows$/, '← → ↑ ↓');
 // These are type 3E, as their own pages say. The emulator works out the others for itself.
-const BIG = new Set(['last-spur', 'wake-diver', 'phosphor-deep', 'please-go-on', 'many-worlds', 'still-life', 'agar', 'hands-on-ai-lab', 'hands-on-security-lab', 'hands-on-algorithms-lab', 'hands-on-ca-lab', 'numeron', 'astron', 'lot-and-block', 'stake-and-claim', 'county-seat', 'mawkin', 'long-haul', 'cut-and-fill', 'collateral']), carts = [], missing = [], art = fs.mkdtempSync(os.tmpdir() + '/labels-') + '/';
-const picture = (c, from) => execFileSync('magick', [decodeURI(from.pathname), ...(/hero/.test(c.art) ? [] : c.art ? crop(c.art) : ['-filter', 'point']), '-resize', c.art ? '360x270^' : '360x270!', '-gravity', 'center', '-extent', '360x270', '-strip', art + c.id + '.png']);
+const BIG = new Set(['last-spur', 'wake-diver', 'phosphor-deep', 'please-go-on', 'many-worlds', 'still-life', 'agar', 'hands-on-ai-lab', 'hands-on-security-lab', 'hands-on-algorithms-lab', 'hands-on-ca-lab', 'numeron', 'astron', 'arcanon', 'lot-and-block', 'stake-and-claim', 'county-seat', 'mawkin', 'long-haul', 'cut-and-fill', 'collateral']), carts = [], missing = [], art = fs.mkdtempSync(os.tmpdir() + '/labels-') + '/';
+const picture = (c, from) => execFileSync('magick', [decodeURI(from.pathname), ...(/hero|fool/.test(c.art) ? [] : c.art ? crop(c.art) : ['-filter', 'point']), '-resize', c.art ? '360x270^' : '360x270!', '-gravity', 'center', '-extent', '360x270', '-strip', art + c.id + '.png']);
 for (const [, head, body] of page.matchAll(/<a class="game(?: soon)?"([^>]*)>([\s\S]*?)<\/a>/g)) {
   const a = (n) => text(head.match(new RegExp(`\\b${n}="([^"]*)"`))?.[1]), pic = body.match(/<img[^>]*src="([^"]+)"/)?.[1], name = text(body.match(/class="game-name">([\s\S]*?)<\/span>/)?.[1]), url = a('href');
   if (!name || !pic || !(['now', 'early'].includes(a('data-status')) || CARTS[name]) || /patcher|title-cart/.test(url)) continue;
