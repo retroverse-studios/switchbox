@@ -788,15 +788,15 @@
  {
   "id": "pick-and-mix",
   "name": "Pick & Mix",
-  "line": "A party game: twelve small games, with a podium after each. One player, or two: the second uses B. An early build.",
+  "line": "A party game: twelve small games, with a podium after each. One to four players: the second uses B, and a friend can share a stick. An early build.",
   "page": "https://pick-and-mix.retroverse.studio/",
   "manual": "https://pick-and-mix.retroverse.studio/manual.html",
   "rom": "https://pick-and-mix.retroverse.studio/pick-and-mix.a26",
   "genre": [
    "arcade"
   ],
-  "players": "1 2",
-  "tags": "party game mini-games minigames sweets lolly toffee jelly baby allsort podium medals board game friends family hot potato shoot-out duck shoot 32K F4 box labels one or two players 1 player 2 players two-player multiplayer early release early build manual instructions to print printable ",
+  "players": "1 2 3 4",
+  "tags": "party game mini-games minigames sweets lolly toffee jelly baby allsort podium medals board game friends family hot potato shoot-out duck shoot 32K F4SC box labels one to four players 1 player 2 players 3 players 4 players two-player four-player Quadtari multiplayer early release early build manual instructions to print printable ",
   "keys": [
    [
     "Space",
@@ -807,12 +807,16 @@
     "Toffee, the right player: join in, and play"
    ],
    [
+    "↑",
+    "On the title, once you are in: a friend joins on your stick. ↓ takes them out again"
+   ],
+   [
     "← →",
     "On the title, change the setting that is lit: the bag, how many games, or the level"
    ],
    [
     "↑ ↓",
-    "On the title, the setting before or after"
+    "On the title, before you join: the setting before or after"
    ],
    [
     "F1, Select",
