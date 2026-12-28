@@ -339,10 +339,10 @@
  {
   "id": "phosphor-deep",
   "name": "Phosphor Deep",
-  "line": "A roguelike in green phosphor text. Take a shard from each of six dungeons, then go down into the Deep.",
+  "line": "A roguelike drawn in letters, green at the top and red at the bottom. Take a shard from each of six dungeons, then go down into the Deep.",
   "page": "https://phosphor-deep.retroverse.studio/",
   "manual": "manuals/phosphor-deep.html",
-  "rom": "https://phosphor-deep.retroverse.studio/downloads/phosphor-deep-prototype-9.bin",
+  "rom": "https://phosphor-deep.retroverse.studio/downloads/phosphor-deep-prototype-10.bin",
   "type": "bankswitch_3E",
   "genre": [
    "adventure"
