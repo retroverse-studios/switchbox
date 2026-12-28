@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>phosphor-deep: the manual</title><link rel="stylesheet" href="manual.css"><main><h1 id="phosphor-deep">Phosphor Deep</h1>
 <p>A roguelike for the Atari 2600. One player.</p>
-<p>This manual is for prototype 10, the first with a colour for each
-part of the screen.</p>
+<p>This manual is for prototype 11, the first whose heroes can have a
+report.</p>
 <h2 id="1-the-phosphor">1. The Phosphor</h2>
 <p>Long ago something fell out of the sky and buried itself under the
 Ember Waste. It is still down there. The people who live near the pit
@@ -31,10 +31,11 @@ plays it with nothing to install.</li>
 </ul>
 <p>One joystick. The game also uses the console's switches, all of them
 optional (section 15).</p>
-<p>The cartridge holds 32K of program and 11K of memory in 1K banks: one
-for the picture, one for each floor of a dungeon and one for the
-colours, so a floor stays as you left it. There is no processor in the
-cartridge. The console's own 6507 does everything.</p>
+<p>The cartridge holds 32K of program and 12K of memory in 1K banks: one
+for the picture, one for each floor of a dungeon, one for the colours
+and one for what your hero has done, so a floor stays as you left it.
+There is no processor in the cartridge. The console's own 6507 does
+everything.</p>
 <h2 id="3-the-title">3. The title</h2>
 <p>Push the stick up and down to choose, and press the button.</p>
 <table>
@@ -268,6 +269,9 @@ home heals you to your most hit points. The dungeon gets its flag. Under
 the chart, where its floors were, you see its password.</p>
 <pre><code>PASSWORD: 93E5 ZSZR</code></pre>
 <p>Write it down. Section 19 has room for it.</p>
+<p>The line above it says FIRE AGAIN FOR A REPORT. Press the button once
+more and the game draws a square code for your phone, with everything
+your hero has done so far. Section 17 says what is in it.</p>
 <h2 id="12-passwords">12. Passwords</h2>
 <p>A password is eight letters and digits. It holds the dungeons you
 have conquered, your most hit points, your attack and defence, and your
@@ -523,12 +527,42 @@ Each shard you carry beyond the four that opened the Deep holds back the
 dead, and fewer wraiths rise.</p>
 <p>Climb out of the first floor with the Phosphor and the game is won.
 There is no password after that, because there is nothing left to do but
-tell someone.</p>
+tell someone. Push the stick right and the game helps you do that too
+(section 17).</p>
 <h2 id="17-death">17. Death</h2>
 <p>At 0 hit points you die, wherever you are, and there is no saving it.
 A tombstone shows how deep you got, how much gold you died with, and
 what killed you. Press the button and a new adventure begins, with
 nothing conquered. That is what the passwords are for.</p>
+<h3 id="a-report-of-your-hero">A report of your hero</h3>
+<p>At the tombstone, or when you are home with the Phosphor, push the
+stick right. The game draws a square code, which takes about two
+seconds. Point your phone's camera at it and a page opens:</p>
+<ul>
+<li>a gravestone with who killed you and where, or the way out into the
+daylight;</li>
+<li>the floor you fell on, as far as you had seen it. A button shows the
+rest: the potion in the next room, and what was asleep there;</li>
+<li>every floor of that dungeon, as you had seen it on the way, with how
+many of its rooms you went into;</li>
+<li>the password you last had, to go back with;</li>
+<li>the road you took, how long each dungeon was, and how close it
+came;</li>
+<li>what you killed;</li>
+</ul>
+<p>The floors of the Phosphor Deep are new every time, so nobody else
+will ever walk yours.</p>
+<p>You can name the hero, print the page, and save it. Saved heroes stay
+in your own browser. The code holds the game and nothing about you.</p>
+<p>Press the button, or push the stick left, to go back to the
+tombstone. A hero still on the road can have a report too: on the map,
+press the button on a conquered dungeon for its password, and again for
+the code.</p>
+<p>A password holds the hero, but not the adventure. After CONTINUE, a
+report counts from that password on.</p>
+<p>To see one without playing, open <a
+href="https://reports.retroverse.studio/phosphor-deep/samples.html" target="_blank" rel="noopener">https://reports.retroverse.studio/phosphor-deep/samples.html</a>.
+A program played those heroes.</p>
 <h2 id="18-hints">18. Hints</h2>
 <ul>
 <li>Rest before you go down. A floor's first room can hold
