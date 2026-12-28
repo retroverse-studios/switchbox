@@ -796,7 +796,7 @@
    "arcade"
   ],
   "players": "1 2",
-  "tags": "party game mini-games minigames sweets lolly toffee jelly baby allsort podium medals board game friends family hot potato shoot-out duck shoot 16K F6 box labels one or two players 1 player 2 players two-player multiplayer early release early build manual instructions to print printable ",
+  "tags": "party game mini-games minigames sweets lolly toffee jelly baby allsort podium medals board game friends family hot potato shoot-out duck shoot 32K F4 box labels one or two players 1 player 2 players two-player multiplayer early release early build manual instructions to print printable ",
   "keys": [
    [
     "Space",
@@ -808,15 +808,15 @@
    ],
    [
     "← →",
-    "On the title, choose the games"
+    "On the title, change the setting that is lit: the bag, how many games, or the level"
    ],
    [
     "↑ ↓",
-    "On the title, easy, normal or hard"
+    "On the title, the setting before or after"
    ],
    [
     "F1, Select",
-    "On the title, the next choice of games"
+    "On the title, the next bag"
    ],
    [
     "F2, Reset",
