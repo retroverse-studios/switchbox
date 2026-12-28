@@ -445,46 +445,6 @@
   ]
  },
  {
-  "id": "mawkin",
-  "name": "Mawkin",
-  "line": "A frightening game in the first person. Hold the button and your eyes are open: you can see it, and it can't move.",
-  "page": "https://mawkin.retroverse.studio/",
-  "manual": "https://mawkin.retroverse.studio/manual.html",
-  "rom": "https://mawkin.retroverse.studio/mawkin.bin",
-  "type": "bankswitch_3E",
-  "genre": [
-   "adventure"
-  ],
-  "players": "1",
-  "tags": "horror scary frightening ghost monster haunted scarecrow scarecrows field farm farmhouse mist fog night dark key pockets first person sound recorded audio listen headphones blink eyes stealth 128K 3E box labels one player 1 player single player solo early release early build manual instructions to print printable ",
-  "keys": [
-   [
-    "Hold Space",
-    "Eyes open, for about six seconds at most"
-   ],
-   [
-    "Let go",
-    "Eyes shut. Listen"
-   ],
-   [
-    "← →",
-    "Turn, with your eyes open"
-   ],
-   [
-    "↑",
-    "A step forward. Against a scarecrow, go through its pockets. At the door, go in if you have the key"
-   ],
-   [
-    "↓",
-    "A step back, still looking ahead"
-   ],
-   [
-    "F2, Reset",
-    "Back to the title"
-   ]
-  ]
- },
- {
   "id": "stella-was-alone",
   "name": "Stella Was Alone",
   "line": "Stella wakes alone, a red rectangle in a black room. She can walk and she can jump.",
@@ -710,24 +670,24 @@
   "tags": "learning education teaching cyber security password cracking firewall rules cipher code breaking alerts attacker 128K 3E one player 1 player single player solo manual instructions ",
   "keys": [
    [
-    "↑ ↓",
-    "Choose a room"
+    "← → ↑ ↓",
+    "Walk the map, choose a room, or turn the room's knobs"
    ],
    [
     "Space",
-    "Go in, and start it. The bottom line says what else it does"
+    "Open a region's list of rooms, go in, and what the room says"
    ],
    [
-    "← → ↑ ↓",
-    "Move, or turn the room's knobs"
+    "←",
+    "On a list, back to the map"
    ],
    [
     "F1, Select",
-    "Back to the menu"
+    "Back to the map"
    ],
    [
     "F2, Reset",
-    "The room from the start"
+    "The room from the start. On the map, start again"
    ]
   ]
  },
@@ -782,7 +742,7 @@
   "keys": [
    [
     "↑ ↓ ← →",
-    "The stick. Choose a room, move a room's cursor"
+    "The stick. Walk the map, choose a room, move a room's cursor"
    ],
    [
     "Space",
@@ -790,7 +750,7 @@
    ],
    [
     "F1, Select",
-    "SELECT: back to the menu"
+    "SELECT: back to the map"
    ],
    [
     "F2, Reset",
@@ -908,7 +868,7 @@
    "arcade"
   ],
   "players": "1 2",
-  "tags": "numerology numbers fortune teller telling machine penny arcade carnival fairground birthday birth date name life path tarot planets match friend compatibility party toy robot 64K 3E QR code phone report box labels one or two players 1 player 2 players manual instructions to print printable ",
+  "tags": "fortune machines series numerology numbers fortune teller telling machine penny arcade carnival fairground birthday birth date name life path tarot planets match friend compatibility party toy robot 64K 3E QR code phone report box labels one or two players 1 player 2 players manual instructions to print printable ",
   "keys": [
    [
     "↑ ↓",
@@ -925,6 +885,10 @@
    [
     "Hold Space",
     "For a second: go back"
+   ],
+   [
+    "↓",
+    "On the title screen: how it works, on one page. Down again: a code that opens the manual on a phone"
    ],
    [
     "F2, Reset",
@@ -945,7 +909,7 @@
    "arcade"
   ],
   "players": "1 2",
-  "tags": "astrology zodiac star signs star sign horoscope birth chart natal wheel sun moon planets mercury venus mars jupiter saturn uranus neptune pluto stargazer telescope birthday birth date match friend compatibility synastry party toy 64K 3E QR code phone report box labels one or two players 1 player 2 players manual instructions to print printable early release early build ",
+  "tags": "fortune machines series astrology zodiac star signs star sign horoscope birth chart natal wheel sun moon planets mercury venus mars jupiter saturn uranus neptune pluto stargazer telescope birthday birth date match friend compatibility synastry party toy 64K 3E QR code phone report box labels one or two players 1 player 2 players manual instructions to print printable early release early build ",
   "keys": [
    [
     "↑ ↓",
@@ -962,6 +926,10 @@
    [
     "Hold Space",
     "For a second, on the wheel or a page: a friend, or another date"
+   ],
+   [
+    "↓",
+    "On the title screen: how it works, on one page. Down again: a code that opens the manual on a phone"
    ],
    [
     "F2, Reset",
@@ -981,11 +949,15 @@
    "arcade"
   ],
   "players": "1",
-  "tags": "tarot cards deck pack major arcana reading spread fortune teller telling question yes or no shuffle fool death tower sun moon party toy 64K 3E one player 1 player single player solo early release early build ",
+  "tags": "fortune machines series tarot cards deck pack major minor arcana wands cups swords pentacles QR code phone report box labels poster printable print and cut out reading spread fortune teller telling question yes or no shuffle fool death tower sun moon party toy 128K 3E one player 1 player single player solo early release early build ",
   "keys": [
    [
     "← →",
-    "Choose a spread, then a card"
+    "On the title screen, choose your reader. At the table, choose a spread, then a card"
+   ],
+   [
+    "↑ ↓",
+    "Before you shuffle, all 78 cards or just the 22 famous ones"
    ],
    [
     "Hold Space",
@@ -997,7 +969,11 @@
    ],
    [
     "↑ ↓",
-    "At the end, choose a card to look at again"
+    "At the end, choose a card to look at again, or send the reading to a phone"
+   ],
+   [
+    "↓",
+    "On the title screen: how it works, on one page. Down again: a code that opens the manual on a phone"
    ],
    [
     "F2, Reset",
@@ -1567,6 +1543,46 @@
    [
     "On LET SEA IN",
     "Press Space when you are ready. There is no clock"
+   ]
+  ]
+ },
+ {
+  "id": "mawkin",
+  "name": "Mawkin",
+  "line": "A frightening game in the first person. Hold the button and your eyes are open: you can see it, and it can't move.",
+  "page": "https://mawkin.retroverse.studio/",
+  "manual": "https://mawkin.retroverse.studio/manual.html",
+  "rom": "https://mawkin.retroverse.studio/mawkin.bin",
+  "type": "bankswitch_3E",
+  "genre": [
+   "adventure"
+  ],
+  "players": "1",
+  "tags": "horror scary frightening ghost monster haunted scarecrow scarecrows field farm farmhouse mist fog night dark key pockets first person sound recorded audio listen headphones blink eyes stealth 128K 3E box labels one player 1 player single player solo on the way coming soon unfinished manual instructions to print printable ",
+  "keys": [
+   [
+    "Hold Space",
+    "Eyes open, for about six seconds at most"
+   ],
+   [
+    "Let go",
+    "Eyes shut. Listen"
+   ],
+   [
+    "← →",
+    "Turn, with your eyes open"
+   ],
+   [
+    "↑",
+    "A step forward. Against a scarecrow, go through its pockets. At the door, go in if you have the key"
+   ],
+   [
+    "↓",
+    "A step back, still looking ahead"
+   ],
+   [
+    "F2, Reset",
+    "Back to the title"
    ]
   ]
  },

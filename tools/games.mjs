@@ -61,7 +61,7 @@ function manual(c, page) {
   fs.mkdirSync(new URL('../site/manuals/', import.meta.url), { recursive: true }); fs.writeFileSync(new URL(`../site/manuals/${c.id}.html`, import.meta.url), `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${c.id}: the manual</title><link rel="stylesheet" href="manual.css"><main>${body}</main></html>\n`); return `manuals/${c.id}.html`;
 }
 // Controls: the table on the game's own page, or these, from its manual.
-const LAB = [['↑ ↓', 'Choose a room'], ['Space', 'Go in, and start it. The bottom line says what else it does'], ['← → ↑ ↓', 'Move, or turn the room\'s knobs'], ['SELECT', 'Back to the menu'], ['RESET', 'The room from the start']];
+const LAB = [['← → ↑ ↓', 'Walk the map, choose a room, or turn the room\'s knobs'], ['Space', 'Open a region\'s list of rooms, go in, and what the room says'], ['←', 'On a list, back to the map'], ['SELECT', 'Back to the map'], ['RESET', 'The room from the start. On the map, start again']];
 const STICK = (t) => t.map(([k, v]) => [{ 'Up, down': '↑ ↓', 'Left, right': '← →', Up: '↑', Down: '↓', Fire: 'Space', 'Hold fire': 'Hold Space' }[k] ?? k, v]);
 const KEYS = {
   'last-spur': (t) => t.map(([k, v]) => (/^RESET/.test(k) ? ['RESET', 'Return to the title'] : [k, v])),
