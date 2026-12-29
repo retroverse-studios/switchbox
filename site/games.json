@@ -1064,6 +1064,43 @@
   ]
  },
  {
+  "id": "sablon",
+  "name": "SABLON",
+  "set": "fortune",
+  "line": "A geomancy toy. Ask a yes or no question and tap marks in the sand without counting them.",
+  "page": "https://sablon-2600.retroverse.studio/",
+  "manual": "https://sablon-2600.retroverse.studio/manual.html",
+  "rom": "https://sablon-2600.retroverse.studio/sablon.bin",
+  "type": "bankswitch_3E",
+  "genre": [
+   "arcade"
+  ],
+  "players": "1",
+  "tags": "fortune machines series geomancy geomantic figures sand marks dots odd even judge witness shield chart ilm al-raml Arabic divination fortune teller telling question yes or no jerboa desert party toy 32K 3E QR code phone report box labels poster printable one player 1 player single player solo manual instructions to print early release early build ",
+  "keys": [
+   [
+    "Space",
+    "Poke a mark in the sand. Stop, and the row ends by itself. In the sums, stop and go on. In the reading, turn the page"
+   ],
+   [
+    "Hold →",
+    "In the sand, have the marks made for you"
+   ],
+   [
+    "← →",
+    "On the title, who pokes the sand. In the sums and the reading, back and on"
+   ],
+   [
+    "↓",
+    "On the title, how it works. Again: a code that opens the manual on a phone"
+   ],
+   [
+    "F2, Reset",
+    "Back to the title"
+   ]
+  ]
+ },
+ {
   "id": "keepers-arcade",
   "name": "Keepers: Arcade",
   "short": "Arcade",

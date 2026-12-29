@@ -135,3 +135,5 @@ Channel 8 is now called Fine cells. The look is our own program, inspired by Mov
 **Came back.** That drawer, with ARCANON new to the shelf. Shelves that people have already changed keep NUMERON and ASTRON where they are. Pick & Mix's line now says twelve games.
 
 **2026-12-29.** Twenty-Seven Fields has a manual, and it lies beside the cartridge. HEXON and ESPERON were on the RetroVerse 2600 page and not on the shelf here. Michael said yes to adding them, so The Fortune Machines drawer has five.
+
+**SABLON, 2026-12-29.** It came out from under its dust sheet, and Michael said yes to a place on the shelf. The Fortune Machines drawer has six.
