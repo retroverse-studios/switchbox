@@ -1592,11 +1592,15 @@
    ],
    [
     "Space",
-    "Fire, when the rival is there. When it is not, open or close the map"
+    "Start. Fire, when the rival is there. When it is not, open or close the map"
+   ],
+   [
+    "Hold Space",
+    "As the map opens: back to the title"
    ],
    [
     "F2, Reset",
-    "Start again"
+    "Back to the title"
    ]
   ]
  },
