@@ -1708,6 +1708,37 @@
   ]
  },
  {
+  "id": "cart-of-memories",
+  "name": "Cart of Memories",
+  "line": "A photo album with a song: fifteen pictures of a made-up family, in time with the music. Made with Picture Cart.",
+  "smooth": true,
+  "warn": "If flashing affects you, leave this on the shelf. It flickers on a real console, and this television smooths most of that away.",
+  "how": "Left and right turn the pages, and Space holds one.",
+  "go": "Make one like it",
+  "page": "https://picture-cart.retroverse.studio/#album",
+  "rom": "https://picture-cart.retroverse.studio/album/cart-of-memories.bin",
+  "genre": [
+   "music"
+  ],
+  "players": "1",
+  "tags": "photo album photos photographs pictures slideshow family memories song music Third Voice Picture Cart 512K 3E one player 1 player",
+  "type": "bankswitch_3E",
+  "keys": [
+   [
+    "← →",
+    "The page before, or after. The pictures are then out of step with the song"
+   ],
+   [
+    "Space",
+    "Hold this page. Again lets it go"
+   ],
+   [
+    "F2, Reset",
+    "The first page"
+   ]
+  ]
+ },
+ {
   "id": "two-voices-christmas",
   "name": "Two Voices: Christmas",
   "short": "Christmas",
