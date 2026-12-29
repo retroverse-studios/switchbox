@@ -1472,6 +1472,10 @@
     "Choose the tool: house, shop, works, hall"
    ],
    [
+    "Space held, down for a second",
+    "Asks whether you concede. Let go, then down is yes and Space is no"
+   ],
+   [
     "Second player",
     "I J K L to move and B to fire"
    ],
