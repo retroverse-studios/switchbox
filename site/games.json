@@ -947,6 +947,7 @@
   "set": "fortune",
   "line": "A tarot toy. Think of a question, hold the button while the cards shuffle, then turn over one, three or five and read what each says there.",
   "page": "https://arcanon-2600.retroverse.studio/",
+  "manual": "https://arcanon-2600.retroverse.studio/manual.html",
   "rom": "https://arcanon-2600.retroverse.studio/arcanon.bin",
   "type": "bankswitch_3E",
   "genre": [
