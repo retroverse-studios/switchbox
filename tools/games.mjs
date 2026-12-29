@@ -41,7 +41,7 @@ const CARTS = {
   'Long Haul': [{ id: 'long-haul', rom: 'long-haul.bin', line: 'Cross a large universe at the speed of ships: plot a course, trade, and watch the news age as it travels. Unfinished, with no story yet.' }],
   'Twenty-Seven Fields': [{ id: 'twenty-seven-fields', rom: 'twenty-seven-fields.bin', line: 'A country to cross by tank, where the war starts again at every bell. A test, with nine places and one errand.' }],
   'Mind the Walls': [{ id: 'mind-the-walls', rom: 'nine-rooms.bin', line: 'A building where every room you leave is rebuilt behind you. A test, with nine rooms and no story yet.' }],
-  'Pick & Mix': [{ id: 'pick-and-mix', rom: 'pick-and-mix.a26', line: 'A party game: twelve small games, with a podium after each. One to four players: the second uses B, and a friend can share a stick. An early build.', art: 'pick-and-mix/site/print/label-front-small.jpg' }],
+  'Pick & Mix': [{ id: 'pick-and-mix', rom: 'pick-and-mix.a26', line: 'A party game: twelve small games, with a podium after each, or a board to play them on. One to four players: the second uses B, and a friend can share a stick. An early build.', art: 'pick-and-mix/site/print/label-front-small.jpg' }],
   'Cut & Fill': [{ id: 'cut-and-fill', rom: 'tide-test.bin', line: 'Goats, cubes and a rising sea. Dig at low tide, hold at high tide, and keep the water off the grass. Unfinished: this is the tide test.' }],
   Collateral: [{ id: 'collateral', rom: 'downloads/collateral.bin', line: 'You owe the bank for the ship. Trade between the ports, and pay off the loan. Unfinished, with no story yet.' }],
   'County Seat': [{ id: 'county-seat', rom: 'county-seat.bin', art: 'county-seat/site/print/label-front-small.jpg' }],
