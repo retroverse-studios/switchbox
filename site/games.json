@@ -986,6 +986,84 @@
   ]
  },
  {
+  "id": "hexon",
+  "name": "HEXON",
+  "set": "fortune",
+  "line": "An I Ching toy. Think of a question and throw three coins, six times.",
+  "page": "https://hexon-2600.retroverse.studio/",
+  "manual": "https://hexon-2600.retroverse.studio/manual.html",
+  "rom": "https://hexon-2600.retroverse.studio/hexon.bin",
+  "type": "bankswitch_3E",
+  "genre": [
+   "arcade"
+  ],
+  "players": "1",
+  "tags": "fortune machines series I Ching iching yijing book of changes hexagram hexagrams 64 figures coins coin toss throw divination fortune teller telling question landscape landscapes yin yang party toy 128K 3E QR code phone report box labels booklet one player 1 player single player solo manual instructions to print printable early release early build ",
+  "keys": [
+   [
+    "Hold Space",
+    "Shake the coins. Let go to throw them"
+   ],
+   [
+    "Space",
+    "Turn the page"
+   ],
+   [
+    "← →",
+    "On the title and while you read, choose the words"
+   ],
+   [
+    "↑",
+    "At the end, send the reading to your phone"
+   ],
+   [
+    "↓",
+    "On the title, how it works. Again: a code that opens the manual on a phone"
+   ],
+   [
+    "F2, Reset",
+    "A new question"
+   ]
+  ]
+ },
+ {
+  "id": "esperon",
+  "name": "ESPERON",
+  "set": "fortune",
+  "line": "Thirty-six cards with one plain picture each, and two ways to use them. Shuffle them, find your own and read the eight around it, in pairs.",
+  "page": "https://esperon-2600.retroverse.studio/",
+  "manual": "https://esperon-2600.retroverse.studio/manual.html",
+  "rom": "https://esperon-2600.retroverse.studio/esperon.bin",
+  "type": "bankswitch_3E",
+  "genre": [
+   "arcade"
+  ],
+  "players": "1 2",
+  "tags": "fortune machines series Lenormand cards petit lenormand deck pack fox ship letter key oracle Game of Hope Spiel der Hoffnung board game dice race pot fortune teller telling question party toy 64K 3E QR code phone report box labels booklet poster printable print and cut out one or two players 1 player 2 players manual instructions to print early release early build ",
+  "keys": [
+   [
+    "Hold Space",
+    "Shuffle the cards, or shake the dice. Let go to deal or throw"
+   ],
+   [
+    "Space",
+    "Turn the page, or take the move"
+   ],
+   [
+    "← →",
+    "Pages back and on, choices, and which die to move by"
+   ],
+   [
+    "↓",
+    "On the title, how it works. Again: a code that opens the manual on a phone"
+   ],
+   [
+    "F2, Reset",
+    "Back to the title"
+   ]
+  ]
+ },
+ {
   "id": "keepers-arcade",
   "name": "Keepers: Arcade",
   "short": "Arcade",

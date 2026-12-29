@@ -31,6 +31,8 @@ const CARTS = {
   NUMERON: [{ id: 'numeron', set: 'fortune', rom: 'numeron.bin', art: 'numeron-2600/site/print/label-front-small.jpg' }],
   ASTRON: [{ id: 'astron', set: 'fortune', rom: 'astron.bin', art: 'astron-2600/site/print/label-front-small.jpg' }],
   ARCANON: [{ id: 'arcanon', set: 'fortune', rom: 'arcanon.bin', art: 'arcanon-2600/site/assets/fool.jpg' }],
+  HEXON: [{ id: 'hexon', set: 'fortune', rom: 'hexon.bin', art: 'hexon-2600/site/print/label-front-small.jpg' }],
+  ESPERON: [{ id: 'esperon', set: 'fortune', rom: 'esperon.bin', art: 'esperon-2600/site/print/label-front-small.jpg' }],
   Arcade: [keep('arcade', 'arcade')], Junction: [keep('junction', 'line')], Paddock: [keep('paddock', 'park')], Roadside: [keep('roadside', 'road')], Island: [keep('island', 'island')], Airfield: [keep('airfield', 'field')],
   'Lot & Block': [{ id: 'lot-and-block', rom: 'lot-and-block.bin', art: 'lot-and-block/site/print/label-front-small.jpg' }],
   'Stake & Claim': [{ id: 'stake-and-claim', rom: 'stake-and-claim.bin', art: 'stake-and-claim/art/hero-7.png' }],
@@ -73,6 +75,8 @@ const KEYS = {
   'mind-the-walls': [['← → ↑ ↓', 'Walk'], ['Stand still', 'Beside a robot, for about five seconds: the room holds still'], ['RESET', 'Start again']],
   'pick-and-mix': [['Space', 'Lolly, the left player: join in, and play'], ['B', 'Toffee, the right player: join in, and play'], ['↑', 'On the title, once you are in: a friend joins on your stick. ↓ takes them out again'], ['← →', 'On the title, change the setting that is lit: the bag, how many games, or the level'], ['↑ ↓', 'On the title, before you join: the setting before or after'], ['SELECT', 'On the title, the next bag'], ['RESET', 'Back to the title']],
   numeron: STICK, astron: STICK, arcanon: STICK,
+  hexon: [['Hold Space', 'Shake the coins. Let go to throw them'], ['Space', 'Turn the page'], ['← →', 'On the title and while you read, choose the words'], ['↑', 'At the end, send the reading to your phone'], ['↓', 'On the title, how it works. Again: a code that opens the manual on a phone'], ['RESET', 'A new question']],
+  esperon: [['Hold Space', 'Shuffle the cards, or shake the dice. Let go to deal or throw'], ['Space', 'Turn the page, or take the move'], ['← →', 'Pages back and on, choices, and which die to move by'], ['↓', 'On the title, how it works. Again: a code that opens the manual on a phone'], ['RESET', 'Back to the title']],
   'phosphor-deep': [['← → ↑ ↓', 'Walk, or choose a line'], ['Space', 'Act: go in, take, or choose'], ['SELECT', 'Back to the title. The adventure is lost'], ['RESET', 'A new adventure. Everything not saved in a password is lost'], ['Left switch', 'A: monsters hit harder'], ['Right switch', 'A: you heal half as fast']],
   'many-worlds': [['← →', 'Turn through the worlds, or pick an answer'], ['Space', 'Play this world, or commit this answer'], ['SELECT', 'Leave a run']],
   'stella-was-alone': [['← →', 'Move the shape you control'], ['Space', 'Jump. On the title, start. On her thoughts, go on'], ['↓ with Space', 'Change shape, when there are two']],
@@ -89,7 +93,7 @@ async function controls(c, page) {
 }
 const plain = (s) => text(s.replace(/&larr;/g, '←').replace(/&rarr;/g, '→').replace(/&uarr;/g, '↑').replace(/&darr;/g, '↓').replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&deg;/g, '°').replace(/&nbsp;/g, ' ')), name = (k) => k.replace(/^(SELECT|Shift\+Space)$/, 'F1, Select').replace(/^(RESET|Shift\+Enter)$/, 'F2, Reset').replace(/^Arrows$/, '← → ↑ ↓');
 // These are type 3E, as their own pages say. The emulator works out the others for itself.
-const BIG = new Set(['last-spur', 'wake-diver', 'phosphor-deep', 'please-go-on', 'many-worlds', 'still-life', 'agar', 'hands-on-ai-lab', 'hands-on-security-lab', 'hands-on-algorithms-lab', 'hands-on-ca-lab', 'numeron', 'astron', 'arcanon', 'lot-and-block', 'stake-and-claim', 'county-seat', 'mawkin', 'long-haul', 'cut-and-fill', 'collateral']), carts = [], missing = [], art = fs.mkdtempSync(os.tmpdir() + '/labels-') + '/';
+const BIG = new Set(['last-spur', 'wake-diver', 'phosphor-deep', 'please-go-on', 'many-worlds', 'still-life', 'agar', 'hands-on-ai-lab', 'hands-on-security-lab', 'hands-on-algorithms-lab', 'hands-on-ca-lab', 'numeron', 'astron', 'arcanon', 'hexon', 'esperon', 'lot-and-block', 'stake-and-claim', 'county-seat', 'mawkin', 'long-haul', 'cut-and-fill', 'collateral']), carts = [], missing = [], art = fs.mkdtempSync(os.tmpdir() + '/labels-') + '/';
 const picture = (c, from) => execFileSync('magick', [decodeURI(from.pathname), ...(/hero|fool/.test(c.art) ? [] : c.art ? crop(c.art) : ['-filter', 'point']), '-resize', c.art ? '360x270^' : '360x270!', '-gravity', 'center', '-extent', '360x270', '-strip', art + c.id + '.png']);
 for (const [, head, body] of page.matchAll(/<a class="game(?: soon)?"([^>]*)>([\s\S]*?)<\/a>/g)) {
   const a = (n) => text(head.match(new RegExp(`\\b${n}="([^"]*)"`))?.[1]), pic = body.match(/<img[^>]*src="([^"]+)"/)?.[1], name = text(body.match(/class="game-name">([\s\S]*?)<\/span>/)?.[1]), url = a('href');
