@@ -7,10 +7,11 @@ const keys = new EventTarget(), KEY = { left: 37, right: 39, up: 38, down: 40, f
 const next = (f) => (chain = chain.catch(() => {}).then(f));
 export const screen = canvas, isRunning = () => running;
 export const press = (name, down) => { const e = new Event(down ? 'keydown' : 'keyup'); Object.assign(e, { keyCode: KEY[name], shiftKey: false, ctrlKey: false, altKey: false }); keys.dispatchEvent(e); };
+// The emulator plugs paddles in unless it is told not to, and Pick & Mix looks for them: `knobs` false says there are none.
 // Our games draw an NTSC picture, which starts sooner than PAL and SECAM expect. Without a first line for them the top is cut off.
-export const start = (bytes, type, volume, sw, standard = 'ntsc', ours = false) => next(async () => {
+export const start = (bytes, type, volume, sw, standard = 'ntsc', ours = false, knobs = true) => next(async () => {
   s ??= new Stellerator(canvas, 'emulator-worker.js', { keyboardTarget: keys, fullscreenViaKeyboard: false, pauseViaKeyboard: false, resetViaKeyboard: false, enableGamepad: true, enableTouch: false, tvEmulation: 'composite', scalingMode: 'qis', phosphorLevel: 0.5, scanlineLevel: 0 });
-  s.setVolume(volume); const state = await s.run(bytes, standard, { ...(type && { cartridgeType: type }), ...(ours && standard !== 'ntsc' && { frameStart: 20 }) }); if (state === 'error') throw s.lastError() ?? new Error('The cartridge would not start.'); running = true; s.resize(); for (const k of ['color', 'left', 'right']) flip(k, sw[k]);
+  s.setVolume(volume); const state = await s.run(bytes, standard, { ...(type && { cartridgeType: type }), ...(ours && standard !== 'ntsc' && { frameStart: 20 }), ...(knobs || { emulatePaddles: false }) }); if (state === 'error') throw s.lastError() ?? new Error('The cartridge would not start.'); running = true; s.resize(); for (const k of ['color', 'left', 'right']) flip(k, sw[k]);
 });
 export const stop = () => next(async () => { running = false; await s?.stop(); }), pause = () => next(() => running && s.pause()), resume = () => next(() => running && s.resume()), volume = (v) => s?.setVolume(v);
 // Forward on the console: colour, and A (the hard side) on the difficulty switches.
