@@ -337,6 +337,43 @@
   ]
  },
  {
+  "id": "long-haul",
+  "name": "Long Haul",
+  "line": "Cross a large universe at the speed of ships: plot a course, trade, and watch the news age as it travels. Every voyage ends with a report for your phone.",
+  "page": "https://long-haul.retroverse.studio/",
+  "manual": "https://long-haul.retroverse.studio/manual.html",
+  "rom": "https://long-haul.retroverse.studio/long-haul.bin",
+  "type": "bankswitch_3E",
+  "genre": [
+   "adventure",
+   "open-world"
+  ],
+  "players": "1",
+  "tags": "space trader trading ships universe galaxy open world science fiction sci-fi news story mystery robot raiders jobs warp seed QR code phone report 64K 3E SaveKey strategy guide hint book one player 1 player single player solo playable now manual instructions ",
+  "keys": [
+   [
+    "F2, Reset",
+    "Back to the title. RESUME there goes on with your voyage"
+   ],
+   [
+    "← → ↑ ↓",
+    "On the chart, move the cursor. In a quadrant, a port or orbit, step through the choices"
+   ],
+   [
+    "Space",
+    "Fire: jump, look, go into orbit, dock, trade"
+   ],
+   [
+    "F1, Select",
+    "On the chart, step through its four views: chart, danger, news and market"
+   ],
+   [
+    "↑ ↓ in a port",
+    "How many. Fire does it, ← backs out"
+   ]
+  ]
+ },
+ {
   "id": "phosphor-deep",
   "name": "Phosphor Deep",
   "line": "A roguelike drawn in letters, green at the top and red at the bottom. Take a shard from each of six dungeons, then go down into the Deep.",
@@ -1586,42 +1623,6 @@
    [
     "F2, Reset",
     "Back to the title"
-   ]
-  ]
- },
- {
-  "id": "long-haul",
-  "name": "Long Haul",
-  "line": "Cross a large universe at the speed of ships: plot a course, trade, and watch the news age as it travels. Unfinished, with no story yet.",
-  "page": "https://long-haul.retroverse.studio/",
-  "rom": "https://long-haul.retroverse.studio/long-haul.bin",
-  "type": "bankswitch_3E",
-  "genre": [
-   "adventure",
-   "open-world"
-  ],
-  "players": "1",
-  "tags": "space trader trading ships universe galaxy open world science fiction sci-fi news 64K 3E SaveKey one player 1 player single player solo on the way coming soon unfinished ",
-  "keys": [
-   [
-    "F2, Reset",
-    "A new game, from the chart"
-   ],
-   [
-    "← → ↑ ↓",
-    "On the chart, move the cursor. In a quadrant, a port or orbit, step through the choices"
-   ],
-   [
-    "Space",
-    "Fire: jump, look, go into orbit, dock, trade"
-   ],
-   [
-    "F1, Select",
-    "Step the chart's overlays"
-   ],
-   [
-    "↑ ↓ in a port",
-    "How many. Fire does it, ← backs out"
    ]
   ]
  },
