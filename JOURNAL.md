@@ -139,3 +139,5 @@ Channel 8 is now called Fine cells. The look is our own program, inspired by Mov
 **SABLON, 2026-12-29.** It came out from under its dust sheet, and Michael said yes to a place on the shelf. The Fortune Machines drawer has six.
 
 **Cart of Memories, 2026-12-29.** Michael asked whether Picture Cart's new things meant changes here, and said yes to putting its example album on the shelf. It is the first cartridge here that is not a game or a singalong. It shows half of each picture at a time, 30 times a second, so what to know about flashing is said while the cartridge is in your hand, before it can be plugged in. The television also blends the pictures for this one cartridge, which took the change from one frame to the next down to less than a tenth, and got rid of the stripes. *Fire Button* now mentions songs and the tutorial.
+
+**BIORON, 2026-12-31.** The biorhythm machine is finished, with its beginner's book, and Michael asked for it in the drawer with the other fortune machines. The Fortune Machines drawer has seven. The list here is made from the RetroVerse 2600 page, where BIORON had no entry, so it went on that page too.

@@ -1182,6 +1182,55 @@
   ]
  },
  {
+  "id": "bioron",
+  "name": "BIORON",
+  "set": "fortune",
+  "line": "A biorhythm toy, from the 1970s craze. Enter your birthday and three waves come down the screen like a paper printout: body, feelings and mind.",
+  "page": "https://bioron-2600.retroverse.studio/",
+  "manual": "https://bioron-2600.retroverse.studio/manual.html",
+  "rom": "https://bioron-2600.retroverse.studio/bioron.bin",
+  "type": "bankswitch_3E",
+  "genre": [
+   "arcade"
+  ],
+  "players": "1 2",
+  "tags": "fortune machines series biorhythm biorhythms bio rhythm waves cycles 23 28 33 days body feelings mind physical emotional intellectual chart critical days birthday birth date match friend compatibility 1970s seventies fad fortune teller telling party toy 64K 3E QR code phone report box labels poster printable beginner's book diary one or two players 1 player 2 players manual instructions to print early release early build ",
+  "keys": [
+   [
+    "Space",
+    "Drop the coin. With a date, go on. With the chart, read the day in the middle, a page at a time"
+   ],
+   [
+    "Hold Space",
+    "With a date, go back. With the chart, start again with another birthday"
+   ],
+   [
+    "↑ ↓",
+    "Change a date. With the chart, a day back and on"
+   ],
+   [
+    "← →",
+    "On the title, one person or two. With the chart, a month back and on, or with a friend, another wave. In the reading, back and on"
+   ],
+   [
+    "↑",
+    "On the title, the options: picture and sound"
+   ],
+   [
+    "↓",
+    "On the title, how it works. Again: a code that opens the manual on a phone"
+   ],
+   [
+    "F1, Select",
+    "On the title, begin without the coin. With the chart, another birthday"
+   ],
+   [
+    "F2, Reset",
+    "Back to the title"
+   ]
+  ]
+ },
+ {
   "id": "keepers-arcade",
   "name": "Keepers: Arcade",
   "short": "Arcade",
