@@ -1110,6 +1110,7 @@
   "page": "https://keepers.retroverse.studio/arcade/",
   "manual": "https://keepers.retroverse.studio/arcade/manual.html",
   "rom": "https://keepers.retroverse.studio/arcade/arcade.bin",
+  "type": "bankswitch_3E",
   "genre": [
    "management"
   ],
@@ -1135,6 +1136,10 @@
    [
     "On those screens",
     "↑ ↓ choose a line, Space does it, ← → turn the catalogue's pages"
+   ],
+   [
+    "When the game is over",
+    "↑ ↓ choose the report's code or another game, Space does it, and Space comes back from the code"
    ],
    [
     "On the title",
@@ -1500,7 +1505,7 @@
    "strategy"
   ],
   "players": "1",
-  "tags": "space ship captain trader trading ports cargo jobs bank loan debt turn-based science fiction sci-fi 128K 3E one player 1 player single player solo early release early build unfinished ",
+  "tags": "space ship captain trader trading ports cargo jobs bank loan debt turn-based science fiction sci-fi patrol rival cards endings password sound strategy guide box labels poster to print printable 128K 3E one player 1 player single player solo playable now finished manual instructions ",
   "keys": [
    [
     "↑ ↓",
@@ -1516,7 +1521,7 @@
    ],
    [
     "Space",
-    "On the chart: fly to the cursor's sector, if it is next to the ship. On the ship's own sector: dock at a port, or wait a turn"
+    "On the chart: fly to the cursor's sector, or plot a multi-sector course to it (press Space or move the stick to stop mid-course). On the ship's own sector: dock at a port, or wait a turn"
    ],
    [
     "↑ ↓ ← →",
