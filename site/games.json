@@ -1385,6 +1385,7 @@
   "page": "https://keepers.retroverse.studio/roadside/",
   "manual": "https://keepers.retroverse.studio/roadside/manual.html",
   "rom": "https://keepers.retroverse.studio/roadside/road.bin",
+  "type": "bankswitch_3E",
   "genre": [
    "management"
   ],
@@ -1414,6 +1415,10 @@
    [
     "On a page",
     "↑ ↓ choose a line, Space does it"
+   ],
+   [
+    "When the game is over",
+    "↑ ↓ choose the report's code or another game, Space does it, and Space comes back from the code"
    ],
    [
     "On the title",
