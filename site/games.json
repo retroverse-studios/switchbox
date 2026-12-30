@@ -1285,6 +1285,7 @@
   "page": "https://keepers.retroverse.studio/junction/",
   "manual": "https://keepers.retroverse.studio/junction/manual.html",
   "rom": "https://keepers.retroverse.studio/junction/line.bin",
+  "type": "bankswitch_3E",
   "genre": [
    "management"
   ],
@@ -1314,6 +1315,10 @@
    [
     "In the office",
     "↑ ↓ choose a line, Space does it"
+   ],
+   [
+    "When the game is over",
+    "↑ ↓ choose the report's code or another game, Space does it, and Space comes back from the code"
    ],
    [
     "On the title",
