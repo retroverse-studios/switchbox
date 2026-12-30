@@ -786,6 +786,49 @@
   ]
  },
  {
+  "id": "points-and-crossings",
+  "name": "Points & Crossings",
+  "line": "Three railway tracks bend into the screen, and you cannot stop running. Coins on one, a train on another: which one? An early build.",
+  "page": "https://points-and-crossings.retroverse.studio/#play",
+  "manual": "https://points-and-crossings.retroverse.studio/manual.html",
+  "rom": "https://points-and-crossings.retroverse.studio/points-and-crossings.bin",
+  "genre": [
+   "arcade"
+  ],
+  "players": "1",
+  "tags": "endless runner running run jump jumping railway railroad train trains tracks three lanes coins stars ramps lightning bolt into the screen 3D perspective bends curves fast speed reflexes dodge city safari elephant zebra water ski skiing shark octopus speedboat space alien flying saucer astronaut day night contrast colour blind color blind 64K EFSC Superchip strategy guide hints tips box labels posters printable one player 1 player single player solo manual instructions to print early release early build ",
+  "keys": [
+   [
+    "Space",
+    "Start running. On the run, jump"
+   ],
+   [
+    "← →",
+    "One track over. On the title, choose the place, or change the line"
+   ],
+   [
+    "↑",
+    "Jump"
+   ],
+   [
+    "↑ ↓",
+    "On the title, go through the menu: the place, day or night, sound, contrast"
+   ],
+   [
+    "F1, Select",
+    "Back to the title"
+   ],
+   [
+    "F2, Reset",
+    "Start again"
+   ],
+   [
+    "Colour switch",
+    "More contrast"
+   ]
+  ]
+ },
+ {
   "id": "pick-and-mix",
   "name": "Pick & Mix",
   "line": "A party game: twelve small games, with a podium after each, or a board to play them on. One to four players: the second uses B, and a friend can share a stick. An early build.",
