@@ -868,7 +868,7 @@
  {
   "id": "pick-and-mix",
   "name": "Pick & Mix",
-  "line": "A party game: twelve small games, with a podium after each, or a board to play them on. One to four players: the second uses B, and a friend can share a stick. An early build.",
+  "line": "A party game: twelve small games, with a podium after each, or a board to play them on. One to four players: the second uses B, and a friend can share a stick. A QR code at the end opens the winner's certificate on your phone. An early build.",
   "page": "https://pick-and-mix.retroverse.studio/",
   "manual": "https://pick-and-mix.retroverse.studio/manual.html",
   "rom": "https://pick-and-mix.retroverse.studio/pick-and-mix.a26",
@@ -876,7 +876,7 @@
    "arcade"
   ],
   "players": "1 2 3 4",
-  "tags": "party game mini-games minigames sweets lolly toffee jelly baby allsort podium medals board game friends family hot potato shoot-out duck shoot 64K EFSC box labels one to four players 1 player 2 players 3 players 4 players two-player four-player Quadtari paddles multiplayer early release early build manual instructions to print printable ",
+  "tags": "party game mini-games minigames sweets lolly toffee jelly baby allsort podium medals board game friends family hot potato shoot-out duck shoot 64K EFSC box labels one to four players 1 player 2 players 3 players 4 players two-player four-player Quadtari paddles multiplayer QR code certificate report guide hints early release early build manual instructions to print printable ",
   "keys": [
    [
     "Space",
@@ -901,6 +901,10 @@
    [
     "F1, Select",
     "On the title, the next bag"
+   ],
+   [
+    "→",
+    "After CHAMPION: everybody's medals, and again for the QR code of the certificate. ← goes back"
    ],
    [
     "F2, Reset",
