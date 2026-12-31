@@ -1231,6 +1231,47 @@
   ]
  },
  {
+  "id": "runon",
+  "name": "RUNON",
+  "set": "fortune",
+  "line": "A rune toy. Think of a question, hold the button to shake the bag, and let go to draw a stone.",
+  "page": "https://runon-2600.retroverse.studio/",
+  "manual": "https://runon-2600.retroverse.studio/manual.html",
+  "rom": "https://runon-2600.retroverse.studio/runon.bin",
+  "type": "bankswitch_3E",
+  "genre": [
+   "arcade"
+  ],
+  "players": "1",
+  "tags": "fortune machines series rune runes futhark futhorc elder younger Anglo-Saxon Old English Norse Viking Vikings stones wood bone bag draw three rune poem letters alphabet Tacitus squirrel Ratatoskr world tree fortune teller telling question party toy 64K 3E QR code phone report box labels poster printable beginner's book one player 1 player single player solo manual instructions to print early release early build ",
+  "keys": [
+   [
+    "Space",
+    "Begin. Take a bag, or go on"
+   ],
+   [
+    "Hold Space",
+    "Shake the bag. Let go, and a stone comes out"
+   ],
+   [
+    "← →",
+    "Choose a bag. With all three stones out, read one of them again. At the end, choose what to do next"
+   ],
+   [
+    "↓",
+    "On the title, how it works. Again: a code that opens the manual on a phone"
+   ],
+   [
+    "F1, Select",
+    "Back to the three bags"
+   ],
+   [
+    "F2, Reset",
+    "Back to the title"
+   ]
+  ]
+ },
+ {
   "id": "keepers-arcade",
   "name": "Keepers: Arcade",
   "short": "Arcade",
