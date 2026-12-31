@@ -222,6 +222,7 @@
   "set": "deep-six",
   "line": "Ride a mine cart through the dark with a lantern burning down and a ghost cart closing in.",
   "page": "https://deep-six.retroverse.studio/rail-ghost/",
+  "manual": "https://deep-six.retroverse.studio/rail-ghost/manual.html",
   "rom": "https://deep-six.retroverse.studio/rail-ghost/railghost.bin",
   "genre": [
    "adventure",
@@ -254,6 +255,7 @@
   "set": "deep-six",
   "line": "Climb out of a gorge under a paraglider, finding rising air you cannot see by the sound of a variometer.",
   "page": "https://deep-six.retroverse.studio/cloudbase/",
+  "manual": "https://deep-six.retroverse.studio/cloudbase/manual.html",
   "rom": "https://deep-six.retroverse.studio/cloudbase/cloudbase.bin",
   "genre": [
    "adventure",
