@@ -143,3 +143,5 @@ Channel 8 is now called Fine cells. The look is our own program, inspired by Mov
 **BIORON, 2026-12-31.** The biorhythm machine is finished, with its beginner's book, and Michael asked for it in the drawer with the other fortune machines. The Fortune Machines drawer has seven. The list here is made from the RetroVerse 2600 page, where BIORON had no entry, so it went on that page too.
 
 **RUNON, 2026-12-31.** The last of The Fortune Machines, and Michael said yes to a place for it. The drawer has all eight.
+
+**BESTION, 2027-01-01.** Michael asked for the Chinese years cartridge in the drawer with the others, which makes nine. It is an early build with no manual yet, so its controls lie on the table instead. It is not on the RetroVerse 2600 page, so its entry is in `tools/games.mjs`, and its label is its title screen until it has a painted one.
