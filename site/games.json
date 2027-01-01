@@ -2,7 +2,7 @@
  {
   "id": "last-spur",
   "name": "Last Spur",
-  "line": "An open-world Western for the 2600 (128K 3E). Ride by mesa and camp smoke across 7 towns and the Salt Reach, where law travels only as fast as a rider or a telegraph wire.",
+  "line": "An open-world Western for the 2600. Ride by mesa and camp smoke across 7 towns and the Salt Reach, where law travels only as fast as a rider or a telegraph wire.",
   "page": "https://last-spur.retroverse.studio/",
   "manual": "https://last-spur.retroverse.studio/manual.html",
   "rom": "https://last-spur.retroverse.studio/last-spur.bin",
@@ -12,7 +12,7 @@
    "open-world"
   ],
   "players": "1",
-  "tags": "western cowboy horse riding frontier open world story mystery telegraph railway showdown quick draw map comics 128K 3E SaveKey one player 1 player single player solo manual instructions ",
+  "tags": "western cowboy horse riding frontier open world story mystery telegraph railway showdown quick draw map comics 3E SaveKey one player 1 player single player solo manual instructions ",
   "keys": [
    [
     "← →",
