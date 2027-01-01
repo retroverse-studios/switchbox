@@ -15,7 +15,7 @@
    { "kind": "Sport", "title": "Red and Blue: ten cells a side", "text": ["B3/S23. No contact, no fouls, and nobody touches a piece once play begins. Red set out a line and Blue set out a corner. By the end neither side could say which cells had been theirs."], "cart": "b3s23" }
   ],
   "ads": [
-   { "title": "REDWATER LIVERY & STORE", "text": "Horses at $60, $140 and $260. The last is for riders of rank. Outruns ambushes, not consequences.", "cart": "last-spur" },
+   { "title": "REDWATER LIVERY & STORE", "text": "Horses at $30, $110 and $130. The last outruns ambushes, not consequences. Ask to see the shovels and the divining rod.", "cart": "last-spur" },
    { "title": "STEEL FENCING", "text": "You paid $12,000 for that Tyrannosaur. Are you really keeping it behind wire? $1,500, installed.", "cart": "keepers-paddock" },
    { "title": "BARROW & SONS", "text": "Memorial masons to adventurers. How deep you got, how much gold you had, and what killed you.", "cart": "phosphor-deep" },
    { "title": "LEVEES, $30", "text": "Build a bank before the flood. Not needed on the plains, where there is also no view.", "cart": "lot-and-block" }
