@@ -1,10 +1,10 @@
 // Makes site/games.json, and a label picture for each cartridge all in site/labels.jpg, from the games on
-// RetroVerse 2600's page (../2600/index.html) and the list below, which says where each ROM is.
+// RetroVerse 2600's page (../2600/games.html) and the list below, which says where each ROM is.
 // A game with several ROMs becomes several cartridges. Needs ImageMagick for the pictures.
 import fs from 'node:fs';
 import os from 'node:os';
 import { execFileSync } from 'node:child_process';
-const at = (p) => new URL('../../' + p, import.meta.url), page = fs.readFileSync(at('2600/index.html'), 'utf8');
+const at = (p) => new URL('../../' + p, import.meta.url), page = fs.readFileSync(at('2600/games.html'), 'utf8');
 const text = (s) => (s ?? '').replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/&rsquo;|&#39;/g, "'").replace(/\s+/g, ' ').trim();
 const D = 'https://deep-six.retroverse.studio/', K = 'https://keepers.retroverse.studio/', S = 'https://stellasevolution.retroverse.studio/downloads/', dive = (id, n, name, line) => ({ id, name, line, set: 'deep-six', rom: `${D}${id}/${id}.bin`, page: `${D}${id}/`, art: `deep-six/games/${n}-${id}/art/box-front.png` });
 const keep = (id, bin) => ({ id: 'keepers-' + id, set: 'keepers', rom: `${K}${id}/${bin}.bin` });

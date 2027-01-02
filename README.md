@@ -23,7 +23,7 @@ The radio can play on in the background while you play a game or watch a film. T
 ## Change it
 
     npm install
-    npm run games    # reads the games from ../2600/index.html, and makes games.json, labels.jpg and manuals/ in site/
+    npm run games    # reads the games from ../2600/games.html, and makes games.json, labels.jpg and manuals/ in site/
     npm run testcard # assembles testcard/ with dasm, checks its picture, and puts both in site/
     npm test         # checks the shelves: nothing lost, nothing twice, nothing overfull
     npm run build    # puts src/ into site/app.js and site/emulator-worker.js
