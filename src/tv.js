@@ -15,12 +15,14 @@ const tape = follower(), filmed = (f) => LOOK === 'film' && !!f?.original, sharp
 // A picture house that has not caught up yet: a four-tone channel shows the screen it grew from, and Fine cells goes by its old name, MovieCart
 const has = (l) => !house?.screens?.length || house.screens.some((x) => x.id === l), BEFORE = { 'four-own': 'two-tone', 'fine-four': 'fine-cells' }, ours = (l) => (has(l) ? l : BEFORE[l] ?? l), theirs = (l) => (l === 'fine-cells' && !has(l) ? 'moviecart' : l);
 const follow = () => {
-  // While a trailer's card is up, its film loads and waits at the start, with no sound
-  if (isTrailers()) { const t = trailer(), at = t && t.at - T.CARD; if (!t) { tape.stop(); return false; } return tape.keep(t.film.film, Math.max(0, at), at < 0 ? 0 : loudness) && at >= 0; }
+  // While a trailer's card is up, its film loads and waits at the start. Then it plays straight through
+  if (isTrailers()) { const t = trailer(), at = t && t.at - T.CARD; if (!t) { tape.stop(); return false; } if (at < 0) { tape.ready(t.film.film); return false; } return tape.keep(t.film.film, at, loudness, true); }
   const o = on(); if (!o || !filmed(o.film)) { tape.stop(); return false; } return tape.keep(`${HOUSE}/originals/${o.film.id}.mp4?v=${version}`, (o.picture + (((now() % 86400000) / 1000) * house.rate) % 1) / house.rate, loudness); };
+// Ordinary video brings its own sound. Everything else on the television needs the page's mixer
+export const ownSound = () => isTrailers() || (LOOK === 'film' && filmed(on()?.film));
 export const original = (watching, loud) => { loudness = loud; if (watching) follow(); else tape.stop(); };
 let LOOK = 'two-tone'; export const setLook = (l) => { LOOK = l; }, look = () => LOOK, describe = (l) => (l === 'test-card') ? 'Colour bars, greys and a circle, for setting up your television. Drawn by an Atari 2600.' : l === 'trailers' ? 'Trailers for our games and tools, one after another, in a new order every time round.' : l === 'film' ? 'The film itself, as it was made, at the same moment as the other channels.' : house?.screens?.find((x) => x.id === theirs(ours(l)))?.about ?? '';
-const CARD = 4, PART = 240, seen = seer(PALETTE);
+let running = ''; const CARD = 4, PART = 240, seen = seer(PALETTE);
 let house = null, ahead = 0, playing = null, version = null, shown = '', image = null; const files = new Map(), film = document.createElement('canvas'), pen = film.getContext('2d'), waves = new Map();
 export const now = () => Date.now() + ahead;
 export async function tune() {
@@ -48,7 +50,7 @@ export function guide(many = 14) {
 export function paint(ctx, w, h) {
   if (isCard()) { if (!card.complete || !card.naturalWidth) return false; ctx.imageSmoothingEnabled = false; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, w, h); ctx.drawImage(card, 0, h * 0.045, w, h * 0.91); return true; }
   if (isTrailers()) {
-    const t = trailer(); if (!t) return false; T.warm(t.next); shown = ''; if (!follow()) { T.card(ctx, w, h, t, !!tape.video.error); return true; }
+    const t = trailer(); if (!t) return false; T.warm(t.next); shown = ''; if (!follow()) { if (running !== t.film.id || tape.video.error) { running = ''; T.card(ctx, w, h, t, !!tape.video.error); } return true; } running = t.film.id;      // a film that stops to load keeps its last picture
     const v = tape.video, high = Math.min(h, (w * v.videoHeight) / v.videoWidth); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, w, h); ctx.imageSmoothingEnabled = true; ctx.drawImage(v, 0, (h - high) / 2, w, high); return true;      // widescreen, with a dark band above and below
   }
   const o = on(), s = SCREENS[sharp()]; if (!o) return false; if (filmed(o.film)) { if (!follow()) return false; ctx.imageSmoothingEnabled = true; ctx.drawImage(tape.video, 0, 0, w, h); shown = ''; return true; } const data = reel(o.film, o.picture), soon = o.picture + 8 * house.rate; if (soon < o.film.pictures) reel(o.film, soon); else reel(o.next, 0);

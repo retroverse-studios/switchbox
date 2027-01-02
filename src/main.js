@@ -18,15 +18,17 @@ function open() {
   const sw = { color: true, left: false, right: false };
 
   // ---- Sound. A browser allows it only after a click or a key.
-  function wake() { if (!audio) { audio = new AudioContext(); out = { tv: audio.createGain(), radio: audio.createGain(), tone: audio.createGain() }; const soft = audio.createBiquadFilter(); soft.frequency.value = 5000; out.tv.connect(soft).connect(audio.destination); out.radio.connect(audio.destination); out.tone.connect(audio.destination); mix(); } audio.resume(); }
+  // While the mixer runs, Safari gives every sound on the page a very small buffer, and a film's own sound crackles. So it sleeps whenever nothing is going through it
+  const mixing = () => airing() || !!tone || (on === 'tv' && loud && powered && !tv.isCard() && !tv.ownSound());
+  function wake() { const fresh = !audio; if (fresh) { audio = new AudioContext(); out = { tv: audio.createGain(), radio: audio.createGain(), tone: audio.createGain() }; const soft = audio.createBiquadFilter(); soft.frequency.value = 5000; out.tv.connect(soft).connect(audio.destination); out.radio.connect(audio.destination); out.tone.connect(audio.destination); mix(); } if (fresh || mixing()) audio.resume(); }
   const level = (v = volume) => (panel === 'trailer' || panel === 'tune' ? 0 : v);      // the room is quiet while its trailer or its song plays
   function mix() { room.state.volume = on === 'radio' ? airVolume : volume; if (out) { out.tv.gain.value = loud ? level() * 0.6 : 0; out.radio.gain.value = level(airVolume); out.tone.gain.value = level(); } play.volume(level() * 0.7); }
   // The test card's tone: a square wave at the pitch the console makes, 3579545 / 114 / 32
-  let tone = null; function hum(want) { if (want && !tone) { wake(); const o = audio.createOscillator(), g = audio.createGain(); o.type = 'square'; o.frequency.value = 3579545 / 114 / 32; g.gain.value = 0.08; o.connect(g).connect(out.tone); o.start(); tone = o; } else if (!want && tone) { tone.stop(); tone = null; } }
-  setInterval(() => { if (tone && !(on === 'tv' && tv.isCard() && powered)) { hum(false); draw(); } if (on === 'tv' && loud && powered && !tv.isCard()) tv.listen(audio, out?.tv); else tv.hush(); tv.original(on === 'tv' && powered, loud ? level() * 0.6 : 0); }, 200);
+  let tone = null; function hum(want) { if (want && !tone) { wake(); const o = audio.createOscillator(), g = audio.createGain(); o.type = 'square'; o.frequency.value = 3579545 / 114 / 32; g.gain.value = 0.08; o.connect(g).connect(out.tone); o.start(); tone = o; audio.resume(); } else if (!want && tone) { tone.stop(); tone = null; } }
+  setInterval(() => { if (audio && mixing() !== (audio.state === 'running')) { if (mixing()) audio.resume(); else audio.suspend(); } if (tone && !(on === 'tv' && tv.isCard() && powered)) { hum(false); draw(); } if (on === 'tv' && loud && powered && !tv.isCard()) tv.listen(audio, out?.tv); else tv.hush(); tv.original(on === 'tv' && powered, loud ? level() * 0.6 : 0); }, 200);
 
   // ---- The radio in the background: it plays on while the television or the console has the switch
-  const airing = () => radio.playing() || radio.tuning(), radioOn = () => { wake(); if (!airing()) radio.start(audio, out.radio); };
+  const airing = () => radio.playing() || radio.tuning(), radioOn = () => { wake(); audio.resume(); if (!airing()) radio.start(audio, out.radio); };
   function keepOn(v) { along = v; $('along').querySelector('input').checked = v; if (on !== 'radio') { if (v) { radioOn(); tune('radio'); } else { radio.stop(); if (panel === 'song') shut(); } } draw(); }
   $('along').querySelector('input').onchange = (e) => keepOn(e.target.checked); $('onair').onclick = () => toggle('song');
 
@@ -307,7 +309,7 @@ function open() {
   });
   setInterval(() => { if (on === 'radio' || along) tune('radio'); if (panel === 'tv') fill(); }, 10000); setInterval(() => { if (on === 'tv') tune('tv'); }, 60000);
   document.addEventListener('visibilitychange', () => { if (on === 'games' && inserted && powered) document.hidden ? play.pause() : play.resume(); });
-  new ResizeObserver(() => { room.foot($('bar').offsetHeight); document.body.style.setProperty('--foot', $('bar').offsetHeight + 'px'); }).observe($('bar')); window.switchbox = { room, play, get lights() { return lights; }, state: () => ({ at, layout, on, view: room.view, inserted: inserted?.id, held: held?.id, starting, trouble, loud, full, bare, along, airVolume, gains: out && { tv: out.tv.gain.value, radio: out.radio.gain.value }, lights: lights?.state(), standard, powered, volume, shelf, sound: radio.loudness(), radio: radio.playing() }) };
+  new ResizeObserver(() => { room.foot($('bar').offsetHeight); document.body.style.setProperty('--foot', $('bar').offsetHeight + 'px'); }).observe($('bar')); window.switchbox = { room, play, get lights() { return lights; }, state: () => ({ at, layout, on, view: room.view, inserted: inserted?.id, held: held?.id, starting, trouble, loud, full, bare, along, airVolume, mixer: audio?.state, gains: out && { tv: out.tv.gain.value, radio: out.radio.gain.value }, lights: lights?.state(), standard, powered, volume, shelf, sound: radio.loudness(), radio: radio.playing() }) };
 
   // ---- Come in
   const want = location.hash.slice(1).replace('tv/moviecart', 'tv/fine-cells'), [first, id] = want.split('/'); if (first === 'tv' && id && tv.CHANNELS.some((c) => c.look === id)) tv.setLook(id); mix(); turn(['radio', 'games'].includes(first) ? first : 'tv', false);
