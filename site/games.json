@@ -376,6 +376,62 @@
   ]
  },
  {
+  "id": "last-lamp-down",
+  "name": "Last Lamp Down",
+  "line": "Light the five furnaces under the town of Overhang again, with a lamp that burns cinders, which are also your money. Every step into the dark is paid for.",
+  "page": "https://last-lamp-down.retroverse.studio/",
+  "manual": "https://last-lamp-down.retroverse.studio/manual.html",
+  "rom": "https://last-lamp-down.retroverse.studio/last-lamp-down.bin",
+  "type": "bankswitch_3E",
+  "genre": [
+   "adventure"
+  ],
+  "players": "1",
+  "tags": "Wren Tallow lamplighter Overhang town shaft caves cave furnaces fire cinders lamp light money platformer platform jump climb rope pick flares creatures smithy bank lift save code folklore songs comics box label 3E report QR code phone one player 1 player single player solo manual instructions to print printable ",
+  "keys": [
+   [
+    "← →",
+    "Walk"
+   ],
+   [
+    "↑",
+    "Jump (hold it for a high jump), climb a rope, go through a door, or use what you stand at"
+   ],
+   [
+    "↓",
+    "Duck, or climb down a rope"
+   ],
+   [
+    "Space",
+    "Swing the pick. In the town and on the title, choose"
+   ],
+   [
+    "Hold Space, let go",
+    "Use the flare in your hand"
+   ],
+   [
+    "↓ with Space",
+    "Change the flare"
+   ],
+   [
+    "Hold ↓",
+    "Ten cinders become a heart"
+   ],
+   [
+    "F1, Select",
+    "Pause in the cave. Skip a scene"
+   ],
+   [
+    "F2, Reset",
+    "Back to the title, where your game waits"
+   ],
+   [
+    "Left switch",
+    "A: the lamp burns half as fast again"
+   ]
+  ]
+ },
+ {
   "id": "phosphor-deep",
   "name": "Phosphor Deep",
   "line": "A roguelike drawn in letters, green at the top and red at the bottom. Take a shard from each of six dungeons, then go down into the Deep.",
@@ -1278,6 +1334,51 @@
   ]
  },
  {
+  "id": "bestion",
+  "name": "BESTION",
+  "set": "fortune",
+  "line": "A Chinese horoscope. Enter your birthday and the years go round, slower and slower, until they stop at your animal.",
+  "page": "https://bestion-2600.retroverse.studio/",
+  "manual": "https://bestion-2600.retroverse.studio/manual.html",
+  "rom": "https://bestion-2600.retroverse.studio/bestion.bin",
+  "type": "bankswitch_3E",
+  "genre": [
+   "arcade"
+  ],
+  "players": "1 2",
+  "tags": "fortune machines series Chinese horoscope zodiac astrology New Year lunar twelve animals rat ox tiger rabbit dragon snake horse goat sheep monkey rooster dog pig five elements wood fire earth metal water yin yang wheel birthday birth date match friend compatibility fortune teller telling party toy 3E QR code phone report box labels poster printable beginner's book one or two players 1 player 2 players manual instructions to print early release early build ",
+  "keys": [
+   [
+    "Space",
+    "Drop the coin. With a date, go on. Stop the wheel. In the reading, the next page"
+   ],
+   [
+    "Hold Space",
+    "In the reading, another birthday"
+   ],
+   [
+    "↑ ↓",
+    "Change a date, or choose what to do next"
+   ],
+   [
+    "← →",
+    "On the title, one person or two. With a date, the day, the month or the year. In the reading, back and on"
+   ],
+   [
+    "↓",
+    "On the title, how it works. Again: a code that opens its page on a phone"
+   ],
+   [
+    "F1, Select",
+    "On the title, begin without the coin. After that, another birthday"
+   ],
+   [
+    "F2, Reset",
+    "Back to the title"
+   ]
+  ]
+ },
+ {
   "id": "keepers-arcade",
   "name": "Keepers: Arcade",
   "short": "Arcade",
@@ -1913,50 +2014,6 @@
    [
     "F2, Reset",
     "The first page"
-   ]
-  ]
- },
- {
-  "id": "bestion",
-  "name": "BESTION",
-  "set": "fortune",
-  "line": "The twelve beasts of the Chinese years. Enter a birthday, and a wheel turns through the years to your beast. Then put a friend beside you. An early build.",
-  "page": "https://bestion-2600.retroverse.studio/",
-  "rom": "https://bestion-2600.retroverse.studio/bestion.bin",
-  "genre": [
-   "arcade"
-  ],
-  "players": "1 2",
-  "tags": "fortune machines series Chinese zodiac horoscope Chinese New Year lunar new year calendar twelve animals beasts rat ox tiger rabbit dragon snake horse goat sheep monkey rooster dog pig five elements wood fire earth metal water yin yang wheel birthday birth date match friend compatibility fortune teller telling party toy 3E one or two players 1 player 2 players early release early build",
-  "type": "bankswitch_3E",
-  "keys": [
-   [
-    "Space",
-    "Drop the coin. With a date, go on. Stop the wheel. In the reading, the next page"
-   ],
-   [
-    "Hold Space",
-    "In the reading, another birthday"
-   ],
-   [
-    "↑ ↓",
-    "Change a date, or choose what to do next"
-   ],
-   [
-    "← →",
-    "On the title, one person or two. With a date, the day, the month or the year. In the reading, back and on"
-   ],
-   [
-    "↓",
-    "On the title, how it works. Again: a code that opens its page on a phone"
-   ],
-   [
-    "F1, Select",
-    "On the title, begin without the coin. After that, another birthday"
-   ],
-   [
-    "F2, Reset",
-    "Back to the title"
    ]
   ]
  },
