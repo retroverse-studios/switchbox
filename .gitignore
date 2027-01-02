@@ -4,3 +4,6 @@ node_modules/
 journal-raw/
 testcard/testcard.bin
 testcard/testcard.lst
+
+# A list of trailers to try before it is published. The real one is on Trailerwright's site
+site/trailers.json

@@ -145,3 +145,9 @@ Channel 8 is now called Fine cells. The look is our own program, inspired by Mov
 **RUNON, 2026-12-31.** The last of The Fortune Machines, and Michael said yes to a place for it. The drawer has all eight.
 
 **BESTION, 2027-01-01.** Michael asked for the Chinese years cartridge in the drawer with the others, which makes nine. It is an early build with no manual yet, so its controls lie on the table instead. It is not on the RetroVerse 2600 page, so its entry is in `tools/games.mjs`, and its label is its title screen until it has a painted one.
+
+**Channel 10, 2027-01-02.** The trailers were going up on YouTube two a week, and Michael wondered about streaming them too: in the picture house, or in a repo of their own, or as one more channel on this television, playing at random. The picture house is for old films as a 2600 would show them, so they went here.
+
+**Came back.** Coming Attractions, on channel 10. It plays the smaller copies that are already on the games' own pages, so there is no server and no second set of films. The order is shuffled each time round, and comes from the clock, so everyone sees the same trailer at the same moment. Five seconds of a painting and a name come before each, which also gives the film time to load. **Play** takes you from a trailer to its cartridge. Trailerwright publishes the list, so a new trailer needs no change here. The films are wider than the television, so there is a dark band above and below. Press 0 for it.
+
+**The sound.** Michael tried it and heard nothing until the radio had been on. A browser allows no sound before a click, so the television starts silent, and only the **Sound on** button or a trip to the radio woke it. Now the first click or key anywhere brings the sound up, on every channel, and the glass says CLICK FOR SOUND until then. Turned off by hand, it stays off.
